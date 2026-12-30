@@ -64,3 +64,17 @@ nav a[aria-current] { color: var(--accent); border-color: var(--accent); font-we
 table { border-collapse: collapse; width: 100%; } td, th { text-align: right; padding: 8px 4px; border-bottom: 1px solid var(--trait); font-variant-numeric: tabular-nums; } td:first-child, th:first-child { text-align: left; }
 th { font-size: .8rem; color: var(--doux); font-weight: 500; }
 details summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.choix { display: grid; gap: 8px; }
+.choix button { justify-content: flex-start; text-align: left; font-weight: 500; opacity: 1; }
+.choix .bonne { background: var(--voile); color: var(--bon); font-weight: 650; }
+.choix .ratee { color: var(--mauvais); text-decoration: underline wavy 1px; text-underline-offset: 4px; }
+.texte p { margin-bottom: 12px; }
+.phrase { display: block; width: 100%; text-align: left; min-height: 44px; padding: 8px 0; border: 0; border-radius: 0; border-bottom: 1px solid var(--trait); background: none; font-weight: 400; }
+.trois { display: flex; gap: 8px; margin-top: 6px; }
+.trois a, .trois span { flex: 1; text-align: center; font-size: .8rem; padding: 11px 2px; border: 1px solid var(--trait); border-radius: 8px; text-decoration: none; color: var(--doux); }
+.trois .fait { background: var(--voile); color: var(--bon); border-color: transparent; }
+.trois .suite { border-color: var(--accent); color: var(--accent); font-weight: 650; }
+h3 { font-size: .95rem; margin: 14px 0 6px; }
+.jours { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 8px 0; }
+.jours button { padding: 0; min-height: 44px; font-size: .85rem; font-weight: 500; }
+.jours button[aria-pressed='true'] { background: var(--accent); color: var(--sur-accent); border-color: var(--accent); }

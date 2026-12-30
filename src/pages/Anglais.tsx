@@ -1,8 +1,12 @@
+import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef, useState } from 'react'
 import { ajouterCartes, echapper } from '../lib/cartes'
 import { semaineDuPlan } from '../lib/conseil'
-import { db, nouvelId } from '../lib/db'
+import { db, ecrire, lire, nouvelId } from '../lib/db'
+import { Ecouter } from '../lib/ecouter'
 import { useSuivi } from '../lib/journal'
+import { cleBloc, DIALOGUES, EXPOSES, LECTURES, minutesBloc, NOM_BLOC, prochainBloc, questionsMelange, SEANCES_EN, STRUCTURE, type Bloc, type SeanceAnglais } from '../lib/parcours'
+import { Qcm, type Item } from '../lib/qcm'
 import { Barre, Entete, useJour } from '../lib/ui'
 import { choisir, decouper, fautif, QUESTIONS, REGLES, SECONDES, type Question } from '../lib/written'
 
@@ -17,16 +21,34 @@ const LIENS = [
 export function Anglais() {
   const p = semaineDuPlan(useJour())
   const [regle, setRegle] = useState('')
+  const faits = useLiveQuery(() => lire<string[]>('blocsAnglais', []))
+  if (!faits) return null
   const presentes = Object.keys(REGLES).filter((r) => QUESTIONS.some((q) => q.regle === r))
+  const suite = prochainBloc(faits)
   return (
     <>
       <Entete titre="Anglais" />
+      <div className="bloc">
+        <h2>{suite ? `Séance ${SEANCES_EN.indexOf(suite.seance) + 1} : ${suite.seance.titre}` : 'Parcours terminé'}</h2>
+        {suite ? <>
+          <p>{suite.seance.blocs.map((b) => `${NOM_BLOC[b.type]} (${minutesBloc(b)} min)`).join(', ')}. Tu peux t'arrêter après chaque bloc.</p>
+          <a className="bouton principal" href="#/anglais/seance">{suite.index ? 'Continuer' : 'Commencer'}</a>
+        </> : <p>Refais une séance ci-dessous, ou une série libre.</p>}
+      </div>
+      <section>
+        <h2>Les 12 séances</h2>
+        {SEANCES_EN.map((x, i) => {
+          const n = x.blocs.filter((_, k) => faits.includes(cleBloc(x, k))).length
+          return <div className="ligne" key={x.id}><a href={`#/anglais/seance/${x.id}`}>{i + 1}. {x.titre}</a><span className="doux nb" style={{ whiteSpace: 'nowrap' }}>{n} / {x.blocs.length}</span></div>
+        })}
+      </section>
+      <h2 style={{ marginTop: 28 }}>Série libre</h2>
       <div className="bloc">
         <h2>Written Expression</h2>
         <p>Quatre parties soulignées, une seule est fausse. {SECONDES} s par question.</p>
         <label>Règle
           <select value={regle} onChange={(e) => setRegle(e.target.value)}>
-            <option value="">Selon le programme de la semaine</option>
+            <option value="">Toutes, en commençant par mes erreurs</option>
             {presentes.map((r) => <option key={r} value={r}>{REGLES[r]}</option>)}
           </select>
         </label>
@@ -45,8 +67,8 @@ export function Anglais() {
         </ol>
       </section>
       <section>
-        <h2>Programme</h2>
-        <p>{p ? `Semaine ${p.numero} sur 16. ${p.section} : ${p.theme}` : 'Le programme de 16 semaines est terminé.'}</p>
+        <h2>Hors de l'app</h2>
+        {p?.section === 'Mesure' && <p>Cette semaine : {p.theme}</p>}
         <a href="#/anglais/hors-app">Travailler hors de l'app et le noter</a>
       </section>
     </>
@@ -54,11 +76,9 @@ export function Anglais() {
 }
 
 export function HorsApp() {
-  const p = semaineDuPlan(useJour())
   return (
     <>
       <Entete titre="Séance hors app" droite={<a href="#/anglais">Retour</a>} />
-      {p && <div className="bloc"><h2>{p.section}</h2><p>{p.theme}</p></div>}
       <section>
         <h2>Ressources</h2>
         {LIENS.map(([nom, url]) => <div className="ligne" key={url}><a href={url} target="_blank" rel="noreferrer">{nom}</a></div>)}
@@ -73,20 +93,24 @@ export function HorsApp() {
 }
 
 export function Entrainement({ n, regle }: { n: number; regle?: string }) {
-  const p = semaineDuPlan(useJour())
   const [liste, setListe] = useState<Question[]>([])
-  useEffect(() => { db.reponses.toArray().then((r) => setListe(choisir(QUESTIONS, r, n, regle || p?.regle))) }, [])
-  return liste.length ? <Serie liste={liste} /> : null
+  const [bilan, setBilan] = useState<Resultat[] | null>(null)
+  const suivre = useSuivi('en', 'written')
+  useEffect(() => { db.reponses.toArray().then((r) => setListe(choisir(QUESTIONS, r, n, regle))) }, [])
+  if (bilan) return <Bilan resultats={bilan} />
+  // Moins de 5 réponses : un essai, pas une séance.
+  return liste.length ? <Serie liste={liste} fini={setBilan} surReponse={(ok, t) => { if (t >= Math.min(5, liste.length)) suivre(`Written Expression : ${ok}/${t}`) }} /> : null
 }
 
-function Serie({ liste }: { liste: Question[] }) {
+interface Resultat { q: Question; juste: boolean }
+
+function Serie({ liste, surReponse, fini }: { liste: Question[]; surReponse: (justes: number, total: number) => void; fini: (r: Resultat[]) => void }) {
   const [i, setI] = useState(0)
   const [choix, setChoix] = useState<string | null>(null) // lettre, ou '-' si le temps est écoulé
   const [reste, setReste] = useState(SECONDES)
-  const [resultats, setResultats] = useState<{ q: Question; juste: boolean }[]>([])
+  const [resultats, setResultats] = useState<Resultat[]>([])
   const debut = useRef(Date.now())
   const repondu = useRef(false)
-  const suivre = useSuivi('en', 'written')
   const q = liste[i]
 
   function repondre(lettre: string) {
@@ -97,8 +121,7 @@ function Serie({ liste }: { liste: Question[] }) {
     const r = [...resultats, { q, juste }]
     setResultats(r)
     db.reponses.add({ id: nouvelId(), question: q.id, regle: q.regle, juste, ms: Math.min(Date.now() - debut.current, SECONDES * 1000), ts: Date.now() })
-    // Moins de 5 réponses : un essai, pas une séance.
-    if (r.length >= Math.min(5, liste.length)) suivre(`Written Expression : ${r.filter((x) => x.juste).length}/${r.length}`)
+    surReponse(r.filter((x) => x.juste).length, r.length)
   }
   useEffect(() => {
     if (!q || choix) return
@@ -110,7 +133,6 @@ function Serie({ liste }: { liste: Question[] }) {
     return () => clearInterval(t)
   }, [i, choix])
 
-  if (!q) return <Bilan resultats={resultats} />
   const juste = choix === q.erreur
   return (
     <>
@@ -131,7 +153,7 @@ function Serie({ liste }: { liste: Question[] }) {
           <p lang="en">{fautif(q)} → <strong>{q.correction}</strong></p>
           <p>{q.explication}</p>
           {!juste && <CreerCarte q={q} />}
-          <button className="principal" onClick={() => { debut.current = Date.now(); repondu.current = false; setReste(SECONDES); setChoix(null); setI(i + 1) }}>
+          <button className="principal" onClick={() => { if (i + 1 === liste.length) return fini(resultats); debut.current = Date.now(); repondu.current = false; setReste(SECONDES); setChoix(null); setI(i + 1) }}>
             {i + 1 < liste.length ? 'Question suivante' : 'Voir le bilan'}
           </button>
         </div>
@@ -152,7 +174,7 @@ function CreerCarte({ q }: { q: Question }) {
   )
 }
 
-function Bilan({ resultats }: { resultats: { q: Question; juste: boolean }[] }) {
+function Bilan({ resultats }: { resultats: Resultat[] }) {
   const ok = resultats.filter((r) => r.juste).length
   const regles = [...new Set(resultats.map((r) => r.q.regle))]
   return (
@@ -167,6 +189,137 @@ function Bilan({ resultats }: { resultats: { q: Question; juste: boolean }[] }) 
         <p className="doux" style={{ marginTop: 12 }}>Séance notée au journal.</p>
         <a className="bouton principal" href="#/">Retour à l'accueil</a>
       </div>
+    </>
+  )
+}
+
+/** Séance guidée : le cours, puis les blocs l'un après l'autre. Chaque bloc fini est gardé. */
+export function SeanceEn({ id }: { id?: string }) {
+  const [ou, setOu] = useState<{ seance: SeanceAnglais; index: number } | null>()
+  const [etape, setEtape] = useState<'cours' | 'bloc' | 'pause'>('cours')
+  const [note, setNote] = useState({ ok: 0, sur: 0 })
+  const suivre = useSuivi('en', 'written')
+  useEffect(() => {
+    lire<string[]>('blocsAnglais', []).then((f) => {
+      const choisie = SEANCES_EN.find((s) => s.id === id)
+      // Une séance choisie et déjà finie se refait depuis le début.
+      setOu(prochainBloc(f, id) ?? (choisie ? { seance: choisie, index: 0 } : null))
+    })
+  }, [])
+  if (ou === undefined) return null
+  if (!ou) return <><Entete titre="Anglais" /><p>Tu as fini les 12 séances.</p><a href="#/anglais">Choisir une séance à refaire</a></>
+  const { seance, index } = ou
+  const bloc = seance.blocs[index]
+  const numero = SEANCES_EN.indexOf(seance) + 1
+  const aller = (e: typeof etape) => { setEtape(e); scrollTo(0, 0) }
+  const noter = (ok: number, sur: number) => { if (sur >= 4) suivre(`Séance ${numero}, ${seance.titre} : ${NOM_BLOC[bloc.type].toLowerCase()}, ${ok}/${sur}`) }
+  async function fini(ok: number, sur: number) {
+    const f = await lire<string[]>('blocsAnglais', []), k = cleBloc(seance, index)
+    if (!f.includes(k)) await ecrire('blocsAnglais', [...f, k])
+    setNote({ ok, sur }); aller('pause')
+  }
+  const cours = <ul>{seance.cours.map((c) => <li key={c}>{c}</li>)}</ul>
+  if (etape === 'cours') return (
+    <>
+      <Entete titre={`Séance ${numero} : ${seance.titre}`} droite={<a href="#/anglais">Retour</a>} />
+      <div className="bloc lecon">{cours}
+        <button className="principal" onClick={() => aller('bloc')}>{NOM_BLOC[bloc.type]}, {minutesBloc(bloc)} min</button>
+      </div>
+    </>
+  )
+  const suivant = seance.blocs[index + 1]
+  if (etape === 'pause') return (
+    <>
+      <Entete titre={suivant ? 'Bloc terminé' : 'Séance terminée'} />
+      <div className="bloc">
+        <p><span className="grand">{note.ok}</span> sur {note.sur}</p>
+        <p className="doux">Noté au journal.</p>
+        {suivant && <button className="principal" style={{ marginBottom: 10 }} onClick={() => { setOu({ seance, index: index + 1 }); aller('bloc') }}>Continuer : {NOM_BLOC[suivant.type].toLowerCase()}, {minutesBloc(suivant)} min</button>}
+        <a className={suivant ? 'bouton' : 'bouton principal'} style={{ width: '100%' }} href="#/">{suivant ? "M'arrêter là" : "Retour à l'accueil"}</a>
+      </div>
+    </>
+  )
+  return <Exercice key={index} seance={seance} bloc={bloc} noter={noter} fini={fini} />
+}
+
+function Exercice({ seance, bloc, noter, fini }: { seance: SeanceAnglais; bloc: Bloc; noter: (ok: number, sur: number) => void; fini: (ok: number, sur: number) => void }) {
+  const [written, setWritten] = useState<Question[]>([])
+  const [items, setItems] = useState<Item[]>([])
+  useEffect(() => {
+    (async () => {
+      const r = await db.reponses.toArray()
+      if (bloc.type === 'written') return setWritten(choisir(bloc.regle ? QUESTIONS.filter((q) => q.regle === bloc.regle) : questionsMelange(seance.id), r, bloc.n!))
+      if (bloc.type === 'structure') {
+        const l = STRUCTURE.filter((q) => !bloc.regle || q.regle === bloc.regle)
+        return setItems(choisir(l, r, bloc.n!).map((q) => ({ id: q.id, regle: q.regle, question: q.phrase, choix: q.choix, explication: q.explication })))
+      }
+      if (bloc.type === 'ecoute') return setItems(DIALOGUES.slice(bloc.debut! - 1, bloc.debut! - 1 + bloc.n!).map((d) => ({
+        id: d.id, regle: 'ecoute', question: d.type === 'suggestion' ? 'What does the second speaker suggest?' : 'What does the second speaker mean?', choix: d.choix, explication: d.explication,
+        avant: <Ecouter langue="en" max={1} texte="Écouter (une seule fois, comme au test)" lignes={[{ texte: d.a, voix: 1 }, { texte: d.b, voix: 2 }]} />,
+        apres: <><Ecouter langue="en" texte="Réécouter avec le texte" lignes={[{ texte: d.a, voix: 1 }, { texte: d.b, voix: 2 }]} /><p lang="en">– {d.a}<br />– {d.b}</p></>,
+      })))
+      const l = bloc.type === 'expose' ? EXPOSES.find((x) => x.id === bloc.id)! : LECTURES.find((x) => x.id === bloc.id)!
+      setItems(l.questions.map((q, i) => ({ id: `${l.id}-${i}`, regle: bloc.type, question: q.q, choix: q.choix, explication: q.explication })))
+    })()
+  }, [])
+  const entete = <Entete titre={NOM_BLOC[bloc.type]} droite={<a href="#/anglais">Arrêter</a>} />
+  if (written.length) return <Serie liste={written} surReponse={noter} fini={(r) => fini(r.filter((x) => x.juste).length, r.length)} />
+  if (!items.length) return null
+  if (bloc.type === 'expose') return <Expose id={bloc.id!} items={items} noter={noter} fini={fini} />
+  if (bloc.type === 'lecture') return <Lecture id={bloc.id!} items={items} noter={noter} fini={fini} />
+  return <>{entete}<Qcm items={items} langue="en" secondes={bloc.type === 'structure' ? SECONDES : undefined} surReponse={noter} fini={fini} /></>
+}
+
+interface Long { id: string; items: Item[]; noter: (ok: number, sur: number) => void; fini: (ok: number, sur: number) => void }
+
+function Expose({ id, items, noter, fini }: Long) {
+  const x = EXPOSES.find((e) => e.id === id)!
+  const [etape, setEtape] = useState<'ecoute' | 'questions' | 'texte'>('ecoute')
+  const [ok, setOk] = useState(0)
+  const lignes = x.lignes.map(([voix, texte]) => ({ voix, texte }))
+  return (
+    <>
+      <Entete titre="Écoute longue" droite={<a href="#/anglais">Arrêter</a>} />
+      {etape === 'ecoute' && <div className="bloc">
+        <p>Une seule écoute, comme au test. Prends un papier : note les chiffres, les noms et les raisons.</p>
+        <Ecouter langue="en" max={1} lignes={lignes} surFin={() => setEtape('questions')} />
+      </div>}
+      {etape === 'questions' && <Qcm items={items} langue="en" surReponse={noter} fini={(n) => { setOk(n); setEtape('texte'); scrollTo(0, 0) }} />}
+      {etape === 'texte' && <div className="bloc texte">
+        <h2>Réécoute avec le texte</h2>
+        <Ecouter langue="en" lignes={lignes} />
+        <div lang="en">{x.lignes.map(([v, t]) => <p key={t}>{x.lignes.some((l) => l[0] === 2) ? `${v === 1 ? 'A' : 'B'} : ` : ''}{t}</p>)}</div>
+        <button className="principal" onClick={() => fini(ok, items.length)}>Terminer</button>
+      </div>}
+    </>
+  )
+}
+
+function Lecture({ id, items, noter, fini }: Long) {
+  const x = LECTURES.find((e) => e.id === id)!
+  const [ok, setOk] = useState<number | null>(null)
+  const [message, setMessage] = useState('')
+  const debut = useRef(Date.now())
+  const [duree, setDuree] = useState(0)
+  if (ok !== null) return (
+    <>
+      <Entete titre="Mots du texte" />
+      <div className="bloc">
+        <p>{ok} sur {items.length} en {duree} min. Repère du test : 1,1 min par question, lecture comprise.</p>
+        {x.mots.map(([en, fr]) => <div className="ligne" key={en}><strong lang="en">{en}</strong><span>{fr}</span></div>)}
+        <button style={{ width: '100%', margin: '14px 0 10px' }} disabled={!!message} onClick={async () => {
+          const r = await ajouterCartes('en', x.mots.map(([en, fr, phrase]) => ({ recto: `${echapper(fr)}<br><i>${echapper(phrase)}</i>`, verso: echapper(en), note: '' })))
+          setMessage(r.ajoutees ? `${r.ajoutees} cartes ajoutées` : 'Déjà dans tes cartes')
+        }}>{message || 'Ajouter ces mots à mes cartes'}</button>
+        <button className="principal" onClick={() => fini(ok, items.length)}>Terminer</button>
+      </div>
+    </>
+  )
+  return (
+    <>
+      <Entete titre={x.titre} droite={<a href="#/anglais">Arrêter</a>} />
+      <details className="bloc texte" open style={{ marginBottom: 14 }}><summary>Texte</summary><div lang="en">{x.paragraphes.map((p) => <p key={p}>{p}</p>)}</div></details>
+      <Qcm items={items} langue="en" surReponse={noter} fini={(n) => { setDuree(Math.max(1, Math.round((Date.now() - debut.current) / 60000))); setOk(n); scrollTo(0, 0) }} />
     </>
   )
 }

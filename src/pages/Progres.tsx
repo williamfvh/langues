@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { ecart, lisible } from '../lib/dates'
 import { db, NOM, nouvelId, type Langue, type TestBlanc } from '../lib/db'
 import { DEPART, OBJECTIF, parRegle, SECTIONS, SOMME_VISEE, total, type Section } from '../lib/score'
+import { titreRegle } from '../lib/parcours'
 import { Barre, Entete, useDateToefl, useJour } from '../lib/ui'
 import { REGLES } from '../lib/written'
 
@@ -15,7 +16,7 @@ export default function Progres({ cible }: { cible?: string }) {
   const pret = !!(seances && reponses && tests)
   useEffect(() => { if (pret && cible) document.getElementById(cible)?.scrollIntoView() }, [pret, cible])
   if (!pret) return null
-  const regles = parRegle(reponses)
+  const groupes = (['en', 'es'] as Langue[]).map((l) => ({ l, regles: parRegle(reponses.filter((r) => r.regle.startsWith('es-') === (l === 'es'))) })).filter((g) => g.regles.length)
   return (
     <>
       <Entete titre="Progrès" />
@@ -23,14 +24,14 @@ export default function Progres({ cible }: { cible?: string }) {
       <section id="tests"><Tests tests={tests} /></section>
       <section>
         <h2>Réussite par règle</h2>
-        {!regles.length && <p className="doux">Fais une première série de Written Expression pour voir tes taux.</p>}
-        {regles.map((r) => (
+        {!groupes.length && <p className="doux">Fais une première séance pour voir tes taux.</p>}
+        {groupes.map((g) => <div key={g.l}>{groupes.length > 1 && <h3>{NOM[g.l]}</h3>}{g.regles.map((r) => (
           <div key={r.regle}>
-            <div className="nb" style={{ display: 'flex', justifyContent: 'space-between' }}><span>{REGLES[r.regle] ?? r.regle}</span><strong>{Math.round(r.taux * 100)} %</strong></div>
+            <div className="nb" style={{ display: 'flex', justifyContent: 'space-between' }}><span>{REGLES[r.regle] ?? titreRegle(r.regle) ?? r.regle}</span><strong>{Math.round(r.taux * 100)} %</strong></div>
             <Barre valeur={r.taux} />
           </div>
-        ))}
-        {regles.length > 0 && <p className="doux">Sur tes 20 dernières réponses par règle, la plus faible en haut.</p>}
+        ))}</div>)}
+        {groupes.length > 0 && <p className="doux">Sur tes 20 dernières réponses par règle, la plus faible en haut.</p>}
       </section>
       <section id="noter"><Noter /></section>
       <section>

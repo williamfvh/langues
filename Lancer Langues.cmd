@@ -1,7 +1,6 @@
 @echo off
 cd /d "%~dp0"
 set "PATH=%ProgramFiles%\nodejs;%PATH%"
-curl -s -o nul http://localhost:4173/ && (start "" http://localhost:4173/ & exit /b 0)
 if not exist node_modules call npm install
 call npm run build
 if errorlevel 1 (
@@ -11,6 +10,8 @@ if errorlevel 1 (
   exit /b 1
 )
 echo.
+rem Deja lance : la nouvelle version est servie par la fenetre deja ouverte.
+curl -s -f -o nul http://localhost:4173/langues-ok && (start "" http://localhost:4173/ & exit /b 0)
 echo Laisse cette fenetre ouverte pendant que tu utilises l'app.
-call npx vite preview --port 4173 --strictPort --open
+node serveur.mjs 4173 --ouvrir
 pause

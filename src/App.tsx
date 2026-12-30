@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect } from 'react'
 import { lire } from './lib/db'
 import { useRoute } from './lib/ui'
-import { Anglais, Entrainement, HorsApp } from './pages/Anglais'
+import { Anglais, Entrainement, HorsApp, SeanceEn } from './pages/Anglais'
 import Aujourdhui from './pages/Aujourdhui'
 import { Cartes, RevisionCartes } from './pages/Cartes'
 import { Espagnol, SeanceEspagnol } from './pages/Espagnol'
@@ -22,7 +22,7 @@ export default function App() {
   return (
     <>
       <main>
-        {page === 'reglages' ? <Reglages /> : page === 'anglais' ? (action === 'entrainement' ? <Entrainement n={Number(param) || 10} regle={param2} /> : action === 'hors-app' ? <HorsApp /> : <Anglais />)
+        {page === 'reglages' ? <Reglages /> : page === 'anglais' ? (action === 'entrainement' ? <Entrainement n={Number(param) || 10} regle={param2} /> : action === 'seance' ? <SeanceEn key={param} id={param} /> : action === 'hors-app' ? <HorsApp /> : <Anglais />)
           : page === 'espagnol' ? (action === 'seance' ? <SeanceEspagnol key={param} id={param} /> : <Espagnol />)
           : page === 'cartes' ? (action === 'revision' ? <RevisionCartes key={param} langue={param === 'es' ? 'es' : 'en'} /> : <Cartes />)
           : page === 'progres' ? <Progres cible={action} /> : <Aujourdhui />}

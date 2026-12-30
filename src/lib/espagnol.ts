@@ -15,18 +15,24 @@ export function comparer(saisie: string, reponses: string[]): 'juste' | 'accent'
   return reponses.some((r) => sansAccent(lisse(r)) === sansAccent(s)) ? 'accent' : 'faux'
 }
 
-/** Première leçon non acquise, ou null quand le programme est terminé. */
-export const prochaine = (acquises: string[]) => LECONS.find((l) => !acquises.includes(l.id)) ?? null
-
-export function consigne(l: Lecon, phrases: string[]): string {
-  return `Tu es mon professeur d'espagnol. Je suis francophone, niveau A2, objectif B2. Je travaille ce point : « ${l.titre} ».
-
-Voici mes 5 phrases, avec la consigne de chacune :
-${phrases.map((p, i) => `${i + 1}. (${l.ecrire[i]}) ${p.trim()}`).join('\n')}
-
-Corrige-les ainsi, en français :
+const demande = `Corrige ainsi, en français :
 1. Pour chaque phrase : la version corrigée, puis chaque erreur expliquée en une ligne simple. Si la phrase est juste, dis-le sans rien inventer.
 2. Signale à part les erreurs sur le point travaillé, les mots français hispanisés et les faux amis.
 3. Propose une version plus naturelle quand c'est utile, sans dépasser le niveau B1.
 4. Termine par mes 2 erreurs les plus importantes, puis 3 cartes Anki au plus dans un bloc de code. Une carte par ligne, trois colonnes séparées par une tabulation : recto, verso, explication. Le recto est une phrase à trou avec ___, la traduction en français d'abord.`
-}
+const intro = (l: Lecon) => `Tu es mon professeur d'espagnol. Je suis francophone, niveau A2, objectif B1. Je travaille ce point : « ${l.titre} ».`
+
+export const consigne = (l: Lecon, phrases: string[]) => `${intro(l)}
+
+Voici mes 5 phrases, avec la consigne de chacune :
+${phrases.map((p, i) => `${i + 1}. (${l.ecrire[i]}) ${p.trim()}`).join('\n')}
+
+${demande}`
+
+export const consigneTexte = (l: Lecon, sujet: string, texte: string) => `${intro(l)}
+
+Sujet : ${sujet}
+Voici mon texte :
+${texte.trim()}
+
+${demande}`

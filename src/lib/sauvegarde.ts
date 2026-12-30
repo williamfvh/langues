@@ -1,3 +1,4 @@
+import { creneauxValides } from './creneaux'
 import { db } from './db'
 
 export const TABLES = ['cartes', 'revisions', 'seances', 'reponses', 'tests', 'textes', 'reglages'] as const
@@ -26,7 +27,7 @@ const valide: Record<Nom, (l: any) => boolean> = {
   reponses: (l) => texte(l.id) && texte(l.question) && texte(l.regle) && typeof l.juste === 'boolean' && nombre(l.ts),
   tests: (l) => texte(l.id) && jourOk(l.jour) && scoreOk(l.L) && scoreOk(l.S) && scoreOk(l.R),
   textes: (l) => texte(l.id) && texte(l.lecon) && nombre(l.ts) && Array.isArray(l.phrases) && l.phrases.every(texte),
-  reglages: (l) => texte(l.cle) && (l.cle !== 'dateToefl' || jourOk(l.valeur)) && (l.cle !== 'theme' || l.valeur === 'clair' || l.valeur === 'sombre'),
+  reglages: (l) => texte(l.cle) && (l.cle !== 'dateToefl' || jourOk(l.valeur)) && (l.cle !== 'creneaux' || creneauxValides(l.valeur)) && (l.cle !== 'theme' || l.valeur === 'clair' || l.valeur === 'sombre'),
 }
 
 /** Vérifie tout avant de toucher aux données : un fichier abîmé ne doit rien effacer. */

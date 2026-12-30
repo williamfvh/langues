@@ -1,0 +1,69 @@
+{
+  "aide": "Textes de Reading. La bonne réponse est TOUJOURS la première de « choix ». « mots » : [anglais, français, phrase à trou].",
+  "textes": [
+    {
+      "id": "lecture-1", "titre": "Preserving food in containers",
+      "paragraphes": [
+        "At the end of the eighteenth century, feeding armies and ships far from home was a serious problem. Salted and dried foods lasted, but they were monotonous and lacked nutrients. The French government offered a prize to anyone who could find a better method, and it was eventually awarded to Nicolas Appert, a confectioner. Appert placed food in thick glass bottles, sealed them, and heated them in boiling water for hours. The food stayed edible for months.",
+        "Appert could not explain why his method worked. He believed that the removal of air was the decisive factor. Only about half a century later did Louis Pasteur demonstrate that heat destroys the microorganisms responsible for spoilage. In the meantime, practice had moved ahead of theory: in Britain, glass had been replaced by tin-coated iron, which did not break and was easier to transport.",
+        "The new containers had one notable drawback. The earliest were so thick that they had to be opened with a hammer and chisel. Dedicated can openers did not become common until the second half of the nineteenth century, when manufacturers began to use thinner metal."
+      ],
+      "questions": [
+        { "q": "What is the main topic of the passage?", "choix": ["The early development of a way to preserve food", "The scientific work that made Louis Pasteur famous", "The diet of French soldiers", "The history of glass bottles"], "explication": "Seule réponse qui couvre les trois paragraphes. Les autres sont des détails." },
+        { "q": "The word \"monotonous\" in paragraph 1 is closest in meaning to", "choix": ["lacking variety", "expensive", "difficult to cook", "unhealthy"], "explication": "mono = un seul : toujours pareil. « lacked nutrients » est une autre idée." },
+        { "q": "According to the passage, Appert thought that food was preserved because", "choix": ["the air had been removed", "the heat killed microorganisms", "the glass was thick", "salt had been added"], "explication": "« He believed that the removal of air… » La vraie cause, la chaleur, est venue plus tard." },
+        { "q": "It can be inferred that the method was used in Britain", "choix": ["before anyone understood why it worked", "only after Pasteur's discovery", "mainly with glass bottles", "for the first time by Appert himself"], "explication": "« In the meantime, practice had moved ahead of theory »." },
+        { "q": "All of the following are mentioned about metal containers EXCEPT", "choix": ["they were cheaper than glass", "they did not break", "they were hard to open", "they later became thinner"], "explication": "EXCEPT : coche ce que tu retrouves. Le prix n'apparaît nulle part." }
+      ],
+      "mots": [["spoilage", "la détérioration (des aliments)", "Heat destroys the microorganisms responsible for ___."], ["drawback", "l'inconvénient", "The new containers had one notable ___."], ["edible", "comestible", "The food stayed ___ for months."], ["to seal", "fermer hermétiquement", "He placed food in bottles and ___ them."], ["eventually", "finalement (pas « éventuellement »)", "The prize was ___ awarded to Appert."], ["to lack", "manquer de", "Dried foods ___ nutrients."]]
+    },
+    {
+      "id": "lecture-2", "titre": "Urban heat islands",
+      "paragraphes": [
+        "On a calm summer night, the center of a large city can be several degrees warmer than the countryside around it. Meteorologists call this phenomenon an urban heat island. The difference is usually greatest a few hours after sunset, when rural areas have already cooled but the city has not.",
+        "Several factors account for the effect. Dark surfaces such as asphalt absorb sunlight during the day and release it slowly as heat. Tall buildings trap that heat between their walls and block the wind that would otherwise carry it away. Vehicles, factories, and air conditioners add heat of their own. Finally, cities have less vegetation. Plants cool the air because water evaporates from their leaves, a process that uses energy.",
+        "Because the causes are well understood, so are many of the remedies. Painting roofs white or covering them with plants can reduce the temperature of a building considerably, and rows of trees along streets provide shade as well as evaporation. Such measures are most effective when they are adopted over a wide area; a single green roof benefits the people who live beneath it but does little for the neighborhood."
+      ],
+      "questions": [
+        { "q": "What does the passage mainly discuss?", "choix": ["The causes of a city climate effect and ways to reduce it", "Why people who live in large cities prefer to leave them in summer", "How asphalt is produced", "The work of meteorologists"], "explication": "Paragraphe 2 : les causes. Paragraphe 3 : les remèdes." },
+        { "q": "When is the temperature difference usually greatest?", "choix": ["Some hours after the sun goes down", "At noon", "Just before the sun rises in the morning", "In the middle of winter"], "explication": "« a few hours after sunset », reformulé dans la réponse." },
+        { "q": "The word \"it\" in \"carry it away\" (paragraph 2) refers to", "choix": ["heat", "wind", "a building", "sunlight"], "explication": "Remplace dans la phrase : le vent emporterait la chaleur." },
+        { "q": "The word \"remedies\" in paragraph 3 is closest in meaning to", "choix": ["solutions", "medicines", "reasons", "dangers"], "explication": "Le contexte décide : on parle d'actions contre un problème, pas de médicaments." },
+        { "q": "The author mentions a single green roof in order to show that", "choix": ["isolated actions have a limited effect", "green roofs are too expensive for most owners", "plants do not cool buildings", "neighborhoods dislike them"], "explication": "« does little for the neighborhood » : il faut agir sur une grande surface." }
+      ],
+      "mots": [["to account for", "expliquer, être la cause de", "Several factors ___ for the effect."], ["to release", "libérer", "Dark surfaces ___ the heat slowly at night."], ["to trap", "piéger, retenir", "Tall buildings ___ heat between their walls."], ["otherwise", "autrement, sinon", "Walls block the wind that would ___ carry the heat away."], ["considerably", "nettement", "White roofs reduce the temperature ___."], ["beneath", "sous", "It benefits the people who live ___ it."]]
+    },
+    {
+      "id": "lecture-3", "titre": "The nervous system of the octopus",
+      "paragraphes": [
+        "The octopus is a mollusk, a relative of snails and clams, yet its behavior sets it apart from them. In laboratories, octopuses have learned to open jars, to distinguish shapes, and to find their way through simple mazes. Such abilities have attracted the attention of biologists who study how intelligence evolves.",
+        "The animal's nervous system is organized in an unusual way. An octopus has roughly five hundred million neurons, but only a minority of them are located in the central brain. About two thirds are distributed along its eight arms. As a result, an arm can carry out many movements, such as grasping an object, without detailed instructions from the brain. The suckers on the arms can also taste what they touch.",
+        "This arrangement evolved independently of ours. The last common ancestor of octopuses and humans lived more than five hundred million years ago and probably had only a very simple nervous system. Comparing the two groups therefore offers scientists a rare opportunity: whatever features they share are unlikely to have been inherited, and may instead reveal what complex behavior requires. Research is nevertheless difficult, since most species live for only one or two years."
+      ],
+      "questions": [
+        { "q": "What is the best title for the passage?", "choix": ["An Unusual Path to Complex Behavior", "How to Train an Octopus", "The Diet of Mollusks", "Why Octopuses Live Briefly"], "explication": "Le titre couvre l'ensemble : comportement, système nerveux, évolution séparée." },
+        { "q": "The phrase \"sets it apart from\" in paragraph 1 is closest in meaning to", "choix": ["makes it different from", "separates it by force from", "makes it similar to", "protects it from"], "explication": "« yet » annonce une opposition avec les autres mollusques." },
+        { "q": "According to the passage, most of an octopus's neurons are found in", "choix": ["its arms", "its central brain", "its eyes", "its stomach"], "explication": "« About two thirds are distributed along its eight arms »." },
+        { "q": "Why does the author mention the last common ancestor?", "choix": ["To show that the two nervous systems developed separately", "To prove that humans came from octopuses", "To describe an ancient animal in detail", "To explain why octopuses have eight arms and humans do not"], "explication": "« evolved independently of ours » : l'ancêtre en est la preuve." },
+        { "q": "What makes octopuses hard to study?", "choix": ["Their short lives", "Their size", "Their dangerous suckers", "Their lack of intelligence"], "explication": "« since most species live for only one or two years »." }
+      ],
+      "mots": [["roughly", "environ", "An octopus has ___ five hundred million neurons."], ["to carry out", "exécuter, réaliser", "An arm can ___ many movements by itself."], ["to grasp", "saisir", "The arm can ___ an object."], ["unlikely", "peu probable", "These features are ___ to have been inherited."], ["whatever", "tout ce que, quel que soit", "___ features they share may be useful."], ["to evolve", "évoluer", "This arrangement ___ independently of ours."]]
+    },
+    {
+      "id": "lecture-4", "titre": "The power of the tides",
+      "paragraphes": [
+        "Of all the renewable sources of energy, tides are perhaps the most predictable. Winds drop and clouds hide the sun, but the times and heights of the tides can be calculated years in advance, because they depend chiefly on the positions of the moon and the sun.",
+        "One way to exploit them is to build a barrage, a kind of dam across the mouth of a river. Water enters as the tide rises; gates are then closed, and the water is released through turbines once the sea outside has fallen. The barrage on the Rance River in Brittany, which opened in 1966, has worked on this principle for decades. Its success, however, has rarely been imitated. Few coasts have a sufficient difference between high and low tide, construction is costly, and a barrage alters the habitat of fish and birds.",
+        "Engineers have consequently turned to a second approach: turbines placed on the sea floor, driven directly by the current, much as windmills are driven by the wind. They are less visible and can be added gradually. On the other hand, salt water corrodes metal, and repairs at sea are slow. Whether such turbines will ever supply more than a modest share of electricity remains uncertain."
+      ],
+      "questions": [
+        { "q": "What is the passage mainly about?", "choix": ["Two ways of producing electricity from tides", "The influence of the moon on the sea", "The construction of dams across the rivers of Brittany", "The advantages of wind power"], "explication": "Un barrage, puis « a second approach »." },
+        { "q": "According to paragraph 1, tides differ from wind and sunlight because they", "choix": ["can be forecast far ahead", "are more powerful", "cost nothing", "are found everywhere"], "explication": "« predictable… years in advance »." },
+        { "q": "The word \"alters\" in paragraph 2 is closest in meaning to", "choix": ["changes", "improves", "destroys", "imitates"], "explication": "alter = modifier. « destroy » va trop loin." },
+        { "q": "All of the following are given as reasons why barrages are rare EXCEPT", "choix": ["they quickly stop working", "they are expensive to build", "few places are suitable", "they affect wildlife"], "explication": "Celui de la Rance marche depuis des décennies : c'est l'intrus." },
+        { "q": "What is the author's attitude toward sea-floor turbines?", "choix": ["Cautious", "Enthusiastic", "Hostile", "Amused"], "explication": "Avantages, puis limites, et « remains uncertain » : prudence." }
+      ],
+      "mots": [["chiefly", "principalement", "Tides depend ___ on the moon and the sun."], ["sufficient", "suffisant", "Few coasts have a ___ difference in height."], ["to alter", "modifier", "A barrage ___ the habitat of fish."], ["consequently", "par conséquent", "Engineers have ___ turned to a second approach."], ["gradually", "peu à peu", "Turbines can be added ___."], ["to supply", "fournir", "They ___ a modest share of electricity."]]
+    }
+  ]
+}

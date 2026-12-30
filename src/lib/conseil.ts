@@ -46,21 +46,22 @@ export function alerte(seances: Seance[], j: string): { texte: string; langues: 
   return { texte, langues: vides.map((v) => v.langue) }
 }
 
-export function conseiller(e: { jour: string; seances: Seance[]; dues: Record<Langue, number>; lecon: string; testCetteSemaine: boolean }): Conseil {
+export function conseiller(e: { jour: string; seances: Seance[]; dues: Record<Langue, number>; lecon: string; anglais: string | null; testCetteSemaine: boolean; prevu?: Langue | null }): Conseil {
   const { jour, seances, dues } = e
   const p = semaineDuPlan(jour)
   const espagnol: Conseil = { titre: "Séance d'espagnol, 20 min", detail: e.lecon, lien: '#/espagnol/seance' }
   const written: Conseil = {
-    titre: "Séance d'anglais, 20 min",
-    detail: `Written Expression${p?.regle ? ` : ${p.theme}` : ', sur tes points faibles'}. 20 questions.`,
-    lien: '#/anglais/entrainement/20',
+    titre: "Séance d'anglais",
+    detail: e.anglais ?? 'Parcours terminé : 20 questions sur tes points faibles.',
+    lien: e.anglais ? '#/anglais/seance' : '#/anglais/entrainement/20',
   }
   const a = alerte(seances, jour)
-  if (a) return a.langues[0] === 'en' ? written : espagnol
+  if (a && !e.prevu) return a.langues[0] === 'en' ? written : espagnol
 
   let anglais = written
   if (p?.section === 'Mesure' && !e.testCetteSemaine) anglais = { titre: 'Test blanc', detail: p.theme, lien: '#/progres/tests' }
-  else if (p && !p.regle && !['Mesure', 'Ciblé', 'Confiance'].includes(p.section)) anglais = { titre: `Séance d'anglais : ${p.section}`, detail: p.theme, lien: '#/anglais/hors-app' }
+
+  if (e.prevu) return e.prevu === 'en' ? (a ? written : anglais) : espagnol
 
   const en = bilanSemaine(seances, 'en', jour).minutes / BUT_ANGLAIS_MIN
   const es = bilanSemaine(seances, 'es', jour).nombre / BUT_ESPAGNOL

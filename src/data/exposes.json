@@ -1,0 +1,68 @@
+{
+  "aide": "Textes longs à écouter (Parts B et C). « lignes » : [voix, phrase], voix 1 ou 2. La bonne réponse est TOUJOURS la première de « choix ».",
+  "textes": [
+    {
+      "id": "expose-1", "titre": "Two students talk about a field trip",
+      "lignes": [
+        [1, "Did you sign up for the geology field trip?"], [2, "Not yet. When does it leave?"],
+        [1, "Saturday at seven in the morning, from the parking lot behind the science building."], [2, "Seven? I work at the bookstore until midnight on Fridays."],
+        [1, "You can sleep on the bus. It takes almost three hours to get to the canyon."], [2, "True. What do we have to bring?"],
+        [1, "Good boots, water, and a notebook. Lunch is provided."], [2, "And is it required for the course?"],
+        [1, "No, but Professor Hill says that students who go can write a trip report instead of taking the second quiz."], [2, "In that case, I'll sign up this afternoon. I did badly on the first quiz."]
+      ],
+      "questions": [
+        { "q": "Where will the bus leave from?", "choix": ["A parking lot", "The bookstore", "The canyon", "The student center"], "explication": "the parking lot behind the science building." },
+        { "q": "Why is the departure time a problem?", "choix": ["One of the students works late the night before", "The bus takes too long to get to the canyon", "The first quiz takes place that same Saturday morning", "The bookstore opens at seven"], "explication": "I work until midnight on Fridays : raison donnée indirectement." },
+        { "q": "What do students NOT need to bring?", "choix": ["Food", "Boots", "Water", "A notebook"], "explication": "Lunch is provided = le repas est fourni. Attention aux questions avec NOT." },
+        { "q": "What can students do if they go on the trip?", "choix": ["Skip the second quiz", "Skip the final exam", "Take the first quiz again", "Leave class early"], "explication": "a trip report instead of the second quiz." }
+      ]
+    },
+    {
+      "id": "expose-2", "titre": "A conversation about a library fine",
+      "lignes": [
+        [1, "Hello. I'd like to check out these two books, please."], [2, "I'm sorry, but your account is blocked. You have an overdue book."],
+        [1, "That's strange. I returned everything before the break."], [2, "It says here that the book is called Modern Bridges. It was due three weeks ago."],
+        [1, "Oh, that one! I left it in the engineering library, not here."], [2, "Then it may still be on a cart over there. Books returned to another branch can take several days to be recorded."],
+        [1, "Three weeks is more than several days."], [2, "You're right. Let me call them. If they find it, I'll cancel the fine and you can take these today."]
+      ],
+      "questions": [
+        { "q": "Why can't the student borrow the books at first?", "choix": ["The records show a late book", "The books are reserved for another student", "The library is closing", "The student has no card"], "explication": "overdue = en retard. account is blocked." },
+        { "q": "Where did the student leave the book?", "choix": ["At a different library", "At home", "On a bridge", "In a classroom on campus"], "explication": "in the engineering library, not here." },
+        { "q": "What does the librarian offer to do?", "choix": ["Telephone the other library", "Buy another copy", "Look for the book on the cart in person", "Lend the books for one day"], "explication": "Let me call them." },
+        { "q": "What will happen if the book is found?", "choix": ["The student will not have to pay", "The student will pay half", "The student must wait three weeks", "The account will stay blocked"], "explication": "I'll cancel the fine : la réponse reformule, elle ne répète pas." }
+      ]
+    },
+    {
+      "id": "expose-3", "titre": "A talk about cork",
+      "lignes": [
+        [1, "Today we'll look at an unusual material: cork."], [1, "Cork is the bark of a particular oak tree that grows around the western Mediterranean, above all in Portugal and Spain."],
+        [1, "What makes the tree special is that its bark can be removed without killing it."], [1, "Workers cut the bark off by hand, usually in summer, and the tree slowly grows a new layer."],
+        [1, "They must then wait about nine years before the next harvest."], [1, "Under a microscope, cork looks like millions of tiny closed boxes filled with air."],
+        [1, "That is why it floats, why it keeps heat in, and why it returns to its shape after you press it."], [1, "In fact, the scientist Robert Hooke was looking at cork in the seventeenth century when he first used the word cell for these little boxes."],
+        [1, "Next time, we'll compare cork with modern plastic foams."]
+      ],
+      "questions": [
+        { "q": "What is the talk mainly about?", "choix": ["The origin and properties of a natural material", "How to plant oak trees", "The life and discoveries of the scientist Robert Hooke", "The invention of plastic"], "explication": "Idée principale : elle couvre tout l'exposé, pas un détail." },
+        { "q": "Why is the cork oak unusual?", "choix": ["It survives when its bark is removed", "It can grow in any climate around the world", "It has no bark", "It grows only in summer"], "explication": "its bark can be removed without killing it." },
+        { "q": "How long do workers wait between harvests?", "choix": ["About nine years", "One summer", "Nineteen years", "Several months"], "explication": "Note les chiffres pendant l'écoute : les notes sont permises." },
+        { "q": "What will the speaker probably discuss next?", "choix": ["Artificial materials", "Other scientists of that century", "Spanish forests", "Microscopes"], "explication": "La fin annonce la suite : modern plastic foams." }
+      ]
+    },
+    {
+      "id": "expose-4", "titre": "A talk about standard time",
+      "lignes": [
+        [1, "Before the railroads, every town kept its own time."], [1, "Noon was simply the moment when the sun was highest, so clocks in two towns could differ by several minutes."],
+        [1, "Nobody minded, because no one could travel fast enough to notice."], [1, "Trains changed that. Imagine a schedule in which each station uses a different clock."],
+        [1, "It was confusing for passengers, and it was dangerous, since two trains might share one track."], [1, "In Britain, the railway companies began to adopt London time in the 1840s."],
+        [1, "In North America, the railroads introduced time zones in November 1883."], [1, "Interestingly, the United States government did not make these zones official by law until 1918."],
+        [1, "So for thirty-five years, the country ran on a system created by private companies."]
+      ],
+      "questions": [
+        { "q": "What is the main topic of the talk?", "choix": ["How railroads led to standard time", "How to build a clock", "The history of London", "Why early trains had so many serious accidents"], "explication": "L'idée revient du début à la fin : trains → heure commune." },
+        { "q": "How did towns decide when it was noon?", "choix": ["By the position of the sun", "By asking the nearest railroad station", "By law", "By using London time"], "explication": "the moment when the sun was highest." },
+        { "q": "Why were different local times dangerous?", "choix": ["Trains could use the same track at once", "Passengers often got off at the wrong station", "Clocks were heavy", "Trains traveled too slowly"], "explication": "two trains might share one track." },
+        { "q": "What does the speaker find interesting about the law?", "choix": ["It came long after the system was in use", "It was never passed", "It was written by a group of railroad passengers", "It ended the time zones"], "explication": "1883 puis 1918 : la loi est arrivée trente-cinq ans après." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,614 @@
+{
+  "aide": "Complète chaque leçon de espagnol.json (même id). « texte » : une phrase par ligne, lue par la voix du téléphone. La bonne réponse est TOUJOURS la première de « choix ». « mots » : fr, es (ce qui va dans le trou), phrase ; en option dico (forme du dictionnaire), indice (français affiché avec le trou), autres (synonymes acceptés). « trous » : phrases réservées aux révisions mélangées.",
+  "suites": {
+    "passe-reguliers": {
+      "titre": "Un sábado en Lyon",
+      "texte": [
+        "El sábado me levanté tarde y desayuné con mi pareja.",
+        "Después limpiamos el piso y yo bajé la basura.",
+        "Por la tarde salí con dos amigos y caminamos por el centro.",
+        "Compré unos zapatos, pero no encontré nada para mi madre.",
+        "A las ocho cenamos en un restaurante barato cerca del río.",
+        "Mi amigo Pablo comió demasiado y no tomó postre.",
+        "Luego tomamos algo en un bar y hablamos hasta medianoche.",
+        "Al final volví a casa a pie, porque perdí el último metro."
+      ],
+      "questions": [
+        {"q":"¿Qué hizo por la mañana?","choix":["Limpió el piso","Compró zapatos","Cenó con amigos"]},
+        {"q":"¿Qué no encontró?","choix":["Un regalo para su madre","Unos zapatos","El restaurante"]},
+        {"q":"¿Por qué volvió a pie?","choix":["Perdió el metro","Vive muy cerca","No tenía dinero"]}
+      ],
+      "mots": [
+        {"fr":"l'appartement","es":"el piso","phrase":"Limpiamos ___ el sábado.","autres":["el apartamento","el departamento"]},
+        {"fr":"les poubelles","es":"la basura","phrase":"Tienes que bajar ___."},
+        {"fr":"les chaussures","es":"unos zapatos","phrase":"Me compré ___ negros.","dico":"los zapatos","indice":"des chaussures","autres":["zapatos"]},
+        {"fr":"le dessert","es":"postre","phrase":"De ___ quiero fruta.","dico":"el postre","indice":"dessert"},
+        {"fr":"trop","es":"demasiado","phrase":"Ayer comí ___."},
+        {"fr":"à pied","es":"a pie","phrase":"Vuelvo a casa ___.","autres":["andando","caminando"]},
+        {"fr":"près de","es":"cerca de","phrase":"Vivo ___ la estación."},
+        {"fr":"ensuite, puis","es":"luego","phrase":"Cenamos y ___ salimos.","autres":["después"]},
+        {"fr":"à la fin, finalement","es":"al final","phrase":"___ no fuimos a la fiesta.","autres":["finalmente"]},
+        {"fr":"dîner","es":"cenar","phrase":"¿A qué hora vamos a ___?"}
+      ],
+      "trous": [
+        {"phrase":"Anoche nosotros ___ (cenar) a las diez.","reponses":["cenamos"],"explication":"nosotros + -ar → -amos."},
+        {"phrase":"El lunes pasado yo ___ (perder) las llaves.","reponses":["perdí"],"explication":"yo + -er → -í."},
+        {"phrase":"¿Cuándo ___ (llegar, tú) a Lyon?","reponses":["llegaste"],"explication":"tú + -ar → -aste."},
+        {"phrase":"Mi vecino ___ (abrir) la puerta y me ayudó.","reponses":["abrió"],"explication":"él + -ir → -ió."},
+        {"phrase":"Ellas ___ (escribir) un correo ayer.","reponses":["escribieron"],"explication":"ellas + -ir → -ieron."}
+      ],
+      "oral": "Raconte ta journée d'hier, du réveil au coucher."
+    },
+    "passe-irreguliers": {
+      "titre": "Un viaje con problemas",
+      "texte": [
+        "El año pasado mi hermano y yo fuimos a Valencia en tren.",
+        "El primer día hizo mucho calor y fuimos a la playa.",
+        "Vimos el mar por la mañana, cuando todavía no había gente.",
+        "Mi hermano no se puso crema y al día siguiente tuvo fiebre.",
+        "Tuvimos que ir a la farmacia a comprar una pomada.",
+        "La farmacéutica fue muy amable y nos dio un consejo.",
+        "Hicimos la maleta el domingo, pero yo olvidé el cargador.",
+        "A pesar de todo, fue un viaje estupendo."
+      ],
+      "questions": [
+        {"q":"¿Qué tiempo hizo el primer día?","choix":["Hizo calor","Hizo frío","Llovió"]},
+        {"q":"¿Por qué tuvo fiebre el hermano?","choix":["Tomó demasiado sol sin crema","Comió algo malo","Durmió poco"]},
+        {"q":"¿Qué olvidó el narrador?","choix":["El cargador","La maleta","La crema"]}
+      ],
+      "mots": [
+        {"fr":"la plage","es":"la playa","phrase":"En agosto vamos a ___."},
+        {"fr":"la fièvre","es":"fiebre","phrase":"Estoy en la cama porque tengo ___.","dico":"la fiebre","indice":"fièvre"},
+        {"fr":"la valise","es":"la maleta","phrase":"Tengo que hacer ___ esta noche.","autres":["las maletas","mi maleta"]},
+        {"fr":"le chargeur","es":"el cargador","phrase":"¿Me prestas ___ del móvil?"},
+        {"fr":"oublier","es":"olvidar","phrase":"No quiero ___ tu cumpleaños."},
+        {"fr":"le lendemain","es":"al día siguiente","phrase":"Llegamos el lunes y ___ fuimos a la playa.","autres":["el día siguiente"]},
+        {"fr":"malgré","es":"a pesar de","phrase":"Salimos ___ la lluvia.","autres":["pese a"]},
+        {"fr":"un conseil","es":"un consejo","phrase":"¿Me das ___?","autres":["algún consejo"]},
+        {"fr":"aimable, gentil","es":"amable","phrase":"La vecina es muy ___.","autres":["simpática"]},
+        {"fr":"faire chaud","es":"hacer calor","phrase":"En julio va a ___."}
+      ],
+      "trous": [
+        {"phrase":"El año pasado nosotros ___ (hacer) un viaje a Portugal.","reponses":["hicimos"],"explication":"hacer, nosotros → hicimos."},
+        {"phrase":"¿Adónde ___ (ir, tú) el domingo pasado?","reponses":["fuiste"],"explication":"ir, tú → fuiste."},
+        {"phrase":"Ayer Ana ___ (tener) que trabajar hasta tarde.","reponses":["tuvo"],"explication":"tener, ella → tuvo, sans accent."},
+        {"phrase":"Anoche yo ___ (ver) un documental muy bueno.","reponses":["vi"],"explication":"ver, yo → vi, sans accent."},
+        {"phrase":"Los exámenes ___ (ser) muy largos el semestre pasado.","reponses":["fueron"],"explication":"ser, ellos → fueron."}
+      ],
+      "oral": "Raconte un voyage où quelque chose s'est mal passé."
+    },
+    "ser": {
+      "titre": "Mi compañera de clase",
+      "texte": [
+        "Mi compañera de clase se llama Inés y es de Granada.",
+        "Es ingeniera, como su madre, y es muy trabajadora.",
+        "Es alta y morena, y sus ojos son verdes.",
+        "Es una chica tranquila, pero también es divertida.",
+        "Su familia es bastante grande: son cinco hermanos.",
+        "La casa de sus padres es antigua y es de piedra.",
+        "Su cumpleaños es el tres de mayo.",
+        "Este año la fiesta es en un bar del centro, y es a las nueve."
+      ],
+      "questions": [
+        {"q":"¿De dónde es Inés?","choix":["De Granada","De Lyon","De Madrid"]},
+        {"q":"¿Cómo es su casa familiar?","choix":["Es vieja y de piedra","Es moderna","Es de madera"]},
+        {"q":"¿Dónde es la fiesta?","choix":["En un bar","En casa de sus padres","En la escuela"]}
+      ],
+      "mots": [
+        {"fr":"le ou la camarade de classe","es":"compañero de clase","phrase":"Pablo es mi ___.","dico":"el compañero / la compañera de clase","indice":"camarade de classe"},
+        {"fr":"travailleur","es":"trabajador","phrase":"Mi hermano es muy ___."},
+        {"fr":"brun","es":"moreno","phrase":"Mi padre es alto y ___."},
+        {"fr":"drôle, amusant","es":"divertido","phrase":"Tu amigo es muy ___.","autres":["gracioso"]},
+        {"fr":"calme","es":"tranquilo","phrase":"Es un barrio ___."},
+        {"fr":"assez","es":"bastante","phrase":"El examen es ___ difícil."},
+        {"fr":"la pierre","es":"piedra","phrase":"Es una casa de ___.","dico":"la piedra","indice":"pierre"},
+        {"fr":"l'anniversaire","es":"el cumpleaños","phrase":"Hoy es ___ de mi madre."},
+        {"fr":"vieux, ancien","es":"antiguo","phrase":"El edificio es muy ___.","autres":["viejo"]},
+        {"fr":"aussi","es":"también","phrase":"Yo ___ soy de Lyon."}
+      ],
+      "trous": [
+        {"phrase":"La reunión ___ a las nueve en la sala 12.","reponses":["es"],"explication":"Un événement a lieu → ser."},
+        {"phrase":"Vosotros ___ de Sevilla, ¿verdad?","reponses":["sois"],"explication":"Origine, vosotros → sois."},
+        {"phrase":"¿Qué hora es? ___ la una y media.","reponses":["es"],"explication":"la una → singulier : es."},
+        {"phrase":"Estas llaves ___ de mi compañera.","reponses":["son"],"explication":"Appartenance → ser de."},
+        {"phrase":"Mi hermana ___ profesora de matemáticas.","reponses":["es"],"explication":"Métier → ser, sans article."}
+      ],
+      "oral": "Décris ton meilleur ami ou ta meilleure amie : origine, physique, caractère, études."
+    },
+    "estar": {
+      "titre": "Una llamada",
+      "texte": [
+        "Hola, mamá, estoy en la estación de Perrache.",
+        "Estoy bien, pero estoy un poco cansado por los exámenes.",
+        "La estación está llena porque los trenes están parados.",
+        "Mi tren está en Dijon y llega con una hora de retraso.",
+        "Ahora estoy tomando un café, que además está frío.",
+        "Los otros viajeros están enfadados, y yo estoy aburrido.",
+        "Lucas está conmigo; está hablando con una chica muy simpática.",
+        "¿Está papá en casa? Dile que estoy listo para la cena."
+      ],
+      "questions": [
+        {"q":"¿Por qué hay mucha gente en la estación?","choix":["Los trenes no salen","Es fin de semana","Hay una fiesta"]},
+        {"q":"¿Cómo está el café?","choix":["Frío","Muy caliente","Dulce"]},
+        {"q":"¿Cómo están los otros viajeros?","choix":["Enfadados","Contentos","Dormidos"]}
+      ],
+      "mots": [
+        {"fr":"fatigué","es":"cansado","phrase":"Hoy estoy muy ___.","autres":["cansada"]},
+        {"fr":"plein","es":"lleno","phrase":"El autobús está ___."},
+        {"fr":"le retard","es":"retraso","phrase":"El tren tiene una hora de ___.","dico":"el retraso","indice":"retard"},
+        {"fr":"fâché, en colère","es":"enfadado","phrase":"Mi jefe está ___ conmigo.","autres":["enojado"]},
+        {"fr":"de plus, en plus","es":"además","phrase":"Es barato y ___ está cerca."},
+        {"fr":"prêt","es":"listo","phrase":"¿Estás ___ para salir?","autres":["lista","preparado","preparada"]},
+        {"fr":"avec moi","es":"conmigo","phrase":"¿Quieres venir ___?"},
+        {"fr":"maintenant","es":"ahora","phrase":"___ no puedo hablar."},
+        {"fr":"froid","es":"frío","phrase":"El café está ___."},
+        {"fr":"un peu","es":"un poco","phrase":"Estoy ___ cansado."}
+      ],
+      "trous": [
+        {"phrase":"¿Dónde ___ (vosotros)? Os espero en el bar.","reponses":["estáis"],"explication":"Lieu de personnes → estar."},
+        {"phrase":"Mi hermano está enfermo, por eso ___ en la cama.","reponses":["está"],"explication":"Lieu → estar."},
+        {"phrase":"La sopa ___ muy rica hoy, ¿la has probado?","reponses":["está"],"explication":"Goût constaté d'un plat → estar."},
+        {"phrase":"Los niños ___ jugando en el parque.","reponses":["están"],"explication":"estar + gérondif."},
+        {"phrase":"No ___ (yo) de acuerdo contigo.","reponses":["estoy"],"explication":"estar de acuerdo. Piège : pas « soy de acuerdo »."}
+      ],
+      "oral": "Au téléphone : dis où tu es, comment tu te sens et ce que tu es en train de faire."
+    },
+    "imparfait": {
+      "titre": "Cuando era pequeño",
+      "texte": [
+        "Cuando era pequeño, vivía en un pueblo cerca de la montaña.",
+        "Mi abuela tenía un jardín enorme con muchos árboles.",
+        "Todas las tardes merendábamos pan con chocolate.",
+        "Mi hermano y yo jugábamos al fútbol en la calle, porque casi no había coches.",
+        "Los domingos íbamos al mercado con mi abuelo.",
+        "Él conocía a todo el mundo y siempre nos compraba algo.",
+        "En invierno nevaba mucho y a veces no había escuela.",
+        "No teníamos ordenador, pero nunca estábamos aburridos."
+      ],
+      "questions": [
+        {"q":"¿Dónde jugaban los hermanos?","choix":["En la calle","En el jardín de la escuela","En casa"]},
+        {"q":"¿Qué hacían los domingos?","choix":["Iban al mercado","Merendaban en la montaña","Veían la tele"]},
+        {"q":"¿Por qué no había escuela algunos días?","choix":["Por la nieve","Por el calor","Por el mercado"]}
+      ],
+      "mots": [
+        {"fr":"le village","es":"un pueblo","phrase":"Mis abuelos viven en ___.","dico":"el pueblo","indice":"un village"},
+        {"fr":"goûter (l'après-midi)","es":"merendar","phrase":"¿Qué quieres ___?"},
+        {"fr":"l'arbre","es":"un árbol","phrase":"Hay ___ delante de la casa.","dico":"el árbol","indice":"un arbre"},
+        {"fr":"la rue","es":"calle","phrase":"Vivo en esta ___.","dico":"la calle","indice":"rue"},
+        {"fr":"presque","es":"casi","phrase":"___ no hay gente."},
+        {"fr":"neiger","es":"nevar","phrase":"Mañana va a ___."},
+        {"fr":"l'ordinateur","es":"el ordenador","phrase":"Trabajo con ___.","autres":["un ordenador","mi ordenador","ordenador"]},
+        {"fr":"toujours","es":"siempre","phrase":"Mi abuelo ___ nos ayudaba."},
+        {"fr":"parfois","es":"a veces","phrase":"___ como en la escuela."},
+        {"fr":"tout le monde","es":"todo el mundo","phrase":"___ conoce a mi abuelo."}
+      ],
+      "trous": [
+        {"phrase":"Antes ellos ___ (trabajar) en una fábrica.","reponses":["trabajaban"],"explication":"antes, situation qui dure → imparfait."},
+        {"phrase":"Cuando éramos niños, ___ (ver) a los abuelos cada domingo.","reponses":["veíamos"],"explication":"ver garde le e : veíamos."},
+        {"phrase":"La casa de mi infancia ___ (ser) pequeña, pero muy tranquila.","reponses":["era"],"explication":"Description au passé → imparfait."},
+        {"phrase":"En el colegio, de niño, tú siempre ___ (llegar) tarde.","reponses":["llegabas"],"explication":"siempre → habitude → imparfait."},
+        {"phrase":"De jóvenes, mis padres ___ (ir) a la montaña cada verano.","reponses":["iban"],"explication":"ir est irrégulier : iban."}
+      ],
+      "oral": "Raconte ton enfance : où tu vivais, ce que tu faisais après l'école."
+    },
+    "passe-ou-imparfait": {
+      "titre": "La noche de la tormenta",
+      "texte": [
+        "Era viernes y yo estaba solo en casa.",
+        "Llovía mucho y hacía viento.",
+        "Mientras preparaba la cena, se fue la luz.",
+        "Busqué una vela, pero no recordaba dónde estaba.",
+        "De repente, alguien llamó a la puerta.",
+        "Tenía un poco de miedo, pero abrí.",
+        "Era mi vecina, que llevaba una linterna en la mano.",
+        "Me invitó a su casa, cenamos juntos y jugamos a las cartas.",
+        "Cuando volvió la luz, ya eran las once."
+      ],
+      "questions": [
+        {"q":"¿Qué hacía cuando se fue la luz?","choix":["Preparaba la cena","Dormía","Buscaba una vela"]},
+        {"q":"¿Quién llamó a la puerta?","choix":["Su vecina","Un amigo","La policía"]},
+        {"q":"¿Qué hicieron después de cenar?","choix":["Jugaron a las cartas","Vieron una película","Salieron a la calle"]}
+      ],
+      "mots": [
+        {"fr":"le vent","es":"viento","phrase":"Hoy hace mucho ___.","dico":"el viento","indice":"vent"},
+        {"fr":"la bougie","es":"la vela","phrase":"Enciende ___, por favor.","autres":["una vela"]},
+        {"fr":"la peur","es":"miedo","phrase":"Tengo ___ de los perros.","dico":"el miedo","indice":"peur"},
+        {"fr":"soudain","es":"de repente","phrase":"___ empezó a llover.","autres":["de pronto"]},
+        {"fr":"pendant que","es":"mientras","phrase":"Yo cocino ___ tú limpias."},
+        {"fr":"le voisin","es":"el vecino","phrase":"___ del tercero es simpático."},
+        {"fr":"quelqu'un","es":"alguien","phrase":"¿Hay ___ en casa?"},
+        {"fr":"ensemble","es":"juntos","phrase":"Cenamos ___ todos los viernes.","autres":["juntas"]},
+        {"fr":"frapper à la porte, sonner","es":"llamar a la puerta","phrase":"Alguien acaba de ___.","autres":["llamar"]},
+        {"fr":"seul","es":"solo","phrase":"Estoy ___ en casa.","autres":["sola"]}
+      ],
+      "trous": [
+        {"phrase":"Cuando llegué a casa, mis padres ya ___ (dormir).","reponses":["dormían"],"explication":"Action en cours à mon arrivée → imparfait."},
+        {"phrase":"Estábamos en la playa cuando de repente ___ (empezar) a llover.","reponses":["empezó"],"explication":"Événement soudain → passé simple."},
+        {"phrase":"Cuando me llamaste ayer, yo ___ (tener) fiebre.","reponses":["tenía"],"explication":"État en cours à ce moment-là → imparfait."},
+        {"phrase":"El sábado pasado Marta me ___ (llamar) dos veces.","reponses":["llamó"],"explication":"Nombre de fois précis → passé simple."},
+        {"phrase":"Antes no me ___ (gustar) el café, pero ahora sí.","reponses":["gustaba"],"explication":"antes, état durable → imparfait."}
+      ],
+      "oral": "Raconte un imprévu : d'abord le décor, puis ce qui s'est passé."
+    },
+    "futur-proche": {
+      "titre": "Planes para el fin de semana",
+      "texte": [
+        "Este fin de semana voy a descansar, por fin.",
+        "El viernes por la noche voy a acostarme temprano.",
+        "El sábado vamos a celebrar el cumpleaños de Marta.",
+        "Ella va a preparar una tortilla y yo voy a llevar las bebidas.",
+        "Pablo no va a venir, porque va a visitar a sus abuelos.",
+        "El domingo por la mañana voy a correr al parque.",
+        "Si llueve, voy a quedarme en casa a repasar.",
+        "Por la noche mi pareja y yo vamos a ver una serie."
+      ],
+      "questions": [
+        {"q":"¿Qué va a llevar a la fiesta?","choix":["Las bebidas","La tortilla","Un regalo"]},
+        {"q":"¿Por qué no va a ir Pablo?","choix":["Va a ver a sus abuelos","Está enfermo","Tiene que repasar"]},
+        {"q":"¿Qué va a hacer el domingo si llueve?","choix":["Estudiar en casa","Correr","Ir al cine"]}
+      ],
+      "mots": [
+        {"fr":"se reposer","es":"descansar","phrase":"Este domingo voy a ___."},
+        {"fr":"enfin","es":"por fin","phrase":"¡___ es viernes!","autres":["al fin"]},
+        {"fr":"se coucher","es":"acostarme","phrase":"Quiero ___ temprano.","dico":"acostarse","autres":["irme a la cama"]},
+        {"fr":"tôt","es":"temprano","phrase":"Mañana me levanto ___.","autres":["pronto"]},
+        {"fr":"fêter","es":"celebrar","phrase":"Vamos a ___ tu cumpleaños.","autres":["festejar"]},
+        {"fr":"les boissons","es":"las bebidas","phrase":"¿Quién trae ___?"},
+        {"fr":"apporter","es":"llevar","phrase":"Voy a ___ una botella a la fiesta."},
+        {"fr":"courir","es":"correr","phrase":"Me gusta ___ por el parque."},
+        {"fr":"demain","es":"mañana","phrase":"___ voy a trabajar."},
+        {"fr":"le cadeau","es":"un regalo","phrase":"Tengo ___ para ti.","dico":"el regalo","indice":"un cadeau"}
+      ],
+      "trous": [
+        {"phrase":"El próximo viernes yo ___ (ir) a celebrar mi cumpleaños.","reponses":["voy"],"explication":"yo → voy a + infinitif."},
+        {"phrase":"¿A qué hora vas ___ salir?","reponses":["a"],"explication":"ir a + infinitif : ne pas oublier le a."},
+        {"phrase":"Mis padres no van a ___ (acostarse) tarde.","reponses":["acostarse"],"explication":"ellos → se : acostarse."},
+        {"phrase":"Esta tarde Ana y yo ___ (ir a) estudiar juntos.","reponses":["vamos a"],"explication":"Ana y yo = nosotros → vamos a."},
+        {"phrase":"¿Vas a ___ (quedarse, tú) en casa el sábado?","reponses":["quedarte"],"explication":"tú → quedarte."}
+      ],
+      "oral": "Raconte ton prochain week-end, heure par heure."
+    },
+    "reperes-futur": {
+      "titre": "Buscar unas prácticas",
+      "texte": [
+        "Este verano quiero hacer unas prácticas en España.",
+        "Tengo que preparar el currículum antes de enero.",
+        "Pienso escribir a varias empresas de energía.",
+        "Mi profesora tiene un contacto en Bilbao y me va a ayudar.",
+        "Tengo ganas de vivir en otro país, aunque me da un poco de miedo.",
+        "Si consigo las prácticas, tengo que buscar una habitación.",
+        "Los alquileres son caros, así que pienso compartir piso.",
+        "La semana que viene tengo una entrevista por teléfono."
+      ],
+      "questions": [
+        {"q":"¿Qué quiere hacer este verano?","choix":["Trabajar en prácticas en España","Viajar con su profesora","Aprender a cocinar"]},
+        {"q":"¿Por qué piensa compartir piso?","choix":["Porque es más barato","Porque tiene miedo","Porque conoce a gente en Bilbao"]},
+        {"q":"¿Qué tiene la semana que viene?","choix":["Una entrevista","Un examen","Un viaje"]}
+      ],
+      "mots": [
+        {"fr":"l'entretien (d'embauche)","es":"una entrevista","phrase":"Mañana tengo ___ de trabajo.","dico":"la entrevista","indice":"un entretien","autres":["entrevista"]},
+        {"fr":"obtenir, réussir à avoir","es":"conseguir","phrase":"Quiero ___ unas prácticas.","autres":["obtener"]},
+        {"fr":"le loyer","es":"el alquiler","phrase":"Pago ___ cada mes."},
+        {"fr":"la chambre","es":"una habitación","phrase":"Busco ___ cerca del centro.","dico":"la habitación","indice":"une chambre","autres":["habitación","un cuarto"]},
+        {"fr":"partager","es":"compartir","phrase":"Voy a ___ piso con dos amigos."},
+        {"fr":"donc, alors","es":"así que","phrase":"Es caro, ___ no lo compro.","autres":["por eso","entonces"]},
+        {"fr":"bien que","es":"aunque","phrase":"Salgo ___ estoy cansado."},
+        {"fr":"la semaine prochaine","es":"la semana que viene","phrase":"___ empiezo el trabajo.","autres":["la próxima semana","la semana próxima"]},
+        {"fr":"aider","es":"ayudar","phrase":"¿Me puedes ___?"},
+        {"fr":"le pays","es":"país","phrase":"Quiero vivir en otro ___.","dico":"el país","indice":"pays"}
+      ],
+      "trous": [
+        {"phrase":"Mis amigos ___ (querer) vivir en otro país.","reponses":["quieren"],"explication":"e → ie : quieren."},
+        {"phrase":"¿___ (tener, tú) ganas de salir?","reponses":["tienes"],"explication":"tú → tienes."},
+        {"phrase":"Mañana nosotros ___ que madrugar. (tener)","reponses":["tenemos","tendremos"],"explication":"tener que : nosotros → tenemos. madrugar = se lever tôt."},
+        {"phrase":"Si ___ (llover) mañana, nos quedamos en casa.","reponses":["llueve"],"explication":"si + présent ; o → ue : llueve."},
+        {"phrase":"Ella ___ (pensar) buscar trabajo en Madrid.","reponses":["piensa"],"explication":"e → ie : piensa."}
+      ],
+      "oral": "Présente ton projet de stage : où, quand, pourquoi, et ce que tu dois faire avant."
+    },
+    "pronoms-directs": {
+      "titre": "¿Quién hace la compra?",
+      "texte": [
+        "En nuestro piso somos tres y repartimos las tareas.",
+        "La compra la hago yo los sábados por la mañana.",
+        "La lista la escribimos juntos, pero siempre la olvido en la mesa.",
+        "Los platos los lava Hugo, porque no le gusta cocinar.",
+        "El baño lo limpiamos una vez por semana.",
+        "Las verduras las compro en el mercado; allí las encuentro más baratas.",
+        "Ayer Clara dejó las llaves dentro y la puerta se cerró.",
+        "Yo estaba en la biblioteca, así que me llamó y tuve que llevarlas."
+      ],
+      "questions": [
+        {"q":"¿Quién hace la compra?","choix":["El narrador","Hugo","Clara"]},
+        {"q":"¿Qué hace Hugo?","choix":["Lava los platos","Cocina","Escribe la lista"]},
+        {"q":"¿Qué problema tuvo Clara?","choix":["No tenía las llaves","Perdió la lista","Rompió un plato"]}
+      ],
+      "mots": [
+        {"fr":"les courses","es":"la compra","phrase":"El sábado hago ___.","autres":["las compras"]},
+        {"fr":"la tâche ménagère","es":"tarea","phrase":"Hoy tengo una ___ en casa: el baño.","dico":"la tarea","indice":"tâche ménagère"},
+        {"fr":"l'assiette, le plat","es":"el plato","phrase":"¿Me pasas ___, por favor?"},
+        {"fr":"les légumes","es":"las verduras","phrase":"Hay que comer ___ cada día.","autres":["verduras","verdura"]},
+        {"fr":"laver","es":"lavar","phrase":"Tengo que ___ los platos.","autres":["fregar"]},
+        {"fr":"laisser, oublier quelque part","es":"dejar","phrase":"No quiero ___ las llaves dentro.","autres":["olvidar"]},
+        {"fr":"la bibliothèque","es":"la biblioteca","phrase":"Estudio en ___.","autres":["una biblioteca"]},
+        {"fr":"nettoyer","es":"limpiar","phrase":"Hay que ___ el baño."},
+        {"fr":"une fois par semaine","es":"una vez por semana","phrase":"Corro ___.","autres":["una vez a la semana"]},
+        {"fr":"la salle de bain","es":"el baño","phrase":"¿Dónde está ___?","autres":["el cuarto de baño"]}
+      ],
+      "trous": [
+        {"phrase":"¿Las verduras? ___ compro en el mercado.","reponses":["las"],"explication":"las verduras → las."},
+        {"phrase":"Este libro es muy bueno; ___ leí en dos días.","reponses":["lo"],"explication":"este libro → lo."},
+        {"phrase":"¿Conoces a mis padres? Sí, ___ conozco.","reponses":["los"],"explication":"tus padres → los."},
+        {"phrase":"La cena está lista. ¿___ servimos ya?","reponses":["la"],"explication":"la cena → la."},
+        {"phrase":"No encuentro mis zapatos. ¿Puedes buscar___?","reponses":["los"],"explication":"mis zapatos → los, collé à l'infinitif."}
+      ],
+      "oral": "Explique qui fait quoi chez toi, sans répéter les noms : utilise lo, la, los, las."
+    },
+    "pronoms-indirects": {
+      "titre": "El regalo de mi abuela",
+      "texte": [
+        "La semana pasada fue el cumpleaños de mi abuela.",
+        "Le compré una bufanda roja, porque le encanta ese color.",
+        "Mi hermana le escribió una carta y mis padres le regalaron un viaje.",
+        "Se lo dijeron durante la cena y ella no se lo creía.",
+        "Me preguntó tres veces: «¿Es verdad?».",
+        "Después nos contó historias de cuando era joven.",
+        "A mis primos les gustó mucho la de su primer trabajo.",
+        "Al final le hicimos una foto con el regalo y se la enviamos a toda la familia."
+      ],
+      "questions": [
+        {"q":"¿Qué le regaló el narrador?","choix":["Una bufanda","Un viaje","Una carta"]},
+        {"q":"¿Cómo reaccionó la abuela al viaje?","choix":["No se lo creía","Se enfadó","Ya lo sabía"]},
+        {"q":"¿Qué enviaron a la familia?","choix":["Una foto","Una historia escrita","Una carta"]}
+      ],
+      "mots": [
+        {"fr":"l'écharpe","es":"una bufanda","phrase":"En invierno llevo ___.","dico":"la bufanda","indice":"une écharpe"},
+        {"fr":"offrir","es":"regalar","phrase":"¿Qué le vas a ___ a tu madre?"},
+        {"fr":"la lettre","es":"una carta","phrase":"Le escribí ___ a mi abuela.","dico":"la carta","indice":"une lettre"},
+        {"fr":"raconter","es":"contar","phrase":"¿Me puedes ___ la historia?"},
+        {"fr":"envoyer","es":"enviar","phrase":"Te voy a ___ una foto.","autres":["mandar"]},
+        {"fr":"demander (poser une question)","es":"preguntar","phrase":"Quiero ___ una cosa al profesor."},
+        {"fr":"demander (vouloir quelque chose)","es":"pedir","phrase":"Voy a ___ un café."},
+        {"fr":"jeune","es":"joven","phrase":"Mi abuela era muy ___."},
+        {"fr":"le cousin","es":"primo","phrase":"Mi ___ de Lyon se llama Leo.","dico":"el primo","indice":"cousin"},
+        {"fr":"pendant","es":"durante","phrase":"No hablo ___ la clase."}
+      ],
+      "trous": [
+        {"phrase":"A Lucía ___ encanta la música.","reponses":["le"],"explication":"a Lucía → le encanta."},
+        {"phrase":"Tengo una carta para Ana. ¿Se ___ das tú?","reponses":["la"],"explication":"una carta → la : ¿se la das?"},
+        {"phrase":"¿A vosotros ___ gusta madrugar?","reponses":["os"],"explication":"a vosotros → os gusta."},
+        {"phrase":"Mis padres no saben nada. ___ lo voy a contar mañana.","reponses":["se"],"explication":"les + lo → se lo."},
+        {"phrase":"El camarero nos trajo la cuenta. ___ la trajo muy rápido.","reponses":["nos"],"explication":"a nosotros → nos la trajo. Devant la, seul le ou les devient se."}
+      ],
+      "oral": "Raconte un cadeau : à qui, quoi, sa réaction. Utilise le, les et se lo."
+    },
+    "subjonctif-formes": {
+      "titre": "Todos quieren algo",
+      "texte": [
+        "Mi madre quiere que la llame cada domingo.",
+        "Mi padre quiere que haga deporte y que duerma más.",
+        "Mis amigos quieren que salga con ellos todos los fines de semana.",
+        "Mi profesor quiere que entreguemos el proyecto antes del viernes.",
+        "Mi compañera de piso quiere que yo limpie la cocina.",
+        "Mi jefe del bar no quiere que lleguemos tarde.",
+        "¿Y yo? Yo solo quiero que todos tengan un poco de paciencia.",
+        "Quiero dormir ocho horas, nada más."
+      ],
+      "questions": [
+        {"q":"¿Qué quiere la madre?","choix":["Una llamada por semana","Una visita","Una cocina limpia"]},
+        {"q":"¿Cuándo hay que entregar el proyecto?","choix":["Antes del viernes","El domingo","El fin de semana"]},
+        {"q":"¿Qué quiere el narrador?","choix":["Dormir","Salir más","Hacer deporte"]}
+      ],
+      "mots": [
+        {"fr":"rendre (un devoir)","es":"entregar","phrase":"Tengo que ___ el proyecto el viernes."},
+        {"fr":"le chef, le patron","es":"el jefe","phrase":"___ del bar es simpático."},
+        {"fr":"la cuisine","es":"la cocina","phrase":"Hay que limpiar ___."},
+        {"fr":"faire du sport","es":"hacer deporte","phrase":"Quiero ___ dos veces por semana."},
+        {"fr":"avant","es":"antes de","phrase":"Llámame ___ salir."},
+        {"fr":"seulement","es":"solo","phrase":"___ tengo diez euros.","autres":["solamente","sólo"]},
+        {"fr":"rien de plus","es":"nada más","phrase":"Quiero un café, ___."},
+        {"fr":"arriver en retard","es":"llegar tarde","phrase":"No me gusta ___."},
+        {"fr":"chaque","es":"cada","phrase":"Llamo a mi madre ___ domingo."},
+        {"fr":"content","es":"contento","phrase":"Estoy muy ___ con mi nota.","autres":["contenta"]}
+      ],
+      "trous": [
+        {"phrase":"Mi jefe quiere que yo ___ (llegar) temprano.","reponses":["llegue"],"explication":"-ar → -e, et g → gu pour garder le son : llegue."},
+        {"phrase":"Quiero que ellos ___ (salir) conmigo.","reponses":["salgan"],"explication":"salgo → salga → salgan."},
+        {"phrase":"Mis padres quieren que nosotros ___ (estar) contentos.","reponses":["estemos"],"explication":"estar → estemos."},
+        {"phrase":"No quiero que vosotros ___ (hablar) durante la película.","reponses":["habléis"],"explication":"-ar, vosotros → -éis."},
+        {"phrase":"¿Quieres que te ___ (hacer, yo) un café?","reponses":["haga"],"explication":"hago → haga."}
+      ],
+      "oral": "Dis ce que ta famille, tes amis et tes professeurs veulent que tu fasses."
+    },
+    "subjonctif-emplois": {
+      "titre": "Un correo a una amiga",
+      "texte": [
+        "Hola, Carmen: espero que estés bien y que el trabajo no sea muy duro.",
+        "Me alegra mucho que vengas a Lyon en abril.",
+        "Cuando llegues a la estación, llámame y voy a buscarte.",
+        "Es posible que llueva, así que trae un paraguas.",
+        "No creo que tengamos tiempo de verlo todo en dos días.",
+        "Es importante que duermas en el tren, porque quiero salir esa noche.",
+        "Te mando el plano para que sepas dónde vivo.",
+        "¡Ojalá haga buen tiempo! Un abrazo."
+      ],
+      "questions": [
+        {"q":"¿Cuándo va Carmen a Lyon?","choix":["En abril","En dos días","Esta noche"]},
+        {"q":"¿Qué tiene que traer?","choix":["Un paraguas","Un plano","Un regalo"]},
+        {"q":"¿Qué tiene que hacer al llegar?","choix":["Llamar por teléfono","Tomar el metro","Dormir"]}
+      ],
+      "mots": [
+        {"fr":"dur, difficile","es":"duro","phrase":"Es un trabajo muy ___.","autres":["difícil"]},
+        {"fr":"le parapluie","es":"el paraguas","phrase":"Llueve, coge ___.","autres":["un paraguas"]},
+        {"fr":"aller chercher (quelqu'un)","es":"ir a buscar","phrase":"Te voy a ___ a la estación.","autres":["buscar","recoger"]},
+        {"fr":"le plan (de ville)","es":"un plano","phrase":"¿Tienes ___ de la ciudad?","dico":"el plano","indice":"un plan de ville","autres":["un mapa","un plan"]},
+        {"fr":"pourvu que (souhait)","es":"ojalá","phrase":"¡___ no llueva mañana!"},
+        {"fr":"envoyer (un message)","es":"mandar","phrase":"Te voy a ___ un mensaje.","autres":["enviar"]},
+        {"fr":"pour que","es":"para que","phrase":"Te llamo ___ lo sepas."},
+        {"fr":"une accolade, « je t'embrasse »","es":"un abrazo","phrase":"Hasta pronto, ___."},
+        {"fr":"il est possible que","es":"es posible que","phrase":"___ llegue tarde.","autres":["puede que"]},
+        {"fr":"le temps (météo)","es":"tiempo","phrase":"¿Qué ___ hace en Lyon?","dico":"el tiempo","indice":"temps (météo)"}
+      ],
+      "trous": [
+        {"phrase":"Cuando ___ (llegar, tú) a casa, escríbeme.","reponses":["llegues"],"explication":"cuando + futur → subjonctif."},
+        {"phrase":"Es posible que mañana ___ (llover).","reponses":["llueva"],"explication":"es posible que + subjonctif."},
+        {"phrase":"Creo que ellos ___ (vivir) en Bilbao.","reponses":["viven"],"explication":"creo que → indicatif."},
+        {"phrase":"Ojalá ___ (tener, nosotros) buen tiempo.","reponses":["tengamos"],"explication":"ojalá + subjonctif."},
+        {"phrase":"Es importante que tú ___ (dormir) bien.","reponses":["duermas"],"explication":"duermo → duerma → duermas."}
+      ],
+      "oral": "Laisse un message à un ami qui vient te voir : souhaits, conseils, quand il arrivera."
+    },
+    "passe-compose": {
+      "titre": "Un día complicado",
+      "texte": [
+        "Hoy ha sido un día complicado.",
+        "Esta mañana no he oído el despertador y he llegado tarde a clase.",
+        "He dejado el portátil en casa, así que he tomado los apuntes a mano.",
+        "A mediodía he comido un bocadillo, porque no he tenido tiempo para más.",
+        "Todavía no he terminado el informe de física.",
+        "Mi compañero ya lo ha entregado y me ha dado algunas ideas.",
+        "Esta tarde he llamado a la empresa de Bilbao, pero no me han contestado.",
+        "Lo mejor del día ha sido la ducha caliente."
+      ],
+      "questions": [
+        {"q":"¿Por qué ha llegado tarde?","choix":["No ha oído el despertador","Ha perdido el autobús","Ha comido demasiado"]},
+        {"q":"¿Qué ha dejado en casa?","choix":["El portátil","El bocadillo","El informe"]},
+        {"q":"¿Qué ha pasado con la empresa?","choix":["No han contestado","Le han dado el trabajo","Han llamado por la mañana"]}
+      ],
+      "mots": [
+        {"fr":"le réveil (appareil)","es":"el despertador","phrase":"No he oído ___."},
+        {"fr":"l'ordinateur portable","es":"el portátil","phrase":"Trabajo con ___ en el tren.","autres":["un portátil","mi portátil"]},
+        {"fr":"les notes (de cours)","es":"los apuntes","phrase":"¿Me dejas ___ de ayer?","autres":["tus apuntes"]},
+        {"fr":"le sandwich","es":"un bocadillo","phrase":"A mediodía como ___.","dico":"el bocadillo","indice":"un sandwich","autres":["un sándwich"]},
+        {"fr":"pas encore","es":"todavía no","phrase":"___ he terminado.","autres":["aún no"]},
+        {"fr":"déjà","es":"ya","phrase":"Mi hermano ___ ha llegado."},
+        {"fr":"le rapport","es":"el informe","phrase":"Tengo que entregar ___ de física.","autres":["un informe","mi informe"]},
+        {"fr":"répondre","es":"contestar","phrase":"Nadie quiere ___ al teléfono.","autres":["responder"]},
+        {"fr":"la douche","es":"una ducha","phrase":"Necesito ___ caliente.","dico":"la ducha","indice":"une douche"},
+        {"fr":"le meilleur, ce qu'il y a de mieux","es":"lo mejor","phrase":"___ del día ha sido la cena."}
+      ],
+      "trous": [
+        {"phrase":"Ya son las ocho: esta tarde vosotros ___ (trabajar) mucho.","reponses":["habéis trabajado"],"explication":"esta tarde : habéis + trabajado."},
+        {"phrase":"Hasta ahora, nunca ___ (viajar, yo) solo.","reponses":["he viajado"],"explication":"nunca, expérience : he + viajado."},
+        {"phrase":"¿Qué te ___ (decir) tu madre esta mañana?","reponses":["ha dicho"],"explication":"decir → dicho."},
+        {"phrase":"Mis padres todavía no ___ (volver).","reponses":["han vuelto"],"explication":"volver → vuelto."},
+        {"phrase":"La semana pasada nosotros ___ (comer) en casa de Ana.","reponses":["comimos"],"explication":"la semana pasada : fini → passé simple."}
+      ],
+      "oral": "Raconte ta journée d'aujourd'hui, et ce qu'il te reste à faire."
+    },
+    "por-para": {
+      "titre": "Un paquete para Marta",
+      "texte": [
+        "Ayer pasé por la oficina de correos para enviar un paquete.",
+        "Era un regalo para Marta, que vive en Sevilla.",
+        "Pagué doce euros por el envío, bastante caro para una caja tan pequeña.",
+        "El empleado me dijo que el paquete no llegaba para su cumpleaños por la huelga.",
+        "Entonces llamé a Marta por teléfono para felicitarla.",
+        "Me dio las gracias por la llamada y me invitó a su casa.",
+        "Voy a viajar por Andalucía en primavera para verla.",
+        "Ya he mirado los trenes: por la noche son más baratos."
+      ],
+      "questions": [
+        {"q":"¿Para quién es el paquete?","choix":["Para Marta","Para el empleado","Para su madre"]},
+        {"q":"¿Por qué va a llegar tarde?","choix":["Por una huelga","Por la lluvia","Por el precio"]},
+        {"q":"¿Cuándo son más baratos los trenes?","choix":["Por la noche","Por la mañana","En invierno"]}
+      ],
+      "mots": [
+        {"fr":"la poste","es":"correos","phrase":"Voy a la oficina de ___."},
+        {"fr":"la boîte","es":"una caja","phrase":"He puesto los libros en ___.","dico":"la caja","indice":"une boîte"},
+        {"fr":"la grève","es":"huelga","phrase":"Hoy no hay metro: los conductores están en ___.","dico":"la huelga","indice":"grève"},
+        {"fr":"féliciter, souhaiter un anniversaire","es":"felicitar","phrase":"Quiero ___ a Marta por su nota."},
+        {"fr":"le printemps","es":"primavera","phrase":"En ___ hay muchas flores.","dico":"la primavera","indice":"printemps"},
+        {"fr":"bon marché","es":"barato","phrase":"Este bar es bueno y ___."},
+        {"fr":"cher","es":"caro","phrase":"Es un piso muy ___."},
+        {"fr":"regarder","es":"mirar","phrase":"Me gusta ___ a la gente pasar."},
+        {"fr":"l'appel (téléphonique)","es":"una llamada","phrase":"Espero ___ importante.","dico":"la llamada","indice":"un appel"},
+        {"fr":"le paquet, le colis","es":"un paquete","phrase":"Ha llegado ___ para ti.","dico":"el paquete","indice":"un colis"}
+      ],
+      "trous": [
+        {"phrase":"Tengo que terminar el trabajo ___ mañana.","reponses":["para"],"explication":"Délai → para."},
+        {"phrase":"Llegamos tarde ___ culpa del tráfico.","reponses":["por"],"explication":"por culpa de = à cause de."},
+        {"phrase":"¿___ qué sirve esto?","reponses":["para"],"explication":"servir para = servir à."},
+        {"phrase":"Los sábados corro ___ el parque.","reponses":["por"],"explication":"Lieu parcouru → por."},
+        {"phrase":"Salimos mañana ___ Madrid, allí nos esperan.","reponses":["para"],"explication":"Destination → para."}
+      ],
+      "oral": "Explique pourquoi tu fais tes études, pour quel métier et grâce à qui. Utilise por et para."
+    },
+    "imperatif": {
+      "titre": "Consejos para mi hermano",
+      "texte": [
+        "Hola, Dani: mañana empiezas en el bar, así que escucha bien.",
+        "Llega diez minutos antes y ponte ropa cómoda.",
+        "Saluda a los clientes y no mires el móvil.",
+        "Apunta siempre los pedidos; no confíes en tu memoria.",
+        "Si un cliente se queja, no te enfades: escúchalo y llama a Rosa.",
+        "Lleva las bebidas con las dos manos y ten cuidado con el escalón.",
+        "Al final, limpia las mesas y pregunta si puedes irte.",
+        "¡Y diviértete! No es tan difícil."
+      ],
+      "questions": [
+        {"q":"¿Dónde empieza a trabajar Dani?","choix":["En un bar","En una tienda de ropa","En una oficina"]},
+        {"q":"¿Qué tiene que hacer con los pedidos?","choix":["Escribirlos","Recordarlos","Cantarlos"]},
+        {"q":"¿Qué debe hacer si un cliente se queja?","choix":["Escuchar y llamar a Rosa","Enfadarse","Irse a casa"]}
+      ],
+      "mots": [
+        {"fr":"les vêtements","es":"la ropa","phrase":"Tengo que lavar ___.","autres":["mi ropa"]},
+        {"fr":"confortable","es":"cómodo","phrase":"Este sofá es muy ___."},
+        {"fr":"le portable (téléphone)","es":"el móvil","phrase":"No mires ___ en clase.","autres":["tu móvil","el teléfono"]},
+        {"fr":"la commande","es":"un pedido","phrase":"Quiero hacer ___ por internet.","dico":"el pedido","indice":"une commande"},
+        {"fr":"se plaindre","es":"quejarse","phrase":"Mi vecino siempre quiere ___."},
+        {"fr":"la marche (d'escalier)","es":"un escalón","phrase":"Cuidado, hay ___.","dico":"el escalón","indice":"une marche"},
+        {"fr":"faire attention","es":"tener cuidado","phrase":"Hay que ___ con el fuego.","autres":["prestar atención"]},
+        {"fr":"écouter","es":"escuchar","phrase":"Me gusta ___ música."},
+        {"fr":"noter","es":"apuntar","phrase":"Voy a ___ tu número.","autres":["anotar"]},
+        {"fr":"le client","es":"el cliente","phrase":"___ de la mesa dos quiere la cuenta."}
+      ],
+      "trous": [
+        {"phrase":"___ (poner, tú) la mesa, por favor.","reponses":["pon"],"explication":"Irrégulier : pon."},
+        {"phrase":"No ___ (llegar, tú) tarde mañana.","reponses":["llegues"],"explication":"Négatif → subjonctif ; g → gu."},
+        {"phrase":"___ (tener, tú) cuidado con el perro.","reponses":["ten"],"explication":"Irrégulier : ten."},
+        {"phrase":"Si tienes frío, ___ (abrir, tú) la maleta y coge un jersey.","reponses":["abre"],"explication":"tú affirmatif = él abre."},
+        {"phrase":"No ___ (hacer, tú) ruido, el bebé duerme.","reponses":["hagas"],"explication":"hago → no hagas."}
+      ],
+      "oral": "Un ami commence un travail ou part en Espagne : donne-lui huit conseils, dont trois avec no."
+    },
+    "futur-conditionnel": {
+      "titre": "Dentro de diez años",
+      "texte": [
+        "¿Cómo será mi vida dentro de diez años?",
+        "Seré ingeniero y trabajaré en una empresa de energía.",
+        "Me gustaría vivir cerca del mar, pero no sé si podré.",
+        "Mi pareja preferiría una ciudad grande, con más cultura.",
+        "Seguro que tendremos un perro, porque ya le hemos puesto nombre.",
+        "Mis padres vendrán a vernos en verano y saldremos a cenar todos juntos.",
+        "Hablaré español sin pensar en cada palabra, o eso espero.",
+        "Yo que tú, haría esta pregunta a tus amigos: ¡sus respuestas te sorprenderán!"
+      ],
+      "questions": [
+        {"q":"¿En qué trabajará?","choix":["En una empresa de energía","En un restaurante","En una escuela"]},
+        {"q":"¿Qué preferiría su pareja?","choix":["Una ciudad grande","Una casa en el mar","Un pueblo tranquilo"]},
+        {"q":"¿Qué han elegido ya?","choix":["El nombre del perro","La ciudad","La empresa"]}
+      ],
+      "mots": [
+        {"fr":"dans (dix ans)","es":"dentro de","phrase":"Volveré ___ diez años."},
+        {"fr":"l'entreprise","es":"una empresa","phrase":"Trabajo en ___ de energía.","dico":"la empresa","indice":"une entreprise"},
+        {"fr":"la mer","es":"el mar","phrase":"Me gustaría ver ___ desde mi ventana."},
+        {"fr":"le chien","es":"un perro","phrase":"Queremos adoptar ___.","dico":"el perro","indice":"un chien"},
+        {"fr":"le mot","es":"palabra","phrase":"No entiendo esta ___.","dico":"la palabra","indice":"mot"},
+        {"fr":"la réponse","es":"la respuesta","phrase":"No sé ___ a tu pregunta."},
+        {"fr":"sans","es":"sin","phrase":"Tomo el café ___ azúcar."},
+        {"fr":"étonner, surprendre","es":"sorprender","phrase":"Te quiero ___ con un regalo."},
+        {"fr":"un jour (indéfini, futur)","es":"algún día","phrase":"___ viviré en Granada.","autres":["un día"]},
+        {"fr":"la ville","es":"ciudad","phrase":"Lyon es una ___ grande.","dico":"la ciudad","indice":"ville"}
+      ],
+      "trous": [
+        {"phrase":"Nosotros ___ (salir, futuro) mañana a las seis.","reponses":["saldremos"],"explication":"salir → saldr- + emos. Prévision → futur."},
+        {"phrase":"¿Te ___ (gustar, condicional) venir con nosotros?","reponses":["gustaría"],"explication":"Invitation polie → conditionnel."},
+        {"phrase":"No encuentro a Luis: ___ (estar, futuro) en la biblioteca, supongo.","reponses":["estará"],"explication":"Supposition → futur."},
+        {"phrase":"Yo que tú, no ___ (comprar) ese coche.","reponses":["compraría"],"explication":"Conseil → conditionnel."},
+        {"phrase":"Cuando llegue a casa, te ___ (llamar, yo, futuro).","reponses":["llamaré"],"explication":"cuando + subjonctif, puis futur."}
+      ],
+      "oral": "Décris ta vie dans dix ans, puis ce que tu aimerais changer si tu pouvais choisir."
+    }
+  }
+}
