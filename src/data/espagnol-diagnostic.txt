@@ -1,0 +1,29 @@
+#separator:tab
+#html:true
+Le petit-déjeuner<br><i>Tomo ___ a las ocho.</i>	el desayuno	Tomo <b>el desayuno</b> a las ocho. (verbe : desayunar)
+Se lever<br><i>Mañana tengo que ___ a las siete.</i>	levantarse → levantarme	Mañana tengo que <b>levantarme</b> a las siete.
+La gare<br><i>El tren sale de ___ a las diez.</i>	la estación	El tren sale de <b>la estación</b> a las diez.
+Tourner à gauche<br><i>En el semáforo, ___.</i>	gira a la izquierda	En el semáforo, <b>gira a la izquierda</b>. (droite : a la derecha)
+Cher / pas cher<br><i>Este bar es ___, pero el otro es ___.</i>	caro / barato	Este bar es <b>caro</b>, pero el otro es <b>barato</b>.
+L'entreprise<br><i>Trabajo en ___ de ingeniería.</i>	una empresa	Trabajo en <b>una empresa</b> de ingeniería.
+Pourtant / cependant<br><i>Estoy cansado; ___, voy a salir.</i>	sin embargo	Estoy cansado; <b>sin embargo</b>, voy a salir. (≠ mientras = pendant que)
+D'habitude<br><i>___ salgo con mis amigos el viernes.</i>	normalmente / por lo general	<b>Normalmente</b> salgo con mis amigos el viernes.
+Déjà / pas encore<br><i>¿___ has comido? — No, ___.</i>	ya / todavía no	¿<b>Ya</b> has comido? — No, <b>todavía no</b>.
+Mes parents<br><i>___ viven en Brindas.</i>	mis padres	<b>Mis padres</b> viven en Brindas. (Piège : parientes = la famille au sens large)
+Réviser (ses cours)<br><i>Esta noche ___ para el examen.</i>	repaso	Esta noche <b>repaso</b> para el examen. (Piège : revisar = vérifier)
+Regarder un film<br><i>El domingo ___ una película con mi pareja.</i>	veo	El domingo <b>veo</b> una película. (ver pour un film, mirar = diriger le regard)
+Mon/ma copain·ine (couple)<br><i>Vivo con ___.</i>	mi pareja	Vivo con <b>mi pareja</b>.
+Un stage<br><i>Busco ___ en una empresa.</i>	unas prácticas	Busco <b>unas prácticas</b> en una empresa. (« stage » n'existe pas)
+Une soirée (fête)<br><i>El sábado fui a ___.</i>	una fiesta	El sábado fui a <b>una fiesta</b>.
+Le week-end<br><i>___ salgo mucho.</i>	los fines de semana	<b>Los fines de semana</b> salgo mucho. (ce week-end : este fin de semana)
+Samedi / dimanche<br><i>El ___ trabajo y el ___ descanso.</i>	sábado / domingo	El <b>sábado</b> trabajo y el <b>domingo</b> descanso.
+Rester tard<br><i>Ayer ___ hasta tarde en el bar.</i>	nos quedamos	Ayer <b>nos quedamos</b> hasta tarde. (quedarse = rester)
+SER ou ESTAR ?<br><i>Mi hermano ___ alto y simpático.</i>	es	Caractère, physique, identité → <b>ser</b>.
+SER ou ESTAR ?<br><i>Lyon ___ en Francia.</i>	está	Lieu → toujours <b>estar</b>, même pour une ville.
+SER ou ESTAR ?<br><i>Hoy ___ muy cansado.</i>	estoy	État du moment → <b>estar</b>.
+Passé simple de SALIR (ella)<br><i>Ayer ella ___ con sus amigos.</i>	salió	-er/-ir : -í, -iste, -ió, -imos, -isteis, -ieron
+Passé simple de VER (nosotros)<br><i>Ayer ___ una película.</i>	vimos	vi, viste, vio, vimos, visteis, vieron
+Passé simple de VIAJAR / VISITAR (ella)<br><i>El verano pasado ___ a Francia y ___ Lyon.</i>	viajó / visitó	Action ponctuelle et terminée → passé simple, pas imparfait (viajaba).
+Présent, 3e personne<br><i>Lucía ___ (vivir) en Sevilla y ___ (trabajar) en un café.</i>	vive / trabaja	-ar → -a ; -er/-ir → -e
+Présent de QUERER (ella)<br><i>Ella ___ aprender francés.</i>	quiere	e → ie : quiero, quieres, quiere, queremos, queréis, quieren
+Apprendre (infinitif)<br><i>Quiero ___ español.</i>	aprender	Piège : pas « aprendre ».

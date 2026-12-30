@@ -1,0 +1,14 @@
+#separator:tab
+#html:true
+Trouve l'erreur :<br><i>Each of the chapters in the book <u>are</u> followed by a list.</i>	are → <b>is</b>	Le sujet est <b>Each</b> (singulier). Barre <i>of the chapters</i>.
+Trouve l'erreur :<br><i>Coal, oil, and gas are all <u>example</u> of fossil fuels.</i>	example → <b>examples</b>	Trois éléments + <i>all</i> → pluriel.
+Trouve l'erreur :<br><i>Wright designed buildings that harmonized with <u>its</u> surroundings.</i>	its → <b>their</b>	Le pronom renvoie à <i>buildings</i> (pluriel).
+Trouve l'erreur :<br><i>Penguins swim very <u>efficient</u>.</i>	efficient → <b>efficiently</b>	Un verbe se modifie avec un <b>adverbe</b>.
+Trouve l'erreur :<br><i>Bees communicate by <u>perform</u> a dance.</i>	perform → <b>performing</b>	Après une préposition (<i>by, for, without</i>) : verbe en <b>-ing</b>.
+Written Expression : les 5 réflexes devant un mot souligné ?	1. Verbe : vrai sujet ?<br>2. Nom : singulier/pluriel ?<br>3. Pronom : quel nom ?<br>4. Forme : adj/adv, -ing/to ?<br>5. Parallélisme / comparatif ?	Ne jamais répondre « au feeling ».
+Complète :<br><i>Not until 1900 ___ to use electricity.</i>	<b>did people begin</b>	Négation en tête de phrase (<i>Not until, Only when, Never</i>) → <b>inversion</b> comme une question.
+Complète :<br><i>The more a muscle is exercised, ___.</i>	<b>the stronger it becomes</b>	Structure figée : <i>the more…, the + comparatif + sujet + verbe</i>.
+Complète :<br><i>___ in 1869, the railroad linked both coasts.</i>	<b>Completed</b>	Proposition réduite : la phrase a déjà son sujet et son verbe (<i>the railroad linked</i>).
+Structure partie A : premier réflexe ?	Compter les <b>sujets</b> et les <b>verbes conjugués</b> de la phrase.	1 proposition = 1 sujet + 1 verbe. Il manque souvent l'un des deux.
+Structure : temps par question ?	\(\frac{25 \times 60}{40} = 37{,}5\) s	Bloqué plus d'1 min → on coche et on passe. Pas de pénalité : jamais de case vide.
+Score total ITP : formule ?	\(\frac{(L+S+R)\times 10}{3}\)	590 ⇒ \(L+S+R=177\) (550 ⇒ 165).

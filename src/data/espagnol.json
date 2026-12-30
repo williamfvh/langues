@@ -1,0 +1,185 @@
+{
+  "aide": "Une leçon = un point du programme, une explication courte, des trous (« ___ », avec toutes les réponses acceptées dans « reponses ») et 5 consignes d'écriture. L'ordre du fichier est l'ordre du programme.",
+  "lecons": [
+    {
+      "id": "passe-reguliers", "point": 1, "titre": "Passé simple : verbes réguliers",
+      "explication": ["Action terminée à un moment précis : ayer, el sábado, la semana pasada, en 2020.", "-ar : hablé, hablaste, habló, hablamos, hablasteis, hablaron.", "-er / -ir : comí, comiste, comió, comimos, comisteis, comieron.", "L'accent change le sens : hablo = je parle, habló = il ou elle a parlé."],
+      "trous": [
+        { "phrase": "Ayer ___ (hablar, yo) con mis padres.", "reponses": ["hablé"], "explication": "yo + -ar → -é." },
+        { "phrase": "El sábado mi hermana ___ (salir) con sus amigos.", "reponses": ["salió"], "explication": "ella + -ir → -ió." },
+        { "phrase": "La semana pasada nosotros ___ (comer) en un restaurante barato.", "reponses": ["comimos"], "explication": "nosotros + -er → -imos." },
+        { "phrase": "El verano pasado Lucía ___ (viajar) a Francia.", "reponses": ["viajó"], "explication": "ella + -ar → -ó. Action terminée : pas « viajaba »." },
+        { "phrase": "¿A qué hora ___ (volver, tú) anoche?", "reponses": ["volviste"], "explication": "tú + -er → -iste. Pas de o → ue au passé simple." },
+        { "phrase": "Mis amigos ___ (comprar) las entradas el lunes.", "reponses": ["compraron"], "explication": "ellos + -ar → -aron." },
+        { "phrase": "El tren ___ (llegar) tarde a la estación.", "reponses": ["llegó"], "explication": "él + -ar → -ó." },
+        { "phrase": "En 2020 ellos ___ (vivir) en Sevilla seis meses.", "reponses": ["vivieron"], "explication": "ellos + -ir → -ieron. Durée terminée : passé simple." }
+      ],
+      "ecrire": ["Dis à quelle heure tu t'es levé hier (levantarse).", "Raconte ce que tu as mangé hier soir (cenar).", "Dis avec qui tu as parlé la semaine dernière (hablar).", "Raconte une chose qu'un ami a achetée (comprar).", "Raconte un voyage passé, avec sin embargo (viajar, visitar)."]
+    },
+    {
+      "id": "passe-irreguliers", "point": 1, "titre": "Passé simple : ser, ir, tener, hacer, ver",
+      "explication": ["ser et ir ont le même passé simple : fui, fuiste, fue, fuimos, fuisteis, fueron.", "tener : tuve, tuviste, tuvo, tuvimos, tuvisteis, tuvieron.", "hacer : hice, hiciste, hizo, hicimos, hicisteis, hicieron.", "ver : vi, viste, vio, vimos, visteis, vieron.", "Aucun accent écrit sur ces formes."],
+      "trous": [
+        { "phrase": "El sábado ___ (ir, yo) a una fiesta.", "reponses": ["fui"], "explication": "ir, yo → fui, sans accent." },
+        { "phrase": "Ayer mi hermano ___ (hacer) la compra.", "reponses": ["hizo"], "explication": "él → hizo, avec un z pour garder le son." },
+        { "phrase": "El domingo mi pareja y yo ___ (ver) una película.", "reponses": ["vimos"], "explication": "nosotros → vimos." },
+        { "phrase": "La semana pasada ___ (tener, yo) un examen difícil.", "reponses": ["tuve"], "explication": "tener, yo → tuve." },
+        { "phrase": "La fiesta ___ (ser) muy divertida.", "reponses": ["fue"], "explication": "ser, ella → fue." },
+        { "phrase": "¿Qué ___ (hacer, tú) el fin de semana pasado?", "reponses": ["hiciste"], "explication": "tú → hiciste." },
+        { "phrase": "Mis padres ___ (ir) a España en agosto del año pasado.", "reponses": ["fueron"], "explication": "ellos → fueron." },
+        { "phrase": "Anoche ellos ___ (tener) que volver a casa a pie.", "reponses": ["tuvieron"], "explication": "ellos → tuvieron. tener que = devoir." }
+      ],
+      "ecrire": ["Dis où tu es allé samedi dernier (ir).", "Raconte ce que tu as fait dimanche (hacer).", "Parle du dernier film que tu as vu (ver, ser).", "Dis ce que tu as dû faire la semaine dernière (tener que).", "Raconte une soirée avec tes amis en deux verbes au moins (una fiesta, quedarse)."]
+    },
+    {
+      "id": "ser", "point": 2, "titre": "Ser : ce que c'est",
+      "explication": ["ser répond à « qu'est-ce que c'est ? qui est-ce ? » : identité, origine, métier, caractère, physique.", "Aussi l'heure, la date, la matière et l'appartenance : es la una, son las dos, es de madera, es de Ana.", "Présent : soy, eres, es, somos, sois, son.", "Un événement qui a lieu quelque part prend ser : la fiesta es en mi casa."],
+      "trous": [
+        { "phrase": "Mis padres ___ muy simpáticos.", "reponses": ["son"], "explication": "Caractère → ser." },
+        { "phrase": "Yo ___ estudiante de ingeniería.", "reponses": ["soy"], "explication": "Activité, identité → ser. Pas d'article : soy estudiante." },
+        { "phrase": "¿De dónde ___ (tú)?", "reponses": ["eres"], "explication": "Origine → ser de." },
+        { "phrase": "___ las ocho de la tarde.", "reponses": ["son"], "explication": "L'heure → ser, au pluriel sauf pour la una." },
+        { "phrase": "Esta mesa ___ de madera.", "reponses": ["es"], "explication": "Matière → ser de." },
+        { "phrase": "El concierto ___ en el parque.", "reponses": ["es"], "explication": "Un événement qui a lieu → ser, même avec un lieu." },
+        { "phrase": "Mi pareja y yo ___ de Lyon.", "reponses": ["somos"], "explication": "Origine, nosotros → somos." },
+        { "phrase": "Ese coche ___ de mi vecina.", "reponses": ["es"], "explication": "Appartenance → ser de." }
+      ],
+      "ecrire": ["Présente-toi : nationalité et études.", "Décris le caractère d'un ami.", "Décris physiquement quelqu'un de ta famille.", "Dis à qui est un objet près de toi.", "Dis où et quand a lieu une fête (la fiesta)."]
+    },
+    {
+      "id": "estar", "point": 2, "titre": "Ser ou estar",
+      "explication": ["estar répond à « où ? dans quel état ? » : lieu, humeur, santé, résultat.", "Présent : estoy, estás, está, estamos, estáis, están.", "estar + gérondif = être en train de : estoy trabajando.", "L'adjectif peut changer de sens : es aburrido = il est ennuyeux, está aburrido = il s'ennuie ; es listo = malin, está listo = prêt."],
+      "trous": [
+        { "phrase": "La estación ___ a la izquierda.", "reponses": ["está"], "explication": "Lieu d'une chose → estar." },
+        { "phrase": "Hoy nosotros ___ muy cansados.", "reponses": ["estamos"], "explication": "État du moment → estar." },
+        { "phrase": "Madrid ___ la capital de España.", "reponses": ["es"], "explication": "Identité → ser. Mais : Madrid está en España." },
+        { "phrase": "El café ___ frío; quiero otro.", "reponses": ["está"], "explication": "État constaté → estar." },
+        { "phrase": "Ahora mismo (yo) ___ trabajando.", "reponses": ["estoy"], "explication": "estar + gérondif : être en train de." },
+        { "phrase": "Esta película ___ aburrida, no me gusta.", "reponses": ["es"], "explication": "ser aburrido = être ennuyeux." },
+        { "phrase": "¿___ listos? El tren sale en diez minutos. (vosotros)", "reponses": ["estáis"], "explication": "estar listo = être prêt." },
+        { "phrase": "Mi empresa ___ pequeña, pero ___ en el centro.", "reponses": ["es / está"], "explication": "Caractéristique → ser ; lieu → estar. Écris les deux mots séparés par /." }
+      ],
+      "ecrire": ["Dis comment tu te sens aujourd'hui et pourquoi.", "Explique où se trouve ton école.", "Dis ce que tu es en train de faire.", "Décris ta ville avec ser et estar.", "Parle d'un ami : son caractère, puis son humeur du moment."]
+    },
+    {
+      "id": "imparfait", "point": 3, "titre": "Imparfait : le décor et l'habitude",
+      "explication": ["L'imparfait décrit une habitude passée, un décor, un âge, une heure.", "-ar : hablaba, hablabas, hablaba, hablábamos, hablabais, hablaban.", "-er / -ir : comía, comías, comía, comíamos, comíais, comían.", "Trois irréguliers seulement : ser (era), ir (iba), ver (veía).", "Indices : siempre, todos los días, antes, cuando era niño."],
+      "trous": [
+        { "phrase": "Antes yo ___ (vivir) en un pueblo pequeño.", "reponses": ["vivía"], "explication": "Situation passée qui dure → imparfait, -ía." },
+        { "phrase": "Todos los veranos nosotros ___ (ir) a la playa.", "reponses": ["íbamos"], "explication": "Habitude ; ir est irrégulier : íbamos." },
+        { "phrase": "Cuando ___ (ser, yo) niño, tenía un perro.", "reponses": ["era"], "explication": "ser, yo → era." },
+        { "phrase": "Mi abuela ___ (cocinar) muy bien.", "reponses": ["cocinaba"], "explication": "-ar → -aba." },
+        { "phrase": "Por lo general, ellos ___ (desayunar) a las ocho.", "reponses": ["desayunaban"], "explication": "Habitude → imparfait, ellos → -aban." },
+        { "phrase": "___ (ser) las diez y hacía frío.", "reponses": ["eran"], "explication": "L'heure au passé → toujours l'imparfait, au pluriel." },
+        { "phrase": "De pequeño, tú ___ (ver) la tele todos los días.", "reponses": ["veías"], "explication": "ver est irrégulier : veías." },
+        { "phrase": "En aquella época nosotros no ___ (tener) coche.", "reponses": ["teníamos"], "explication": "-er, nosotros → -íamos." }
+      ],
+      "ecrire": ["Dis où tu habitais quand tu étais enfant.", "Raconte une habitude de tes vacances d'avant.", "Décris un ancien professeur.", "Dis ce que tu faisais le week-end au lycée (los fines de semana).", "Compare avant et maintenant avec sin embargo."]
+    },
+    {
+      "id": "passe-ou-imparfait", "point": 3, "titre": "Passé simple ou imparfait",
+      "explication": ["Imparfait = le décor, ce qui était en cours. Passé simple = l'événement qui avance l'histoire.", "Modèle : Dormía cuando sonó el teléfono.", "Question à te poser : « et ensuite ? » → passé simple ; « comment c'était ? » → imparfait.", "ayer, de repente, una vez → passé simple ; siempre, normalmente, mientras → souvent imparfait."],
+      "trous": [
+        { "phrase": "Yo dormía cuando ___ (sonar) el teléfono.", "reponses": ["sonó"], "explication": "L'événement qui coupe l'action → passé simple." },
+        { "phrase": "___ (llover) cuando salimos del bar.", "reponses": ["llovía"], "explication": "Décor en cours → imparfait." },
+        { "phrase": "De repente, el perro ___ (entrar) en la cocina.", "reponses": ["entró"], "explication": "de repente → événement → passé simple." },
+        { "phrase": "Mientras yo repasaba, mi hermano ___ (mirar) por la ventana.", "reponses": ["miraba"], "explication": "Deux actions en parallèle → imparfait." },
+        { "phrase": "Ayer nos quedamos en casa porque ___ (estar, nosotros) cansados.", "reponses": ["estábamos"], "explication": "Cause, état → imparfait." },
+        { "phrase": "Una vez mis padres ___ (perder) el tren en Madrid.", "reponses": ["perdieron"], "explication": "Une seule fois, terminé → passé simple." },
+        { "phrase": "La chica que vi ayer ___ (llevar) un abrigo rojo.", "reponses": ["llevaba"], "explication": "Description → imparfait." },
+        { "phrase": "Anoche ___ (cenar, yo) y me acosté temprano.", "reponses": ["cené"], "explication": "Suite d'actions → passé simple." }
+      ],
+      "ecrire": ["Dis ce que tu faisais quand quelqu'un t'a appelé.", "Décris le temps et le lieu d'une sortie récente.", "Raconte ce qui s'est passé pendant cette sortie.", "Raconte un imprévu avec de repente.", "Explique pourquoi tu es resté tard quelque part (quedarse, porque)."]
+    },
+    {
+      "id": "futur-proche", "point": 4, "titre": "Futur proche : ir a + infinitif",
+      "explication": ["ir au présent + a + infinitif : voy a salir = je vais sortir.", "voy, vas, va, vamos, vais, van. Ne jamais oublier le « a ».", "Pronom : devant ir ou collé à l'infinitif : me voy a levantar = voy a levantarme.", "Repères : esta noche, mañana, este fin de semana, la semana que viene."],
+      "trous": [
+        { "phrase": "Esta noche (yo) ___ repasar para el examen.", "reponses": ["voy a"], "explication": "yo → voy + a + infinitif." },
+        { "phrase": "Mañana mis amigos ___ llegar a la estación a las diez.", "reponses": ["van a"], "explication": "ellos → van a." },
+        { "phrase": "¿Qué ___ hacer (tú) este fin de semana?", "reponses": ["vas a"], "explication": "tú → vas a." },
+        { "phrase": "Mi pareja y yo ___ ver una película.", "reponses": ["vamos a"], "explication": "nosotros → vamos a." },
+        { "phrase": "Mañana voy a ___ (levantarse, yo) a las siete.", "reponses": ["levantarme"], "explication": "Le pronom suit la personne : voy a levantarme." },
+        { "phrase": "Lucía ___ empezar unas prácticas en junio.", "reponses": ["va a"], "explication": "ella → va a. unas prácticas = un stage." },
+        { "phrase": "Esta noche no vamos a ___ (quedarse, nosotros) hasta tarde.", "reponses": ["quedarnos"], "explication": "nosotros → quedarnos." },
+        { "phrase": "¿(vosotros) ___ venir a la fiesta el sábado?", "reponses": ["vais a"], "explication": "vosotros → vais a." }
+      ],
+      "ecrire": ["Dis ce que tu vas faire ce soir.", "Annonce un projet pour ce week-end.", "Dis à quelle heure tu vas te lever demain.", "Parle du stage que tu vas chercher (unas prácticas, una empresa).", "Dis ce que tes amis et toi n'allez pas faire, et pourquoi."]
+    },
+    {
+      "id": "reperes-futur", "point": 4, "titre": "Parler de ses projets",
+      "explication": ["querer + infinitif = vouloir : quiero aprender.", "pensar + infinitif = compter faire : pienso viajar.", "tener que + infinitif = devoir : tengo que trabajar.", "Avec ganas : tengo ganas de salir. Avec si + présent : si tengo tiempo, voy a salir."],
+      "trous": [
+        { "phrase": "Mi hermana ___ (querer) aprender francés.", "reponses": ["quiere"], "explication": "e → ie : quiere." },
+        { "phrase": "Mañana (yo) tengo ___ trabajar.", "reponses": ["que"], "explication": "devoir = tener que + infinitif." },
+        { "phrase": "Este verano nosotros ___ (pensar) viajar a Perú.", "reponses": ["pensamos"], "explication": "nosotros garde le e : pensamos." },
+        { "phrase": "Tengo ganas ___ salir esta noche.", "reponses": ["de"], "explication": "tener ganas de + infinitif." },
+        { "phrase": "Si (yo) ___ (tener) tiempo, voy a llamar a mis padres.", "reponses": ["tengo"], "explication": "si + présent, comme en français." },
+        { "phrase": "La semana que ___ (venir) voy a buscar un piso.", "reponses": ["viene"], "explication": "la semana que viene = la semaine prochaine." },
+        { "phrase": "¿Qué ___ (pensar, tú) hacer después de los exámenes?", "reponses": ["piensas"], "explication": "e → ie : piensas hacer = tu comptes faire." },
+        { "phrase": "Ellos tienen que ___ (volver) pronto.", "reponses": ["volver"], "explication": "Après tener que : infinitif." }
+      ],
+      "ecrire": ["Dis ce que tu dois faire demain (tener que).", "Dis ce que tu as envie de faire (tener ganas de).", "Explique un projet pour l'été prochain (pensar).", "Fais une phrase avec si + présent et ir a.", "Dis pourquoi tu veux apprendre l'espagnol."]
+    },
+    {
+      "id": "pronoms-directs", "point": 5, "titre": "Pronoms : lo, la, los, las",
+      "explication": ["Ils remplacent un complément direct : ¿El libro? Lo leo.", "Accord : lo (le livre), la (la clé), los, las.", "Place : avant le verbe conjugué : la veo.", "Avec un infinitif ou un gérondif : devant ou collé : lo voy a comprar = voy a comprarlo."],
+      "trous": [
+        { "phrase": "¿El desayuno? ___ tomo a las ocho.", "reponses": ["lo"], "explication": "el desayuno → lo." },
+        { "phrase": "¿Las llaves? No ___ encuentro.", "reponses": ["las"], "explication": "las llaves → las." },
+        { "phrase": "Busco a mi hermana, pero no ___ veo.", "reponses": ["la"], "explication": "mi hermana → la." },
+        { "phrase": "¿Los billetes? ___ compré ayer en la estación.", "reponses": ["los"], "explication": "los billetes → los." },
+        { "phrase": "La película es muy buena; quiero ver___ otra vez.", "reponses": ["la"], "explication": "Collé à l'infinitif : verla." },
+        { "phrase": "Tengo un examen mañana y ___ voy a preparar esta noche.", "reponses": ["lo"], "explication": "un examen → lo, avant voy." },
+        { "phrase": "Estas camisas son baratas. ¿___ compramos?", "reponses": ["las"], "explication": "estas camisas → las." },
+        { "phrase": "No entiendo este ejercicio. ¿Puedes explicar___?", "reponses": ["lo"], "explication": "este ejercicio → lo, collé : explicarlo." }
+      ],
+      "ecrire": ["Parle d'un film sans répéter le mot película.", "Dis quand tu prends ton petit-déjeuner, avec lo.", "Parle d'une amie que tu vois souvent, avec la.", "Dis ce que tu vas faire de tes vieux livres, avec los.", "Écris une question et sa réponse avec un pronom."]
+    },
+    {
+      "id": "pronoms-indirects", "point": 5, "titre": "Pronoms : le, les et se lo",
+      "explication": ["le = à lui, à elle ; les = à eux, à elles : le escribo = je lui écris.", "me, te, nos, os : me gusta, te doy.", "Deux pronoms : la personne d'abord, la chose ensuite : me lo da.", "le ou les devant lo, la, los, las devient se : se lo doy = je le lui donne (jamais « le lo »)."],
+      "trous": [
+        { "phrase": "Mañana ___ escribo a mi profesora.", "reponses": ["le"], "explication": "à elle → le." },
+        { "phrase": "A mis padres ___ gusta viajar.", "reponses": ["les"], "explication": "a mis padres → les gusta." },
+        { "phrase": "¿El libro? ___ lo di a Pablo ayer.", "reponses": ["se"], "explication": "le + lo → se lo." },
+        { "phrase": "Pablo necesita la llave. Se ___ voy a dar.", "reponses": ["la"], "explication": "la llave → la : se la voy a dar." },
+        { "phrase": "A mí ___ duele la cabeza.", "reponses": ["me"], "explication": "a mí → me duele." },
+        { "phrase": "¿A ti ___ interesa esta empresa?", "reponses": ["te"], "explication": "a ti → te interesa." },
+        { "phrase": "Tengo dos entradas. Si quieres, te ___ doy.", "reponses": ["las"], "explication": "dos entradas → las, après te." },
+        { "phrase": "Mis amigos quieren saber la verdad. ___ la voy a decir.", "reponses": ["se"], "explication": "les + la → se la." }
+      ],
+      "ecrire": ["Dis ce qui plaît à tes parents.", "Dis à qui tu as écrit récemment, avec le.", "Raconte un cadeau que tu as offert (regalar).", "Écris une phrase avec se lo ou se la.", "Demande poliment quelque chose à un ami, avec me."]
+    },
+    {
+      "id": "subjonctif-formes", "point": 6, "titre": "Subjonctif présent : les formes",
+      "explication": ["On part du « yo » du présent, on enlève -o et on échange les voyelles.", "-ar → -e : hable, hables, hable, hablemos, habléis, hablen.", "-er / -ir → -a : coma, comas, coma, comamos, comáis, coman.", "tener → tenga, hacer → haga, salir → salga. À savoir : ser → sea, ir → vaya, estar → esté.", "Premier emploi : querer que + subjonctif : quiero que vengas."],
+      "trous": [
+        { "phrase": "Quiero que (tú) ___ (hablar) más despacio.", "reponses": ["hables"], "explication": "-ar → -es." },
+        { "phrase": "Mis padres quieren que (yo) ___ (comer) mejor.", "reponses": ["coma"], "explication": "-er → -a." },
+        { "phrase": "Quiero que (vosotros) ___ (venir) a mi fiesta.", "reponses": ["vengáis"], "explication": "vengo → venga → vengáis." },
+        { "phrase": "El profesor quiere que ___ (hacer, nosotros) los ejercicios.", "reponses": ["hagamos"], "explication": "hago → haga → hagamos." },
+        { "phrase": "Ella quiere que su hijo ___ (ser) feliz.", "reponses": ["sea"], "explication": "ser → sea." },
+        { "phrase": "No quiero que (tú) ___ (ir) solo.", "reponses": ["vayas"], "explication": "ir → vaya." },
+        { "phrase": "Quieren que nosotros ___ (tener) paciencia.", "reponses": ["tengamos"], "explication": "tengo → tenga → tengamos." },
+        { "phrase": "Quiero ___ (aprender, yo) español.", "reponses": ["aprender"], "explication": "Même sujet : infinitif, pas de que." }
+      ],
+      "ecrire": ["Dis ce que tu veux qu'un ami fasse.", "Dis ce que tes parents veulent que tu fasses.", "Dis ce que tu ne veux pas que tes amis fassent.", "Écris une phrase avec quiero + infinitif, puis une avec quiero que.", "Dis ce qu'un professeur veut que les étudiants fassent."]
+    },
+    {
+      "id": "subjonctif-emplois", "point": 6, "titre": "Subjonctif présent : les emplois",
+      "explication": ["Souhait : espero que, ojalá : ojalá haga sol.", "Jugement : es importante que, me alegra que.", "Doute : no creo que. Mais creo que + indicatif.", "Futur après cuando : cuando tenga tiempo, te llamo (en français : quand j'aurai).", "para que = pour que, toujours avec le subjonctif."],
+      "trous": [
+        { "phrase": "Espero que (tú) ___ (estar) bien.", "reponses": ["estés"], "explication": "Souhait ; estar → estés." },
+        { "phrase": "Ojalá mañana ___ (hacer) sol.", "reponses": ["haga"], "explication": "ojalá + subjonctif." },
+        { "phrase": "Creo que Ana ___ (tener) razón.", "reponses": ["tiene"], "explication": "creo que + indicatif." },
+        { "phrase": "No creo que Ana ___ (tener) razón.", "reponses": ["tenga"], "explication": "no creo que + subjonctif." },
+        { "phrase": "Cuando ___ (terminar, yo) mis estudios, voy a vivir en España.", "reponses": ["termine"], "explication": "cuando + futur → subjonctif." },
+        { "phrase": "Es importante que nosotros ___ (repasar) cada semana.", "reponses": ["repasemos"], "explication": "Jugement → subjonctif, -ar → -emos." },
+        { "phrase": "Te lo explico para que lo ___ (entender, tú).", "reponses": ["entiendas"], "explication": "para que + subjonctif ; entiendo → entiendas." },
+        { "phrase": "Me alegra que ellos ___ (venir) mañana.", "reponses": ["vengan"], "explication": "Sentiment → subjonctif." }
+      ],
+      "ecrire": ["Écris un souhait pour la semaine prochaine (espero que).", "Dis ce qui est important pour réussir un examen (es importante que).", "Dis ce que tu feras quand tu auras ton diplôme (cuando).", "Donne un avis avec no creo que.", "Explique pourquoi tu aides quelqu'un, avec para que."]
+    }
+  ]
+}

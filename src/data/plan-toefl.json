@@ -1,0 +1,18 @@
+[
+  { "debut": "2026-12-14", "theme": "Accord sujet-verbe", "section": "Written Expression", "regle": "accord" },
+  { "debut": "2026-12-21", "theme": "Singulier/pluriel, dénombrable, many/much, few/little", "section": "Written Expression", "regle": "nombre" },
+  { "debut": "2026-12-28", "theme": "Test blanc complet (environ 2 h)", "section": "Mesure" },
+  { "debut": "2027-01-04", "theme": "Pronoms et possessifs, which/who", "section": "Written Expression", "regle": "pronom" },
+  { "debut": "2027-01-11", "theme": "Forme des mots", "section": "Written Expression", "regle": "forme" },
+  { "debut": "2027-01-18", "theme": "-ing / to / base verbale, participes, temps", "section": "Written Expression", "regle": "verbe" },
+  { "debut": "2027-01-25", "theme": "Parallélisme, comparatifs, prépositions figées", "section": "Written Expression", "regle": "parallele" },
+  { "debut": "2027-02-01", "theme": "1 sujet + 1 verbe, propositions réduites", "section": "Structure A" },
+  { "debut": "2027-02-08", "theme": "Relatives, conjonctions, inversions + mini-test (20 questions en 12 min 30)", "section": "Structure A" },
+  { "debut": "2027-02-15", "theme": "Part A : dialogues courts, expressions", "section": "Listening" },
+  { "debut": "2027-02-22", "theme": "Vitesse, questions EXCEPT, référence, inférence", "section": "Reading" },
+  { "debut": "2027-03-01", "theme": "Vocabulaire académique + Listening Parts B/C", "section": "Reading / Listening" },
+  { "debut": "2027-03-08", "theme": "Test blanc : Listening + Structure (environ 60 min)", "section": "Mesure" },
+  { "debut": "2027-03-15", "theme": "Test blanc : Reading (55 min) + score estimé", "section": "Mesure" },
+  { "debut": "2027-03-22", "theme": "Les 2 règles les plus coûteuses au test blanc", "section": "Ciblé" },
+  { "debut": "2027-03-29", "theme": "Séance légère : checklist, temps, cartes", "section": "Confiance" }
+]

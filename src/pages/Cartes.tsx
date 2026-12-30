@@ -1,0 +1,157 @@
+import { useLiveQuery } from 'dexie-react-hooks'
+import { useEffect, useRef, useState } from 'react'
+import espagnolTxt from '../data/espagnol-diagnostic.txt?raw'
+import toeflTxt from '../data/toefl-itp-diagnostic.txt?raw'
+import { afficher, ajouterCartes, echapper, langueDuFichier, lireTxt } from '../lib/cartes'
+import { db, NOM, type Carte, type EtatFsrs, type Langue } from '../lib/db'
+import { apercu, aVoir, delai, enregistrerRevision } from '../lib/fsrs'
+import { useSuivi } from '../lib/journal'
+import { Entete } from '../lib/ui'
+
+const LANGUES: Langue[] = ['en', 'es']
+
+export function Cartes() {
+  const cartes = useLiveQuery(() => db.cartes.toArray())
+  const revisions = useLiveQuery(() => db.revisions.toArray())
+  const [langue, setLangue] = useState<Langue>('en')
+  const [message, setMessage] = useState('')
+  const fichiers = useRef<HTMLInputElement>(null)
+  if (!cartes || !revisions) return null
+
+  async function importer(liste: { nom: string; texte: string }[]) {
+    const bilan: string[] = []
+    for (const f of liste) {
+      const l = langueDuFichier(f.nom) ?? langue
+      const { cartes: lues, ignorees } = lireTxt(f.texte)
+      if (!lues.length) { bilan.push(`${f.nom} : aucune carte trouvée.`); continue }
+      const r = await ajouterCartes(l, lues)
+      bilan.push(`${NOM[l]} : ${r.ajoutees} ajoutées${r.doublons ? `, ${r.doublons} déjà présentes` : ''}${ignorees ? `, ${ignorees} lignes incomplètes ignorées` : ''}.`)
+    }
+    setMessage(bilan.join(' '))
+  }
+  return (
+    <>
+      <Entete titre="Cartes" />
+      {LANGUES.map((l) => {
+        const n = aVoir(cartes, revisions, l).length
+        const total = cartes.filter((c) => c.langue === l).length
+        return (
+          <div className="bloc" key={l}>
+            <h2>{NOM[l]}</h2>
+            <p className="nb">{total ? `${n} à voir sur ${total}` : 'Paquet vide'}</p>
+            {total > 0 && (n ? <a className="bouton principal" href={`#/cartes/revision/${l}`}>Réviser</a> : <p className="doux">Rien à revoir aujourd'hui.</p>)}
+          </div>
+        )
+      })}
+      <section>
+        <h2>Importer</h2>
+        <div className="rangee">
+          <button onClick={() => importer([{ nom: 'toefl', texte: toeflTxt }, { nom: 'espagnol', texte: espagnolTxt }])}>Mes 39 cartes du diagnostic</button>
+          <button onClick={() => fichiers.current!.click()}>Un fichier .txt</button>
+        </div>
+        <input ref={fichiers} type="file" accept=".txt,text/plain" multiple hidden onChange={async (e) => {
+          const l = await Promise.all([...e.target.files!].map(async (f) => ({ nom: f.name, texte: await f.text() })))
+          e.target.value = ''
+          await importer(l)
+        }} />
+        <p role="status" style={{ marginTop: 10 }}>{message}</p>
+      </section>
+      <Ajout langue={langue} setLangue={setLangue} />
+      <Liste cartes={cartes.filter((c) => c.langue === langue)} langue={langue} />
+    </>
+  )
+}
+
+function Ajout({ langue, setLangue }: { langue: Langue; setLangue: (l: Langue) => void }) {
+  const vide = { recto: '', verso: '', note: '' }
+  const [c, setC] = useState(vide)
+  const [message, setMessage] = useState('')
+  const html = (t: string) => echapper(t.trim()).replace(/\n/g, '<br>')
+  return (
+    <section>
+      <h2>Ajouter une carte</h2>
+      <div className="onglets">{LANGUES.map((l) => <button key={l} aria-pressed={langue === l} onClick={() => setLangue(l)}>{NOM[l]}</button>)}</div>
+      <form onSubmit={async (e) => {
+        e.preventDefault()
+        const r = await ajouterCartes(langue, [{ recto: html(c.recto), verso: html(c.verso), note: html(c.note) }])
+        if (r.ajoutees) { setC(vide); setMessage('Carte ajoutée.') } else setMessage('Une carte avec ce recto existe déjà.')
+      }}>
+        <label>Recto<textarea required value={c.recto} onChange={(e) => setC({ ...c, recto: e.target.value })} /></label>
+        <label>Verso<input required value={c.verso} onChange={(e) => setC({ ...c, verso: e.target.value })} /></label>
+        <label>Explication (facultatif)<input value={c.note} onChange={(e) => setC({ ...c, note: e.target.value })} /></label>
+        <button disabled={!c.recto.trim() || !c.verso.trim()}>Ajouter</button> <span role="status">{message}</span>
+      </form>
+    </section>
+  )
+}
+
+function Liste({ cartes, langue }: { cartes: Carte[]; langue: Langue }) {
+  if (!cartes.length) return null
+  return (
+    <section><details>
+      <summary>Voir les {cartes.length} cartes : {NOM[langue].toLowerCase()}</summary>
+      {cartes.map((c) => (
+        <div className="ligne" key={c.id}>
+          <div><div dangerouslySetInnerHTML={afficher(c.recto)} /><div className="doux" dangerouslySetInnerHTML={afficher(c.verso)} /></div>
+          <button className="lien" onClick={() => confirm('Supprimer cette carte et sa progression ?') && db.cartes.delete(c.id)}>Supprimer</button>
+        </div>
+      ))}
+    </details></section>
+  )
+}
+
+const NOTES = [[1, 'À revoir'], [2, 'Difficile'], [3, 'Bien'], [4, 'Facile']] as const
+
+export function RevisionCartes({ langue }: { langue: Langue }) {
+  const [carte, setCarte] = useState<Carte | null | undefined>(undefined)
+  const [suites, setSuites] = useState<Record<number, EtatFsrs>>({})
+  const [visible, setVisible] = useState(false)
+  const [bilan, setBilan] = useState({ faites: 0, reste: 0 })
+  const occupe = useRef(false)
+  const suivre = useSuivi(langue, 'cartes')
+
+  async function suivante(faites: number, derniere?: string) {
+    const file = aVoir(await db.cartes.toArray(), await db.revisions.toArray(), langue)
+    // Évite de remontrer tout de suite la même carte s'il en reste d'autres.
+    const c = file.find((x) => x.id !== derniere) ?? file[0] ?? null
+    if (c) setSuites(await apercu(c.fsrs))
+    setVisible(false); setCarte(c); setBilan({ faites, reste: file.length })
+  }
+  useEffect(() => { suivante(0) }, [langue])
+
+  async function repondre(note: number) {
+    if (occupe.current || !carte) return
+    occupe.current = true
+    try {
+      await enregistrerRevision(carte, note)
+      const faites = bilan.faites + 1
+      await suivre(`${faites} ${faites > 1 ? 'révisions' : 'révision'} de cartes`)
+      await suivante(faites, carte.id)
+    } finally { occupe.current = false }
+  }
+  if (carte === undefined) return null
+  if (carte === null) return (
+    <>
+      <Entete titre={`Cartes : ${NOM[langue].toLowerCase()}`} />
+      <div className="bloc"><h2>{bilan.faites ? 'Terminé pour aujourd’hui' : 'Rien à revoir'}</h2>
+        {bilan.faites > 0 && <p>{bilan.faites} {bilan.faites > 1 ? 'révisions notées' : 'révision notée'} au journal.</p>}
+        <a className="bouton principal" href="#/">Retour à l'accueil</a></div>
+    </>
+  )
+  const t = Date.now()
+  return (
+    <>
+      <Entete titre={`Cartes : ${NOM[langue].toLowerCase()}`} droite={<a href="#/cartes">Arrêter</a>} />
+      <p className="doux nb">{bilan.reste} {bilan.reste > 1 ? 'restantes' : 'restante'}</p>
+      <div className="bloc" lang={langue}>
+        <div className="recto" dangerouslySetInnerHTML={afficher(carte.recto)} />
+        {visible && <div className="verso"><div dangerouslySetInnerHTML={afficher(carte.verso)} /><p className="doux" style={{ marginTop: 10 }} dangerouslySetInnerHTML={afficher(carte.note)} /></div>}
+      </div>
+      <div style={{ marginTop: 14 }}>
+        {visible
+          ? <div className="notes">{NOTES.map(([n, nom]) => <button key={n} onClick={() => repondre(n)}>{nom}<small>{suites[n] && delai(suites[n].dueAt - t)}</small></button>)}</div>
+          : <button className="principal" onClick={() => setVisible(true)}>Voir la réponse</button>}
+      </div>
+    </>
+  )
+}
