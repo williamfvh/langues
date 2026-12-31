@@ -1,10 +1,10 @@
 #separator:tab
 #html:true
-Trouve l'erreur :<br><i>Each of the chapters in the book <u>are</u> followed by a list.</i>	are → <b>is</b>	Le sujet est <b>Each</b> (singulier). Barre <i>of the chapters</i>.
-Trouve l'erreur :<br><i>Coal, oil, and gas are all <u>example</u> of fossil fuels.</i>	example → <b>examples</b>	Trois éléments + <i>all</i> → pluriel.
-Trouve l'erreur :<br><i>Wright designed buildings that harmonized with <u>its</u> surroundings.</i>	its → <b>their</b>	Le pronom renvoie à <i>buildings</i> (pluriel).
-Trouve l'erreur :<br><i>Penguins swim very <u>efficient</u>.</i>	efficient → <b>efficiently</b>	Un verbe se modifie avec un <b>adverbe</b>.
-Trouve l'erreur :<br><i>Bees communicate by <u>perform</u> a dance.</i>	perform → <b>performing</b>	Après une préposition (<i>by, for, without</i>) : verbe en <b>-ing</b>.
+Trouve l'erreur :<br><i><u>Each</u> of the <u>chapters</u> in the book <u>are</u> followed <u>by</u> a list.</i>	are → <b>is</b>	Le sujet est <b>Each</b> (singulier). Barre <i>of the chapters</i>.
+Trouve l'erreur :<br><i>Coal, oil, <u>and</u> gas <u>are</u> all <u>example</u> of fossil <u>fuels</u>.</i>	example → <b>examples</b>	Trois éléments + <i>all</i> → pluriel.
+Trouve l'erreur :<br><i>Wright <u>designed</u> buildings <u>that</u> harmonized with <u>its</u> <u>surroundings</u>.</i>	its → <b>their</b>	Le pronom renvoie à <i>buildings</i> (pluriel).
+Trouve l'erreur :<br><i><u>Penguins</u> <u>swim</u> <u>very</u> <u>efficient</u>.</i>	efficient → <b>efficiently</b>	Un verbe se modifie avec un <b>adverbe</b>.
+Trouve l'erreur :<br><i><u>Bees</u> communicate <u>by</u> <u>perform</u> a <u>dance</u>.</i>	perform → <b>performing</b>	Après une préposition (<i>by, for, without</i>) : verbe en <b>-ing</b>.
 Written Expression : les 5 réflexes devant un mot souligné ?	1. Verbe : vrai sujet ?<br>2. Nom : singulier/pluriel ?<br>3. Pronom : quel nom ?<br>4. Forme : adj/adv, -ing/to ?<br>5. Parallélisme / comparatif ?	Ne jamais répondre « au feeling ».
 Complète :<br><i>Not until 1900 ___ to use electricity.</i>	<b>did people begin</b>	Négation en tête de phrase (<i>Not until, Only when, Never</i>) → <b>inversion</b> comme une question.
 Complète :<br><i>The more a muscle is exercised, ___.</i>	<b>the stronger it becomes</b>	Structure figée : <i>the more…, the + comparatif + sujet + verbe</i>.

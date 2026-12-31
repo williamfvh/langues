@@ -58,7 +58,8 @@ export function lireTxt(brut: string): { cartes: Lue[]; ignorees: number } {
   return { cartes, ignorees }
 }
 
-const cle = (recto: string) => recto.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase()
+/** Le soulignement ne compte pas : une carte resoulignée reste la même carte. */
+export const cle = (recto: string) => recto.replace(/<\/?u>/g, '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase()
 
 /** Ajoute les cartes absentes du paquet. Une carte déjà présente garde son contenu et sa progression. */
 export async function ajouterCartes(langue: Langue, lues: Lue[]): Promise<{ ajoutees: number; doublons: number }> {

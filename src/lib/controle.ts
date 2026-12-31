@@ -104,5 +104,10 @@ export function controler(reserve = RESERVE): string[] {
   }
   const fiches = [toeflCartes, espagnolCartes].map(lireTxt)
   non(fiches.every((f) => f.cartes.length > 0 && !f.ignorees), 'cartes du diagnostic', 'ligne incomplète')
+  for (const c of fiches.flatMap((f) => f.cartes)) {
+    const nu = (t: string) => t.replace(/<[^>]*>/g, '').trim().toLowerCase()
+    if (c.recto.startsWith("Trouve l'erreur")) non(c.recto.split('<u>').length === 5, nu(c.recto), 'il faut 4 parties soulignées')
+    if (c.recto.includes('___')) for (const r of nu(c.verso).split(' / ')) non(!new RegExp(`(^|[^\\p{L}])${r.replace(/[^\p{L} ]/gu, '.')}([^\\p{L}]|$)`, 'iu').test(nu(c.recto.split('<i>')[1] ?? '')), nu(c.recto), 'la phrase donne la réponse')
+  }
   return p
 }

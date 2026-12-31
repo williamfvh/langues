@@ -8,7 +8,9 @@ import { planifier, ratees, RDV_TEST, trouDe } from './journee'
 import { coder, moments, recoder } from './rappels'
 import { parCompetence } from './score'
 import { TRADUCTIONS, verifierPhrase } from './traduire'
-import { carteTrou, combien, remplacer, renouveler } from './renouveler'
+import { QUESTIONS } from './written'
+import { ajouterCartes, lireTxt } from './cartes'
+import { carteEcrit, carteTrou, combien, remplacer, renouveler, resouligner } from './renouveler'
 import { aVoir, enregistrerRevision } from './fsrs'
 import { jour } from './dates'
 
@@ -126,4 +128,22 @@ test('un mot pas connu ne fait pas venir de remplaçant', async () => {
   const neuves = async () => aVoir(await db.cartes.toArray(), await db.revisions.toArray(), 'es').filter((c) => !c.fsrs.reps)
   for (let c; (c = (await neuves())[0]);) await enregistrerRevision(c, 3)
   expect(await db.cartes.where('langue').equals('es').count()).toBe(5)
+})
+
+test("« Trouve l'erreur » : rien ne désigne la faute, et les anciennes cartes sont refaites sans perdre la progression", async () => {
+  await carteEcrit(QUESTIONS[0])
+  const bon = (await db.cartes.toArray())[0].recto
+  expect(bon.split('<u>')).toHaveLength(5)
+  await db.cartes.clear()
+  const vieux = QUESTIONS.map((q) => ({ recto: `Trouve l'erreur :<br><i>${q.phrase.replace(/\[([^\]]+)\]/g, ((n) => (_, t) => ('ABCD'[n++] === q.erreur ? `<u>${t}</u>` : t))(0)).replace(/&/g, '&amp;')}</i>`, verso: 'x', note: '' }))
+  vieux.push({ recto: "Trouve l'erreur :<br><i>Penguins swim very <u>efficient</u>.</i>", verso: 'x', note: '' }, { recto: "Trouve l'erreur :<br><i>My own <u>card</u>.</i>", verso: 'x', note: '' })
+  await ajouterCartes('en', vieux)
+  await enregistrerRevision((await db.cartes.toArray())[0], 3)
+  const avant = new Map((await db.cartes.toArray()).map((c) => [c.id, c]))
+  await resouligner(); await resouligner()
+  const apres = await db.cartes.toArray()
+  expect(apres).toHaveLength(avant.size)
+  for (const c of apres) { expect(c.recto.split('<u>').length).toBe(c.recto.includes('My own') ? 1 : 5); expect({ ...c, recto: '' }).toEqual({ ...avant.get(c.id), recto: '' }) }
+  for (const q of QUESTIONS) await carteEcrit(q)
+  expect(await db.cartes.count()).toBe(avant.size) // pas de doublon
 })
