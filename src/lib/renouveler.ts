@@ -2,8 +2,8 @@ import espagnolTxt from '../data/espagnol-diagnostic.txt?raw'
 import toeflTxt from '../data/toefl-itp-diagnostic.txt?raw'
 import { ajouterCartes, echapper, lireTxt } from './cartes'
 import { RESERVE } from './controle'
-import { db, ecrire, lire, type Langue, type Revision } from './db'
-import { aVoir } from './fsrs'
+import { db, ecrire, lire, type Carte, type Langue, type Revision } from './db'
+import { aVoir, CONNUS_PAR_JOUR } from './fsrs'
 import type { TrouSuivi } from './parcours'
 import { decouper, fautif, type Question } from './written'
 
@@ -29,13 +29,25 @@ export async function renouveler(j: string) {
     const paquet = (await db.cartes.toArray()).filter((c) => c.langue === l)
     const n = combien({ neuves: paquet.filter((c) => !c.fsrs.reps).length, aVoir: aVoir(paquet, revisions, l).length, revisions: revisions.filter((r) => r.langue === l) })
     if (!n) continue
-    // Un mot déjà appris dans une leçon n'est pas redonné. « donnes » garde la trace des cartes supprimées.
-    const donnes = await lire<string[]>(`donnes-${l}`, [])
-    const connus = new Set(paquet.map((c) => c.verso.toLowerCase()))
-    const choisis = RESERVE[l].filter((m) => !donnes.includes(m.phrase) && !connus.has(m.mot.toLowerCase())).slice(0, n)
-    await ajouterCartes(l, choisis.map((m) => ({ recto: `${echapper(m.fr)}<br><i>${echapper(m.phrase)}</i>`, verso: echapper(m.mot), note: m.autres.length ? `Aussi : ${echapper(m.autres.join(', '))}` : '' })))
-    await ecrire(`donnes-${l}`, [...donnes, ...choisis.map((m) => m.phrase)])
+    await donner(l, n, paquet)
   }
+}
+
+/** Tire n mots de la réserve. */
+async function donner(l: Langue, n: number, paquet: Carte[]) {
+  // Un mot déjà appris dans une leçon n'est pas redonné. « donnes » garde la trace des cartes supprimées.
+  const donnes = await lire<string[]>(`donnes-${l}`, [])
+  const connus = new Set(paquet.map((c) => c.verso.toLowerCase()))
+  const choisis = RESERVE[l].filter((m) => !donnes.includes(m.phrase) && !connus.has(m.mot.toLowerCase())).slice(0, n)
+  await ajouterCartes(l, choisis.map((m) => ({ recto: `${echapper(m.fr)}<br><i>${echapper(m.phrase)}</i>`, verso: echapper(m.mot), note: m.autres.length ? `Aussi : ${echapper(m.autres.join(', '))}` : '' })))
+  await ecrire(`donnes-${l}`, [...donnes, ...choisis.map((m) => m.phrase)])
+}
+
+/** Mot déjà connu (« Facile » dès la première fois) : un autre le remplace tout de suite. */
+export async function remplacer(l: Langue, j: string) {
+  const connus = await db.revisions.where('jour').equals(j).filter((r) => r.langue === l && r.nouvelle && r.note === 4).count()
+  const paquet = await db.cartes.where('langue').equals(l).toArray()
+  if (connus <= CONNUS_PAR_JOUR && paquet.filter((c) => !c.fsrs.reps).length < 5) await donner(l, 1, paquet)
 }
 export const resteReserve = async (l: Langue) => { const d = await lire<string[]>(`donnes-${l}`, []); return RESERVE[l].filter((m) => !d.includes(m.phrase)).length }
 

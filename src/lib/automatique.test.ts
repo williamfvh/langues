@@ -8,7 +8,9 @@ import { planifier, ratees, RDV_TEST, trouDe } from './journee'
 import { coder, moments, recoder } from './rappels'
 import { parCompetence } from './score'
 import { TRADUCTIONS, verifierPhrase } from './traduire'
-import { carteTrou, combien, renouveler } from './renouveler'
+import { carteTrou, combien, remplacer, renouveler } from './renouveler'
+import { aVoir, enregistrerRevision } from './fsrs'
+import { jour } from './dates'
 
 const ecrireMessage = new Function('self', `${readFileSync('public/rappel-sw.js', 'utf8')}; return ecrireMessage`)({ addEventListener() {} })
 beforeEach(async () => { await Promise.all(db.tables.map((t) => t.clear())) })
@@ -107,4 +109,21 @@ test('compétences : pas de taux sous 10 réponses, tendance sur 40', () => {
   expect(c.find((x) => x.id === 'S')).toMatchObject({ taux: 0.75, ecart: 25 })
   expect(c.find((x) => x.id === 'L').taux).toBe(null)
   expect(c.find((x) => x.id === 'g').taux).toBe(0.5)
+})
+
+test('un mot déjà connu est remplacé tout de suite, 30 par jour au plus', async () => {
+  const j = jour()
+  await ecrire('amorce-en', true); await ecrire('amorce-es', true); await renouveler(j)
+  const file = async () => aVoir(await db.cartes.toArray(), await db.revisions.toArray(), 'en').filter((c) => !c.fsrs.reps)
+  let vus = 0
+  for (let c; (c = (await file())[0]) && vus < 100; vus++) { await enregistrerRevision(c, 4); await remplacer('en', j) }
+  expect(vus).toBe(35) // les 5 du jour + 30 remplaçants
+  expect(new Set((await db.cartes.where('langue').equals('en').toArray()).map((c) => c.recto)).size).toBe(35)
+})
+test('un mot pas connu ne fait pas venir de remplaçant', async () => {
+  const j = jour()
+  await ecrire('amorce-en', true); await ecrire('amorce-es', true); await renouveler(j)
+  const neuves = async () => aVoir(await db.cartes.toArray(), await db.revisions.toArray(), 'es').filter((c) => !c.fsrs.reps)
+  for (let c; (c = (await neuves())[0]);) await enregistrerRevision(c, 3)
+  expect(await db.cartes.where('langue').equals('es').count()).toBe(5)
 })

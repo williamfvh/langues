@@ -3,6 +3,8 @@ import { jour } from './dates'
 import { db, nouvelId, type Carte, type EtatFsrs, type Langue, type Revision } from './db'
 
 export const NOUVELLES_PAR_JOUR = 10
+/** Mots déjà connus (« Facile » dès la première fois) : ils ne comptent pas dans les 10, jusqu'à cette limite. */
+export const CONNUS_PAR_JOUR = 30
 const planificateur = DefaultScheduler({ desiredRetention: 0.9, maximumInterval: 365, enableFuzz: true })
 type Planificateur = Awaited<typeof planificateur>
 type CarteLib = ReturnType<Planificateur['newCard']>
@@ -33,7 +35,9 @@ export async function noter(e: EtatFsrs, note: number, ts = Date.now()): Promise
  */
 export function aVoir(cartes: Carte[], revisions: Revision[], langue: Langue, ts = Date.now()): Carte[] {
   const auj = jour(new Date(ts))
-  const vues = revisions.filter((r) => r.langue === langue && r.nouvelle && r.jour === auj).length
+  const premieres = revisions.filter((r) => r.langue === langue && r.nouvelle && r.jour === auj)
+  const connus = premieres.filter((r) => r.note === 4).length
+  const vues = premieres.length - Math.min(connus, CONNUS_PAR_JOUR)
   const paquet = cartes.filter((c) => c.langue === langue)
   const courte = (c: Carte) => c.fsrs.reps > 0 && c.fsrs.dueAt - (c.fsrs.lastReviewAt ?? 0) < 43_200_000
   const parDate = (a: Carte, b: Carte) => a.fsrs.dueAt - b.fsrs.dueAt

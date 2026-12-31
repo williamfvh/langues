@@ -92,12 +92,14 @@ export function controler(reserve = RESERVE): string[] {
 
   // Réserve de mots
   for (const l of ['en', 'es'] as Langue[]) {
-    uniques(reserve[l].map((m) => m.phrase), `réserve ${l}`); uniques(reserve[l].map((m) => m.fr), `réserve ${l}`)
+    uniques(reserve[l].map((m) => m.phrase), `réserve ${l}`); uniques(reserve[l].map((m) => m.fr), `réserve ${l}`); uniques(reserve[l].map((m) => m.mot.toLowerCase()), `réserve ${l}`)
     for (const m of reserve[l]) {
       const ou = `réserve ${l} « ${m.fr} »`
       trou({ phrase: m.phrase, reponses: [m.mot, ...m.autres], explication: m.fr }, ou)
       non(!new RegExp(`(^|[^\\p{L}])${m.mot}([^\\p{L}]|$)`, 'iu').test(m.phrase), ou, 'la phrase donne la réponse')
       non(/[.?!)]$/.test(m.phrase), ou, 'ponctuation finale manquante')
+      const an = l === 'en' && /\b(an?) ___/i.exec(m.phrase)
+      if (an) non((an[1].toLowerCase() === 'an') === /^(?!uni|use|eu|one)[aeiou]/i.test(m.mot), ou, '« a » ou « an » ne va pas avec le mot')
     }
   }
   const fiches = [toeflCartes, espagnolCartes].map(lireTxt)

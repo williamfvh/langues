@@ -101,12 +101,13 @@ function Rappels({ moments: m, pret }: { moments: string[]; pret: boolean }) {
   const a = useLiveQuery(async () => ({ abo: await lire<Abonnement | null>('rappels', null), recu: await lire('dernierRappel', 0) }))
   const [message, setMessage] = useState('')
   const [occupe, setOccupe] = useState(false)
+  const [voir, setVoir] = useState(false)
   const etat = etatAppareil()
   if (!a) return null
   const { abo, recu } = a, change = !!abo && abo.moments.join() !== m.join()
   const muet = !!abo && Date.now() - Math.max(recu, abo.depuis) > 4 * 86_400_000
   async function copier(t: string) {
-    try { await navigator.clipboard.writeText(t); setMessage('Code copié. Il est personnel : colle-le seulement dans GitHub.') } catch { setMessage('Copie bloquée par le navigateur. Réessaie depuis le site.') }
+    try { await navigator.clipboard.writeText(t); setMessage('Code copié. Il est personnel : colle-le seulement dans GitHub.') } catch { setMessage('La copie automatique est bloquée. Appuie dans la case du code : il se sélectionne, puis choisis « Copier ».') }
   }
   return (
     <div className="bloc" style={{ margin: '18px 0' }}>
@@ -123,8 +124,9 @@ function Rappels({ moments: m, pret }: { moments: string[]; pret: boolean }) {
           {change ? <p><strong>Tes horaires ont changé.</strong> Copie le nouveau code et remplace le secret {SECRET}.</p>
             : recu > abo.depuis ? <p>{muet ? <strong>Aucun rappel reçu depuis plus de 4 jours. Vérifie le secret, ou réactive.</strong> : 'Les rappels fonctionnent.'} Dernier reçu : {lisible(jour(new Date(recu)))}.</p>
             : <p>Dernière étape, une seule fois : donner le code à GitHub, qui enverra les rappels gratuitement.</p>}
-          <ol className="pas"><li><button onClick={async () => { const n = change ? recoder(abo, m) : abo; await ecrire('rappels', n); copier(n.code) }}>Copier le code</button></li>
-            <li><a className="bouton" href={`${depot}/settings/secrets/actions/new`} target="_blank" rel="noreferrer">Ouvrir GitHub</a><small>Nom : {SECRET}. Colle le code dans « Secret », puis « Add secret ».</small></li></ol>
+          <ol className="pas"><li><button onClick={async () => { const n = change ? recoder(abo, m) : abo; setVoir(true); await copier(n.code); await ecrire('rappels', n) }}>Copier le code</button>
+            {voir && !change && <textarea readOnly rows={4} aria-label="Code des rappels" value={abo.code} style={{ marginTop: 10, fontSize: 13, wordBreak: 'break-all' }} onFocus={(e) => e.target.select()} onClick={(e) => { e.currentTarget.focus(); e.currentTarget.setSelectionRange(0, abo.code.length) }} />}</li>
+            <li><a className="bouton" href={`${depot}/settings/secrets/actions/new`} target="_blank" rel="noreferrer">Ouvrir GitHub</a><small>Nom : {SECRET}. Colle le code dans « Secret », puis « Add secret ».</small><small>Page 404 ? Tu n'es pas connecté : <a href={`https://github.com/login?return_to=${encodeURIComponent(`${new URL(depot).pathname}/settings/secrets/actions/new`)}`} target="_blank" rel="noreferrer">connecte-toi à GitHub</a> avec le compte du site.</small></li></ol>
           <div className="rangee"><button onClick={async () => { (await navigator.serviceWorker.ready).active?.postMessage('essai-rappel') }}>Voir un exemple</button><button onClick={async () => { await (await (await navigator.serviceWorker.ready).pushManager.getSubscription())?.unsubscribe(); await db.reglages.bulkDelete(['rappels', 'dernierRappel']); setMessage('Notifications arrêtées sur cet appareil.') }}>Désactiver</button></div>
         </>}
       <p role="status" className="doux" style={{ margin: '10px 0 0' }}>{message}</p>

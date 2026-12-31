@@ -9,7 +9,8 @@ import { apercu, aVoir, delai, enregistrerRevision } from '../lib/fsrs'
 import { Etude, Suite } from '../lib/exo'
 import { CARTES_PAR_SERIE } from '../lib/journee'
 import { useSuivi } from '../lib/journal'
-import { resteReserve } from '../lib/renouveler'
+import { remplacer, resteReserve } from '../lib/renouveler'
+import { jour } from '../lib/dates'
 import { Entete } from '../lib/ui'
 import { dire } from '../lib/voix'
 
@@ -50,7 +51,7 @@ export function Cartes() {
           </div>
         )
       })}
-      <p className="doux" style={{ marginTop: 18 }}>Les paquets se remplissent seuls : quelques mots par jour, tes erreurs, et les mots de tes séances. Si tu en rates beaucoup, le rythme ralentit.</p>
+      <p className="doux" style={{ marginTop: 18 }}>Les paquets se remplissent seuls : quelques mots par jour, tes erreurs, et les mots de tes séances. Si tu en rates beaucoup, le rythme ralentit. Un mot nouveau que tu connais déjà ? Choisis « Facile » : un autre le remplace aussitôt.</p>
       <details className="plus"><summary><h2>Gérer mes cartes</h2></summary>
       <section>
         <h2>Importer</h2>
@@ -135,6 +136,7 @@ export function RevisionCartes({ langue }: { langue: Langue }) {
     occupe.current = true
     try {
       await enregistrerRevision(carte, note)
+      if (!carte.fsrs.reps && note === 4) await remplacer(langue, jour())
       const faites = bilan.faites + 1
       await suivre(`${faites} ${faites > 1 ? 'révisions' : 'révision'} de cartes`)
       if (faites % CARTES_PAR_SERIE === 0) { setPause(true); scrollTo(0, 0) }

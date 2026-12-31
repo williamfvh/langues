@@ -103,3 +103,903 @@ cependant (h-)|however|The plan was good; ___, it cost too much.
 par conséquent (t-)|therefore|The road was closed; ___, we took the train.
 de plus (f-)|furthermore|The house is small; ___, it is far from the city.
 tandis que|whereas|Cats are independent, ___ dogs need company.
+solide, massif (s-)|solid|Water becomes ___ when it freezes.
+inspirer|inspire|Mountains often ___ poets and painters.
+perdre (ses feuilles, sa peau)|shed|Many trees ___ their leaves in autumn.
+convertir, transformer (c-)|convert|Solar panels ___ sunlight into electricity.
+entretenir, maintenir|maintain|It is expensive to ___ an old castle.
+la végétation|vegetation|The hills are covered with thick green ___.
+le contexte|context|You can often guess a word from its ___.
+extérieur, externe (o-)|outer|Remove the ___ leaves of the cabbage before you cook it.
+raisonnable|reasonable|The restaurant serves good food at a ___ price.
+la créature|creature|The blue whale is the largest ___ on earth.
+vulnérable|vulnerable|Young birds are ___ to attack by cats.
+défavorable, néfaste (a-)|adverse|The medicine had no ___ effects on the patients.
+l'embryon|embryo|The ___ develops inside the egg.
+le but, l'intention (p-)|purpose|The ___ of the experiment is to test a new drug.
+la matière, le matériau|material|Glass is a ___ made from sand.
+l'intervalle|interval|The buses leave at an ___ of ten minutes.
+multiple|multiple|The driver survived, but with ___ injuries.
+encourager, favoriser (f-)|foster|Music lessons can ___ creativity.
+l'hypothèse|hypothesis|The scientist tested her ___ with a simple experiment.
+la communauté|community|The whole ___ helped to rebuild the school.
+indigène, autochtone (i-)|indigenous|The kangaroo is ___ to Australia.
+le tissu (f-)|fabric|Silk is a soft and shiny ___.
+prolonger, allonger (l-)|lengthen|The days ___ in spring.
+soutenir|support|Thick columns ___ the roof of the temple.
+généreux|generous|The ___ donor gave a million dollars to the hospital.
+le parti pris|bias|A good judge must not show any ___.
+la tradition|tradition|It is a ___ to eat turkey on Thanksgiving.
+tromper|deceive|Some insects ___ birds by looking like leaves.
+briser en morceaux (sh-)|shatter|Glass can ___ if you pour boiling water into it.
+précéder|precede|Strong winds often ___ a storm.
+l'ombre (zone sans soleil)|shade|We sat in the ___ of a large tree.
+réussir (s-)|succeed|If you work hard, you will ___.
+externe|external|Insects have an ___ skeleton.
+considérable|considerable|The storm caused ___ damage to the coast.
+distinguer|distinguish|Color-blind people often cannot ___ red from green.
+introduire, faire connaître|introduce|The Spanish helped to ___ horses to the Americas.
+investir|invest|The company plans to ___ a million dollars in new machines.
+aride|arid|Cactuses grow in ___ regions.
+séparer|separate|A high wall was built to ___ the two gardens.
+résistant, dur (t-)|tough|The rhinoceros has very ___ skin.
+l'effort|effort|Learning a language takes time and ___.
+le prédateur|predator|The shark is a dangerous ___.
+compléter, aller bien avec (c-)|complement|The red scarf will ___ your black coat perfectly.
+le souvenir, la mémoire|memory|Elephants are known for their excellent ___.
+aquatique|aquatic|Water lilies are ___ plants.
+durer|last|Some batteries ___ for ten years.
+servir de|serve as|The old church will ___ a library.
+nier|deny|The mayor continued to ___ that he had taken the money.
+différer|differ|Twins may ___ in character even if they look the same.
+la pente|slope|The house stands on a steep ___.
+refléter|reflect|Light-colored clothes ___ the heat of the sun.
+accorder (un droit, g-)|grant|The king agreed to ___ the city its freedom.
+renouvelable|renewable|Wind is a ___ source of energy.
+typique|typical|Snow is ___ of January weather in Canada.
+exposer (à un danger, à la lumière)|expose|Do not ___ the film to light.
+le fossé, l'écart|gap|There is a wide ___ between the incomes of rich and poor.
+renforcer, fortifier (st-)|strengthen|Swimming can ___ the muscles of the back.
+guider|guide|Sailors used the stars to ___ their ships.
+englober, comprendre (enc-)|encompass|The national park is large enough to ___ three lakes.
+permettre, autoriser (p-)|permit|The rules do not ___ smoking inside the building.
+l'artefact, l'objet ancien|artifact|The oldest ___ in the museum is a stone knife.
+permanent|permanent|The accident caused ___ damage to his hearing.
+le défaut (d-)|defect|A tiny ___ in the glass caused it to break.
+le fragment, le morceau (f-)|fragment|A small ___ of pottery was found near the river.
+éclore|hatch|The eggs will ___ after three weeks.
+l'objectif (o-)|objective|The main ___ of the mission is to study the sun.
+gérer, diriger|manage|She was hired to ___ a large hotel.
+infini|infinite|The universe may be ___.
+l'habitude|habit|Smoking is a bad ___.
+rappeler à (quelqu'un)|remind|Please ___ me to call the dentist.
+résoudre (un problème, so-)|solve|Computers can ___ complex equations in seconds.
+extraordinaire|extraordinary|Mozart showed ___ talent at the age of five.
+dépendre de|depend on|Many plants ___ insects to carry their pollen.
+précieux (p-)|precious|Gold is a ___ metal.
+infecter|infect|The virus can ___ both humans and animals.
+sévère, rigoureux (s-)|severe|The ___ winter killed many cattle.
+sceller, fermer hermétiquement (s-)|seal|Use wax to ___ the bottle.
+la tache|stain|Red wine left a ___ on the tablecloth.
+la récompense|reward|The police offered a ___ for information about the thief.
+la hauteur|height|The tree can reach a ___ of thirty meters.
+la mousse (plante)|moss|Green ___ covered the stones near the stream.
+apparent, évident (a-)|apparent|For no ___ reason, the engine suddenly stopped.
+la valeur, valoir (w-)|worth|The painting is ___ two million dollars.
+situer, localiser|locate|Rescuers used dogs to ___ the missing climbers.
+le progrès, l'avancée (a-)|advance|The invention of the telescope was a major ___ in astronomy.
+opaque|opaque|Unlike clear glass, wood is ___.
+soudain (su-)|sudden|There was a ___ change in the weather.
+se multiplier|multiply|Bacteria ___ rapidly in warm food.
+la tâche (à faire)|task|Cleaning the statue was a difficult ___.
+recommander|recommend|Doctors ___ eight hours of sleep a night.
+percevoir|perceive|Bees can ___ colors that are invisible to us.
+fragile, délicat|delicate|The wings of a butterfly are very ___.
+cohérent, régulier (c-)|consistent|Her results have been ___: every test gave the same answer.
+contribuer|contribute|Cars and factories ___ to air pollution.
+le défaut (f-)|flaw|The jeweler found a tiny ___ in the diamond.
+la capacité (volume, c-)|capacity|The stadium has a seating ___ of fifty thousand.
+la route, l'itinéraire|route|The ships followed a new ___ to India.
+supposer, penser (sup-)|suppose|Most historians ___ that the letter is a fake.
+l'habitant|inhabitant|Every ___ of the village knew the old doctor.
+le faisceau, le rayon (b-)|beam|A ___ of light came through the window.
+éternel (e-)|eternal|Rome is often called the ___ city.
+consécutif, d'affilée|consecutive|It rained for five ___ days.
+l'incident|incident|The police are investigating a strange ___ at the airport.
+la proportion|proportion|A large ___ of the students come from abroad.
+l'équivalent, l'homologue (c-)|counterpart|The French minister met her German ___ in Berlin.
+le résultat, l'issue (o-)|outcome|Nobody could predict the ___ of the election.
+controversé|controversial|Darwin's ideas were highly ___ when they were published.
+mondial (g-)|global|Climate change is a ___ problem.
+effectuer, jouer (sur scène)|perform|The orchestra will ___ a symphony by Beethoven.
+le potentiel|potential|The young pianist has great ___.
+au hasard, aléatoire|random|The winning numbers are chosen at ___.
+réalisable, faisable (f-)|feasible|The plan is too expensive to be ___.
+intégrer|integrate|Schools try to ___ children from different countries.
+créer|create|Volcanoes can ___ new islands.
+préciser, clarifier|clarify|The teacher gave an example to ___ the rule.
+imposer|impose|The government decided to ___ a new tax on sugar.
+associer|associate|Most people ___ red with danger.
+courant, répandu (c-)|common|Colds are ___ in winter.
+pendant ce temps (m-)|meanwhile|Boil the pasta; ___, prepare the sauce.
+exclure|exclude|The prices on the menu ___ tax.
+entreposer, stocker|store|Camels ___ fat in their humps.
+magnétique|magnetic|Iron is a ___ metal.
+enquêter, étudier (inv-)|investigate|Detectives were sent to ___ the crime.
+illustrer|illustrate|The teacher used a diagram to ___ her point.
+s'attaquer à (un problème, t-)|tackle|The government must ___ unemployment.
+errer|wander|Nomads ___ from place to place with their animals.
+le poison|poison|Some frogs produce a deadly ___ in their skin.
+régulier (r-)|regular|The heart beats at a ___ rhythm.
+terrestre (t-)|terrestrial|Lizards are ___ animals, while fish live in water.
+la richesse|wealth|He made his ___ in the oil business.
+persuader|persuade|She tried to ___ her father to stop smoking.
+hésiter|hesitate|Do not ___ to ask for help.
+fixer, attacher (a-)|attach|Mussels ___ themselves to rocks.
+immense (i-)|immense|The ___ statue can be seen from ten kilometers away.
+le cours d'eau, le ruisseau (st-)|stream|A small ___ flows behind the house.
+le motif, le schéma régulier|pattern|The dress has a ___ of blue and white squares.
+physique|physical|Walking is a good form of ___ exercise.
+mettre l'accent sur, souligner (e-)|emphasize|The doctor continued to ___ the importance of exercise.
+avertir|warn|Sirens ___ people that a storm is coming.
+exceptionnel, remarquable (o-)|outstanding|She won a prize for her ___ work.
+le composant, l'élément (c-)|component|The battery is the heaviest ___ of an electric car.
+prouver|prove|The lawyer could not ___ that her client was innocent.
+secondaire|secondary|Price is important; color is of ___ importance.
+le bois de construction (l-)|lumber|The forest was cut down to provide ___ for houses.
+minutieux, approfondi (th-)|thorough|The police made a ___ search of every room.
+le danger, le risque (h-)|hazard|Ice on the road is a serious ___ for drivers.
+résoudre (r-)|resolve|The two countries met to ___ their conflict.
+le fossile|fossil|The scientists found a ___ of an ancient fish.
+en danger, menacé (espèce)|endangered|The black rhinoceros is an ___ animal.
+les fonds, financer|fund|The government agreed to ___ the research.
+la transition|transition|The ___ from childhood to adulthood can be difficult.
+ultérieur, qui suit (s-)|subsequent|The first edition had errors, but ___ editions were corrected.
+le roman|novel|Her latest ___ is about a family of farmers.
+relier (c-)|connect|A long bridge will ___ the island to the mainland.
+peu profond|shallow|Children can play here because the water is ___.
+la machinerie, les machines|machinery|Modern farms use heavy ___ such as tractors.
+pratiquement, quasiment (v-)|virtually|After the fire, ___ nothing was left of the house.
+néanmoins (n-)|nevertheless|It was raining; ___, the game continued.
+résister à, supporter (w-)|withstand|The bridge was built to ___ strong winds.
+léger, faible (sl-)|slight|There is a ___ difference between the two colors.
+identique|identical|No two snowflakes are ___.
+reporter, remettre à plus tard|postpone|We had to ___ the picnic because of the rain.
+l'érosion|erosion|Tree roots protect the soil from ___.
+le refuge, l'abri (r-)|refuge|The deer found ___ in the forest.
+retirer, se retirer (w-)|withdraw|The general decided to ___ his troops.
+moyen, la moyenne|average|The ___ temperature in July is twenty degrees.
+limiter|limit|Doctors advise people to ___ the amount of salt they eat.
+fondre|melt|Chocolate will ___ if you leave it in the sun.
+interagir|interact|The study shows how dolphins ___ with each other.
+la légende|legend|According to ___, the city was founded by two brothers.
+fiable|reliable|The train is more ___ than the bus: it is never late.
+sans précédent|unprecedented|The storm was ___: nobody had ever seen such damage.
+répartir, distribuer|distribute|Volunteers helped to ___ food to the victims.
+modifier (m-)|modify|Engineers had to ___ the design after the first test.
+réguler, réglementer|regulate|The body can ___ its own temperature.
+publier|publish|The newspaper refused to ___ the letter.
+se réunir, rassembler (g-)|gather|Thousands of birds ___ on the lake every autumn.
+identifier|identify|Witnesses were able to ___ the thief.
+préliminaire|preliminary|The ___ results are good, but more tests are needed.
+la substance|substance|Gold is a soft, yellow ___.
+le vaisseau, le navire (v-)|vessel|The fishing ___ returned to port at sunset.
+installer|install|Workers came to ___ a new heating system.
+la température|temperature|The ___ dropped below zero during the night.
+valable|valid|Your passport must be ___ for at least six months.
+cesser (c-)|cease|The factory will ___ production at the end of the year.
+produire, générer (g-)|generate|Wind turbines ___ electricity.
+impressionnant (i-)|impressive|The cathedral has an ___ tower, ninety meters high.
+conquérir|conquer|The Romans went on to ___ most of Europe.
+fusionner (m-)|merge|The two banks decided to ___ into one.
+notoire, célèbre (en mal)|notorious|Al Capone was a ___ criminal.
+puissant|powerful|Trucks need more ___ engines than cars.
+participer|participate|Over two hundred athletes will ___ in the race.
+se dissoudre|dissolve|Sugar will ___ quickly in hot tea.
+immédiat|immediate|The medicine had an ___ effect: the pain stopped at once.
+la stratégie|strategy|The general explained his ___ for winning the battle.
+façonner, la forme (sh-)|shape|The island has the ___ of a horseshoe.
+fasciner|fascinate|Dinosaurs ___ many children.
+le parasite des cultures, le nuisible|pest|The beetle is a serious ___ that destroys potato plants.
+prometteur|promising|She is a ___ young scientist with many new ideas.
+sous la surface, souterrain|underground|Moles live in ___ tunnels.
+éparpiller, disperser (s-)|scatter|The wind can ___ seeds over a wide area.
+le sculpteur|sculptor|Rodin was a French ___.
+affecter, toucher (verbe)|affect|Changes in temperature ___ the growth of plants.
+le frottement|friction|Oil reduces the ___ between the parts of a machine.
+le principe|principle|The boat floats according to a simple ___ of physics.
+la poterie|pottery|The museum has a collection of ancient Greek ___.
+profond (pensée, effet, p-)|profound|The death of his father had a ___ effect on him.
+le commerce, l'échange (tr-)|trade|The spice ___ made the city rich.
+rejeter|reject|The editors decided to ___ her first novel.
+gouverner|govern|The queen continued to ___ the country for forty years.
+inférieur|inferior|The copy is clearly ___ to the original.
+si … ou non|whether|Nobody knows ___ life exists on other planets.
+intact|intact|The vase was found ___, without a single crack.
+s'accrocher, rester collé (cl-)|cling|Bats ___ to the ceiling of the cave.
+horizontal|horizontal|Draw a ___ line from left to right.
+l'avantage (a-)|advantage|One ___ of solar power is that it produces no smoke.
+véritable, authentique (g-)|genuine|The necklace is made of ___ pearls, not plastic.
+transparent|transparent|Clean glass is ___.
+s'étendre sur, enjamber (sp-)|span|Several bridges ___ the river.
+définir|define|It is difficult to ___ the word "beauty".
+dominant|dominant|English is the ___ language of science.
+échapper à, s'évader|escape|Few animals ___ from the crocodile's jaws.
+perfectionné, sophistiqué|sophisticated|Modern telescopes are highly ___ instruments.
+capturer, saisir (c-)|capture|Spiders build webs to ___ insects.
+résumer|summarize|In your last paragraph, ___ the main ideas.
+initial, de départ|initial|After the ___ shock, everyone became calm.
+solitaire (sol-)|solitary|The leopard is a ___ animal that hunts alone.
+apprivoiser|tame|It is almost impossible to ___ a wolf.
+adapté, convenable (su-)|suitable|The film is not ___ for young children.
+calculer|calculate|Astronomers can ___ the exact time of an eclipse.
+le média, le support (singulier, m-)|medium|Radio was the most popular ___ before television.
+urgent|urgent|The hospital has an ___ need for blood.
+marchand, commercial|commercial|The canal opened a new ___ route between the two seas.
+creux|hollow|Birds have light bones because they are ___.
+respectif|respective|After the meeting, the leaders returned to their ___ countries.
+se rappeler (r-)|recall|The witness could not ___ the color of the car.
+la cause (c-)|cause|Smoking is a leading ___ of lung disease.
+classique, conventionnel (c-)|conventional|Electric ovens heat more slowly than ___ gas ovens.
+acheter, l'achat (p-)|purchase|You can ___ tickets online or at the door.
+se remettre, récupérer|recover|It took him a month to ___ from the illness.
+couler, s'écouler|flow|Most rivers ___ into the sea.
+immigrer|immigrate|Many Irish families decided to ___ to America.
+fuir (liquide), la fuite|leak|Water was dripping from a ___ in the pipe.
+le terme|term|"Mammal" is a scientific ___.
+rayonner, émettre (r-)|radiate|Old lamps ___ a lot of heat.
+le journal, la revue scientifique|journal|The results were published in a scientific ___.
+rigide|rigid|Bone is more ___ than cartilage.
+hostile|hostile|The explorers were attacked by a ___ tribe.
+évoluer|evolve|Species ___ slowly over millions of years.
+pertinent|relevant|Please give only the information that is ___ to the question.
+éteint, disparu (espèce)|extinct|The dodo became ___ in the seventeenth century.
+renverser (un liquide)|spill|Be careful not to ___ the coffee on the carpet.
+raide, escarpé|steep|The path is too ___ for bicycles.
+absorber|absorb|Dark surfaces ___ more heat than light ones.
+incroyable (inc-)|incredible|He told an ___ story that nobody believed.
+avoir l'intention de|intend|The researchers ___ to publish their results next year.
+fédéral|federal|The ___ government is located in Washington.
+nombreux (n-)|numerous|The city has ___ parks, more than two hundred in all.
+complexe (adjectif, c-)|complex|The human brain is an extremely ___ organ.
+intime, étroit (int-)|intimate|The two poets had a close and ___ friendship.
+pratique (contraire de théorique)|practical|The course gives students ___ experience in a real laboratory.
+exécuter, réaliser (une tâche, ex-)|execute|The dancers had to ___ a series of difficult steps.
+l'ingrédient|ingredient|Flour is the main ___ of bread.
+la peste|plague|In the fourteenth century, the ___ killed a third of Europe's population.
+s'amenuiser, diminuer (dim-)|diminish|The pain will ___ after a few hours.
+unique, seul (si-)|single|Not a ___ student failed the test.
+environ (adverbe en -ly)|approximately|The moon is ___ 384,000 kilometers from the earth.
+la blessure|injury|The player missed the game because of a knee ___.
+lancer (une fusée, un projet)|launch|The agency will ___ a new satellite in May.
+la solution|solution|Nobody has found a ___ to the problem.
+l'indice, la piste (c-)|clue|The detective found an important ___ under the carpet.
+le marbre|marble|The statue was carved from white ___.
+transporter|transport|Red blood cells ___ oxygen.
+s'accumuler|accumulate|Snow can ___ to a depth of several meters in the mountains.
+le sol, la terre (s-)|soil|Carrots grow best in sandy ___.
+exister|exist|Dinosaurs ceased to ___ about 66 million years ago.
+abîmer, endommager|damage|Frost can ___ young plants.
+étendu, vaste (ex-)|extensive|The storm caused ___ damage along the whole coast.
+recycler|recycle|We ___ paper, glass, and metal to reduce waste.
+rapide (sw-)|swift|Hawks are ___ birds: they can catch a pigeon in flight.
+lié à, apparenté|related|Lions and tigers are closely ___ species.
+poursuivre (p-)|pursue|She left her job to ___ a career in music.
+se concentrer sur, l'attention|focus|The ___ of the lecture was modern architecture.
+échanger|exchange|The two teams ___ gifts before the game.
+le mélange (m-)|mixture|Air is a ___ of gases.
+la quête, la recherche (q-)|quest|Explorers crossed the desert in their ___ for gold.
+agrandir (à la loupe)|magnify|This lens can ___ an object ten times.
+éloigné, isolé (r-)|remote|The scientists live in a ___ village, two days from the nearest road.
+transportable, portatif|portable|A laptop is a ___ computer.
+fondamental (f-)|fundamental|Free speech is a ___ right.
+le triomphe|triumph|The victory was a personal ___ for the coach.
+l'arme|weapon|The sword was the main ___ of the knights.
+bon marché, peu coûteux (i-)|inexpensive|Paper is light, strong, and ___.
+le rivage|shore|The waves carried the boat to the ___.
+libérer, relâcher (r-)|release|Volcanoes ___ huge amounts of gas.
+tailler, sculpter (c-)|carve|The artist used a knife to ___ a small horse from wood.
+précis, spécifique (sp-)|specific|The doctor gave her ___ instructions about her diet.
+la mare, le bassin|pond|Frogs lay their eggs in the ___ behind the farm.
+le risque|risk|Smokers have a higher ___ of heart disease.
+rétrécir (sh-)|shrink|Wool sweaters ___ in hot water.
+la décennie|decade|The bridge was built over a ___, from 1920 to 1930.
+combiner|combine|Hydrogen and oxygen ___ to form water.
+le traité (accord)|treaty|The two countries signed a peace ___.
+le critère (singulier)|criterion|Price should not be the only ___ when choosing a doctor.
+le spécimen|specimen|The museum has a rare ___ of a blue butterfly.
+rationnel|rational|There must be a ___ explanation for these strange lights.
+maîtriser|master|It takes years to ___ the violin.
+déranger, perturber (dist-)|disturb|Please do not ___ the nesting birds.
+fréquent|frequent|Storms are ___ in this area during the winter.
+la vitesse (terme courant)|speed|Light travels at an incredible ___.
+l'excédent, le surplus|surplus|The country sells its ___ of wheat abroad.
+l'occasion, la possibilité (o-)|opportunity|The trip is a great ___ to learn Spanish.
+confirmer|confirm|More tests are needed to ___ the result.
+la manière (m-)|manner|The judge spoke in a calm ___.
+échouer, ne pas réussir (f-)|fail|Many small businesses ___ in their first year.
+minuscule (t-)|tiny|The hummingbird lays ___ eggs, the size of a pea.
+la vision, la vue|vision|Cats have excellent night ___.
+global, complet (c-)|comprehensive|The report gives a ___ view of the country's economy.
+affirmer, prétendre (c-)|claim|Some people ___ that they have seen a monster in the lake.
+contaminer|contaminate|Chemicals from the factory may ___ the river.
+le fardeau, la charge (b-)|burden|High taxes were a heavy ___ for the poor.
+particulier à, étrange (p-)|peculiar|The milk had a ___ smell, so I threw it away.
+l'époque, l'ère (e-)|era|The invention of the computer began a new ___.
+relier, le lien (l-)|link|There is a clear ___ between smoking and cancer.
+la vue (sens)|sight|He lost his ___ in an accident and learned to read Braille.
+minuscule (m-)|minute|The dust contained ___ particles of gold.
+suffisant (s-)|sufficient|One spoon of sugar is ___ for this recipe.
+grossier, rugueux (c-)|coarse|The bread was made from ___ brown flour.
+apprécier, estimer la valeur de|appreciate|Few people could ___ Van Gogh's work during his lifetime.
+remplacer, le remplaçant (s-)|substitute|Honey is a good ___ for sugar.
+pâle|pale|His face turned ___ with fear.
+en grande partie (l-)|largely|The desert is ___ empty.
+la société|society|Every ___ has its own rules.
+spontané|spontaneous|The audience broke into ___ applause.
+voisin, adjacent (a-)|adjacent|The library is ___ to the science building.
+intérieur, interne (int-)|internal|The heart and the liver are ___ organs.
+jeter, se débarrasser de (d-)|discard|Snakes ___ their old skin several times a year.
+joindre, relier (j-)|join|Two rivers ___ here to form the Amazon.
+la question, le problème (débattu, i-)|issue|Pollution is a major ___ in the election.
+stimuler|stimulate|Lower taxes may ___ the economy.
+lisse (sm-)|smooth|The surface of the marble is ___ and shiny.
+la croûte, l'écorce terrestre|crust|The earth's ___ is thinner under the oceans.
+tourner autour, graviter (rev-)|revolve|The planets ___ around the sun.
+durable (écologie, s-)|sustainable|Fishing must become more ___ to protect the oceans.
+remarquable (r-)|remarkable|The old man has a ___ memory for dates.
+la durée|duration|The ___ of the flight is about two hours.
+impliquer, laisser entendre (i-)|imply|A smile does not always ___ happiness.
+ajuster, régler|adjust|Pilots must ___ their speed before landing.
+la portée, l'étendue (d'un sujet, s-)|scope|This question is beyond the ___ of the book.
+pénétrer|penetrate|Sunlight cannot ___ to the bottom of the ocean.
+supprimer, réprimer (sup-)|suppress|The army was sent to ___ the revolt.
+environ, à peu près (r-)|roughly|The two islands are ___ the same size.
+l'organisme|organism|The amoeba is an ___ with a single cell.
+l'autorité|authority|The king had complete ___ over his subjects.
+se reproduire|reproduce|Rabbits ___ very quickly.
+massif, énorme (m-)|massive|The castle has ___ stone walls, three meters thick.
+vital|vital|Water is ___ to all living things.
+la demande (économie)|demand|When ___ rises, prices usually go up.
+le sacrifice|sacrifice|Her parents made a great ___ to pay for her studies.
+mourir de faim (s-)|starve|Without rain, the cattle will ___.
+monter, s'élever (r-)|rise|Prices usually ___ when goods are scarce.
+la génération|generation|Stories were passed from one ___ to the next.
+le coup d'œil (g-)|glance|He understood the problem at first ___.
+fendre, diviser (sp-)|split|He used an axe to ___ the wood.
+la rouille|rust|Paint protects iron from ___.
+brut (matière première)|raw|Cotton is the ___ material used to make this cloth.
+innombrable (i-)|innumerable|___ stars fill the night sky.
+le changement, le déplacement (sh-)|shift|There was a ___ in public opinion after the war.
+surveiller, contrôler (m-)|monitor|Nurses ___ the patient's heart all night.
+la texture|texture|Silk has a smooth ___.
+la vallée|valley|The river flows through a green ___.
+la falaise|cliff|Seabirds build their nests on the side of a ___.
+ancien, d'autrefois (f-)|former|The ___ prison is now a hotel.
+subtil|subtle|There is a ___ difference between the two flavors.
+gigantesque (g-)|gigantic|A ___ wave destroyed the harbor.
+le pionnier|pioneer|Marie Curie was a ___ in the study of radioactivity.
+soupçonner|suspect|Doctors ___ that the disease is caused by a virus.
+piéger, le piège|trap|Hunters used a ___ to catch the fox.
+guérir (h-)|heal|A deep cut may take weeks to ___.
+le symptôme|symptom|Fever is a common ___ of the flu.
+acquérir|acquire|Young children ___ language without formal lessons.
+stérile, aride (sol, b-)|barren|Nothing grows on this ___ land.
+à peine (b-)|barely|The writing was so faint that it was ___ visible.
+remplir, réaliser (un rôle, une promesse)|fulfill|The new mayor did not ___ his promises.
+le bord|edge|He stood at the ___ of the cliff and looked down.
+spécialisé|specialized|Woodpeckers have ___ beaks for making holes in trees.
+couler, s'enfoncer|sink|Stones ___ in water, but wood floats.
+la coutume|custom|Shaking hands is a common ___ in many countries.
+comparable|comparable|The two cars are ___ in size and price.
+grave, sérieux (s-)|serious|Pollution is a ___ problem in big cities.
+l'aspect|aspect|Cost is only one ___ of the problem.
+l'enquête, le sondage (s-)|survey|According to a recent ___, most people sleep too little.
+sûr, sans danger|safe|The water is ___ to drink.
+l'instrument|instrument|The violin is a string ___.
+convaincre|convince|The lawyer tried to ___ the jury.
+la technique|technique|The painter used a new ___ to create the effect of light.
+contenir|contain|Oranges ___ a lot of vitamin C.
+la déclaration|statement|The minister made a short ___ to the press.
+l'ornement|ornament|The hat had a silver ___ in the shape of a bird.
+la protection (de la nature), la préservation|conservation|The group works for the ___ of tropical forests.
+mystérieux|mysterious|The ___ disappearance of the plane was never explained.
+la menace|threat|Hunting is the main ___ to these animals.
+surtout, particulièrement (e-)|especially|The park is beautiful, ___ in spring.
+faire naître, éveiller (a-)|arouse|The strange noise was enough to ___ their curiosity.
+antérieur, préalable (p-)|prior|No ___ experience is necessary for this job.
+rentable|profitable|The company was losing money, but now it is ___.
+le contact|contact|Avoid ___ with the wet paint.
+transmettre (une maladie, un signal)|transmit|Mosquitoes ___ malaria.
+avoir tendance à|tend to|Tall people ___ have big feet.
+le textile|textile|Cotton is the most widely used natural ___.
+la graine|seed|Each ___ can grow into a new plant.
+endurer, supporter (e-)|endure|Desert plants can ___ long periods without rain.
+développer, mettre au point|develop|It took ten years to ___ the new vaccine.
+le composé (chimie)|compound|Water is a ___ of hydrogen and oxygen.
+large (b-)|broad|The Mississippi is a ___, slow river.
+l'approche (a-)|approach|The teacher tried a new ___ to the problem.
+l'origine|origin|The ___ of the custom is unknown.
+explorer|explore|Robots now ___ the surface of Mars.
+saisir, comprendre (gr-)|grasp|Many students find it difficult to ___ this theory.
+capable de (c-)|capable|The new engine is ___ of great speed.
+diminuer (contraire d'augmenter, d-)|decrease|The population began to ___ as young people left.
+partout dans (th-)|throughout|The museum is open ___ the year.
+allongé|elongated|The shark has an ___ body that helps it to swim fast.
+l'obstacle (o-)|obstacle|Lack of money was the greatest ___ to his success.
+creuser, fouiller (archéologie)|excavate|Archaeologists plan to ___ the ancient tomb.
+le moyen (de faire)|means|The bicycle is a cheap ___ of transportation.
+indiquer|indicate|Dark clouds ___ that a storm is coming.
+renommé, réputé (r-)|renowned|Paris is ___ for its museums.
+la succession, la série (s-)|succession|He had a ___ of jobs, none of which lasted a year.
+dissimuler (c-)|conceal|Tigers use their stripes to ___ themselves in tall grass.
+global, d'ensemble (o-)|overall|A few players were poor, but the team's ___ performance was good.
+universel|universal|Music is sometimes called a ___ language.
+vide|empty|The room was completely ___: there was not even a chair.
+le thème|theme|Love is the main ___ of the poem.
+conserver, garder (r-)|retain|Clay soils ___ water better than sandy soils.
+la molécule|molecule|A water ___ contains two hydrogen atoms.
+rapide, immédiat (p-)|prompt|Thanks to the ___ action of the firefighters, nobody was hurt.
+prendre naissance, provenir (o-)|originate|Many hurricanes ___ near the coast of Africa.
+énorme (e-)|enormous|Dinosaurs left ___ footprints in the rock.
+irrégulier|irregular|The coastline is very ___, with many small bays.
+vif, éclatant (viv-)|vivid|She has ___ memories of her childhood.
+persister|persist|If the pain should ___, call a doctor.
+négliger, ne pas remarquer (o-)|overlook|It is easy to ___ small mistakes when you are tired.
+le spectateur|spectator|One ___ ran onto the field during the game.
+la circonstance|circumstance|Under no ___ should you open this door.
+brouter, paître|graze|Sheep ___ on the hills all summer.
+le concept|concept|Zero is an important mathematical ___.
+le patrimoine, l'héritage culturel|heritage|These old temples are part of the nation's cultural ___.
+exact, précis (a-)|accurate|Modern clocks are far more ___ than sundials.
+ignorer, ne pas tenir compte de|ignore|Drivers must not ___ red lights.
+satisfaire|satisfy|The answer did not ___ the teacher.
+polir|polish|Jewelers ___ diamonds until they shine.
+le souhait, le désir|desire|Many settlers had a strong ___ for land.
+monter, gravir (a-)|ascend|The climbers began to ___ the mountain before dawn.
+composé de (c-)|composed|Diamond is ___ entirely of carbon.
+livrer|deliver|Trucks ___ fresh bread every morning.
+l'argile|clay|The pot was made of red ___.
+résister à|resist|These plants ___ cold better than others.
+le niveau|level|The ___ of the sea is slowly rising.
+adéquat, suffisant (a-)|adequate|Without ___ sleep, students cannot concentrate.
+transférer|transfer|The bank will ___ the money to your account.
+presque (n-)|nearly|The project is ___ finished: only one day of work remains.
+inévitable|inevitable|With so many cars on the road, accidents are ___.
+abîmer complètement, ruiner (r-)|ruin|Heavy rain can ___ a harvest.
+la révolution|revolution|The French ___ began in 1789.
+posséder|possess|Dogs ___ an excellent sense of smell.
+nocturne|nocturnal|Owls are ___ birds that hunt in the dark.
+l'orbite|orbit|The satellite is in ___ around the earth.
+le prestige|prestige|A Nobel Prize brings great ___ to a university.
+le sujet|subject|The ___ of the lecture is the history of jazz.
+utiliser, exploiter (ut-)|utilize|Engineers found a way to ___ the heat from the factory.
+étirer, s'étendre (st-)|stretch|Rubber bands ___ easily.
+épuiser (une ressource, d-)|deplete|Fishing too much can ___ the ocean's stocks.
+impliquer, comporter (inv-)|involve|Most sports ___ some physical risk.
+isoler (du froid, du courant)|insulate|Thick walls ___ the house from the cold.
+la blessure (plaie)|wound|The soldier had a deep ___ in his leg.
+approprié, correct (p-)|proper|You cannot do this job without the ___ tools.
+fastidieux, ennuyeux (t-)|tedious|Counting the votes by hand is a ___ job.
+accompagner|accompany|Thunder and lightning often ___ heavy rain.
+l'équipement|equipment|Climbing requires special ___ such as ropes and helmets.
+gérer, manipuler (h-)|handle|Workers must wear gloves when they ___ these chemicals.
+l'appareil, l'équipement (a-, laboratoire)|apparatus|The chemist assembled the ___ needed for the experiment.
+vif, aiguisé (sens, k-)|keen|Eagles have very ___ eyesight.
+attribuer (une tâche)|assign|Teachers often ___ homework on Fridays.
+la cicatrice|scar|The operation left a small ___ on his knee.
+la poussière|dust|A thick layer of ___ covered the old books.
+suspendre|suspend|The school may ___ students who cheat.
+modéré|moderate|The town has a ___ climate, neither too hot nor too cold.
+inverser|reverse|It may be impossible to ___ the damage to the reef.
+l'inconvénient (d-)|drawback|The main ___ of this phone is its price.
+le chiffre, la figure|figure|The report gives the sales ___ for each month.
+bénévole, volontaire (nom)|volunteer|Each ___ works at the shelter without pay.
+précieux, de valeur (v-)|valuable|The thieves took a ___ painting.
+abondant (a-)|abundant|Rainfall is ___ in tropical forests.
+obtenir|obtain|You must ___ a visa before you travel to China.
+abordable (prix)|affordable|Mass production made cars ___ for ordinary families.
+la croissance|growth|Sunlight is necessary for the ___ of plants.
+divers, varié (d-)|diverse|New York has a very ___ population, from every part of the world.
+annuel (a-)|annual|The city holds an ___ music festival every June.
+la majorité|majority|The ___ of voters supported the new law.
+tropical|tropical|Bananas grow in ___ countries.
+s'accorder, modifier légèrement (a-)|alter|A small change in diet can ___ a person's health.
+disponible|available|Fresh strawberries are ___ only in summer.
+le gène|gene|A single ___ can determine the color of a flower.
+le débat|debate|The new law started a heated ___.
+digérer|digest|Cows can ___ grass, but humans cannot.
+la contrainte (c-)|constraint|Lack of time was the main ___ on the project.
+construire (c-, sens soutenu)|construct|Beavers ___ dams out of branches.
+transmettre, exprimer (c-)|convey|A good painting can ___ strong emotion.
+l'érudit, le savant (lettres)|scholar|The famous ___ spoke twelve ancient languages.
+l'innovation|innovation|The printing press was an important ___.
+inhérent|inherent|There is an ___ danger in climbing mountains.
+supporter, porter (b-)|bear|The bridge cannot ___ the weight of heavy trucks.
+proposer|propose|Several senators ___ a new law on education.
+les sédiments, le dépôt (s-)|sediment|The river carries ___ to the sea.
+la queue (d'un animal)|tail|The monkey hung from a branch by its ___.
+rugueux, agité (r-)|rough|The bark of the tree is ___, not smooth.
+fluctuer|fluctuate|Oil prices ___ from week to week.
+excessif|excessive|Three hours of homework a day seems ___ for a child.
+exotique|exotic|The market sells ___ fruits from distant islands.
+ambigu|ambiguous|The sentence is ___: it can be read in two ways.
+le résident, l'habitant (r-)|resident|A ___ of the building called the fire department.
+tolérer|tolerate|Camels can ___ extreme heat.
+la séquence, la suite ordonnée|sequence|The events are described in the ___ in which they happened.
+la planète|planet|Mercury is the ___ closest to the sun.
+la présence|presence|The ___ of water on Mars excites scientists.
+strict|strict|The school has ___ rules about uniforms.
+la pression|pressure|Air ___ decreases as you climb higher.
+intense|intense|The heat of the fire was so ___ that nobody could approach.
+le revenu|income|Most of the family's ___ is spent on rent.
+radical|radical|The new director made ___ changes to the whole company.
+mutuel, réciproque|mutual|Their friendship is based on ___ respect.
+le rituel|ritual|Drinking tea is a daily ___ in many homes.
+au lieu de cela, à la place|instead|He did not take the bus; he walked ___.
+élire|elect|Citizens ___ a new president every four years.
+redoutable, impressionnant (f-)|formidable|The army faced a ___ enemy.
+égal|equal|All citizens are ___ before the law.
+faire partie intégrante, essentiel (int-)|integral|Music is an ___ part of their culture.
+imiter (i-)|imitate|Parrots can ___ human speech.
+clairsemé (sp-)|sparse|Vegetation is ___ in the desert.
+finalement, à la longue (e-)|eventually|After years of work, she ___ became a doctor.
+submerger, plonger sous l'eau (s-)|submerge|The rising river may ___ the bridge.
+complexe, aux détails fins (int-)|intricate|The rug has an ___ pattern of tiny flowers.
+immense (h-)|huge|A ___ rock blocked the entrance to the cave.
+extraire|extract|Miners ___ coal from deep under the ground.
+le volume|volume|Measure the ___ of the liquid in liters.
+bref|brief|The president gave a ___ speech that lasted only three minutes.
+prospérer (th-)|thrive|Cactuses ___ in hot, dry climates.
+garder, surveiller (g-)|guard|Two soldiers ___ the entrance to the palace.
+la fourrure|fur|The arctic fox has thick white ___.
+l'impact|impact|The ___ of the meteorite left a large crater.
+désastreux|disastrous|The invasion of Russia was ___ for Napoleon's army.
+élever (des animaux), lever|raise|Farmers here ___ sheep for their wool.
+le sommet, le pic (p-)|peak|Snow covers the ___ of the mountain all year.
+insister sur (st-)|stress|Teachers ___ the importance of reading.
+constituer (c-)|constitute|Women ___ more than half of the students.
+contredire|contradict|The new results ___ the old theory.
+faible (contraire de fort)|weak|After her long illness, she was too ___ to walk.
+ancien, antique (a-)|ancient|The pyramids were built in ___ Egypt.
+évident (o-)|obvious|It is ___ that two and two make four.
+réticent, peu disposé|reluctant|He was ___ to speak in front of so many people.
+le défi (c-)|challenge|Growing food in space is a major ___ for scientists.
+visible|visible|The comet is ___ without a telescope.
+se détériorer|deteriorate|Old photographs ___ when they are exposed to light.
+incorporer, intégrer|incorporate|The architect managed to ___ the old wall into the new building.
+célèbre, réputé (c-)|celebrated|Mark Twain is one of America's most ___ writers.
+reconnaître, admettre (a-)|acknowledge|The author refused to ___ his mistake.
+juger|judge|You should not ___ a book by its cover.
+consommer|consume|Large cars ___ more fuel than small ones.
+le symbole|symbol|The dove is a ___ of peace.
+attirer|attract|Bright flowers ___ insects.
+déterminer|determine|Blood tests help doctors ___ the cause of an illness.
+temporaire|temporary|It is only a ___ job: it ends in September.
+imiter (m-)|mimic|Some harmless snakes ___ dangerous ones.
+extrême|extreme|Few plants can survive the ___ cold of the poles.
+la côte (littoral)|coast|The ship sailed along the ___ of Norway.
+le privilège|privilege|In the past, education was a ___ of the rich.
+énorme (tr-)|tremendous|The rocket took off with a ___ noise.
+s'évaporer|evaporate|Water will ___ quickly on a hot day.
+régulier, constant (st-)|steady|The population has grown at a ___ rate since 1960.
+la région|region|This ___ is famous for its cheese.
+bénéfique|beneficial|Regular exercise is ___ to the heart.
+facilement, volontiers (r-)|readily|Sugar dissolves ___ in warm water.
+s'adapter|adapt|Some plants ___ to very dry conditions.
+le dernier cité (des deux)|latter|Tea and coffee are popular, but the ___ contains more caffeine.
+adopter|adopt|Many countries decided to ___ the metric system.
+frappant, saisissant (st-)|striking|There is a ___ resemblance between the two sisters.
+l'ivoire|ivory|Elephants were killed for their ___.
+la tige|stem|The rose has thorns on its ___.
+le nourrisson|infant|The ___ slept in its mother's arms.
+le bois (d'œuvre, t-)|timber|Ships were once built of ___.
+classer, classifier|classify|Biologists ___ whales as mammals.
+conclure|conclude|From the footprints, we can ___ that the animal was very large.
+l'expansion|expansion|The railroad led to the rapid ___ of the town.
+le descendant|descendant|He is a direct ___ of the first king.
+l'abri (sh-)|shelter|The cave gave them ___ from the storm.
+les déchets, gaspiller|waste|Do not ___ water during a drought.
+nourrir (n-, sens soutenu)|nourish|Rich soil will ___ the young trees.
+la caractéristique, propre à (c-)|characteristic|Stripes are a ___ of the zebra.
+le parasite|parasite|A flea is a ___ that lives on other animals.
+la feuille (d'arbre)|leaf|A dry ___ fell from the oak tree.
+le dépôt, le gisement|deposit|A large ___ of gold was found in the hills.
+limiter, restreindre (r-)|restrict|New laws ___ the sale of tobacco.
+former|form|Drops of water ___ clouds.
+le talent|talent|He has a ___ for drawing.
+motiver|motivate|Good grades ___ students to work harder.
+répondre, réagir (r-)|respond|The patient did not ___ to the treatment.
+déclencher (tr-)|trigger|Loud noises can ___ an avalanche.
+entrer en collision|collide|Mountains can form when two continental plates ___.
+la partie, la portion|portion|A large ___ of the budget is spent on schools.
+enlever, retirer|remove|This product can ___ stains from clothes.
+circuler|circulate|The heart makes blood ___ through the body.
+lutter, la lutte (st-)|struggle|The workers' ___ for better wages lasted many years.
+occuper|occupy|Books ___ every shelf in the room.
+le travail, la main-d'œuvre (l-)|labor|The pyramids were built by human ___.
+l'individu|individual|Each ___ has different needs.
+considérable, important (sub-)|substantial|They paid a ___ sum of money, over a million dollars.
+la masse|mass|A ___ of cold air is moving south.
+soudain, brusque (a-)|abrupt|The road came to an ___ end at the edge of the cliff.
+authentique|authentic|Experts proved that the signature was ___.
+luire, briller doucement (g-)|glow|Some deep-sea fish ___ in the dark.
+la justice|justice|The victims are still waiting for ___.
+descendre (d-, sens soutenu)|descend|Divers must ___ slowly to avoid injury.
+entourer|surround|High mountains ___ the valley.
+partager|share|Lions ___ their food with the group.
+inclure|include|The cost of the room does not ___ breakfast.
+reconnaître (quelqu'un)|recognize|Penguins ___ their partners by their calls.
+la distribution, les acteurs (c-)|cast|The entire ___ of the play came back on stage.
+le mérite, la qualité|merit|The idea has some ___, but it needs more work.
+les loisirs, le temps libre|leisure|People today have more ___ time than their grandparents.
+l'aube|dawn|Farmers often start work at ___, before the sun is up.
+le noyau, le cœur (c-)|core|The earth's ___ is made mostly of iron.
+faciliter|facilitate|The new airport will ___ trade between the two regions.
+indépendant|independent|India became ___ in 1947.
+urbain|urban|Noise is a common problem in ___ areas.
+précis|precise|The recipe gives ___ amounts for each ingredient.
+satisfait (c-)|content|The baby looked warm and ___ in its mother's arms.
+flotter|float|Ice will ___ on water because it is less dense.
+mentionner|mention|The guide forgot to ___ that the museum is closed on Mondays.
+l'obstacle, la barrière (b-)|barrier|The mountains form a natural ___ between the two countries.
+unique, seul (so-)|sole|He was the ___ survivor of the crash.
+toxique|toxic|The smoke from burning plastic is ___.
+mûr, adulte (m-)|mature|A ___ oak can produce thousands of acorns.
+la roue|wheel|The invention of the ___ changed transportation.
+la variété|variety|The garden contains a wide ___ of roses.
+assortir, correspondre (m-)|match|The curtains do not ___ the carpet.
+arbitraire|arbitrary|The choice was completely ___: he simply picked a number.
+habile, qualifié|skilled|The factory needs ___ workers who can repair machines.
+la sécheresse|drought|The long ___ killed most of the crops.
+simplement, ne … que (m-)|merely|It was not a wolf, ___ a large dog.
+la fonction|function|The ___ of the heart is to pump blood.
+du haut, supérieur (contraire de « lower »)|upper|His office is on the ___ floor of the building.
+la quantité|quantity|A small ___ of salt is enough.
+entier (e-)|entire|The fire destroyed the ___ village in one night.
+primaire, principal (pr-)|primary|The ___ reason for the change is money.
+interdire (b-)|ban|Several cities decided to ___ plastic bags.
+affiner, raffiner|refine|Factories ___ sugar until it is white.
+accablant, écrasant (o-)|overwhelming|She won by an ___ majority, ninety percent of the votes.
+s'opposer à|oppose|Many residents ___ the construction of a new airport.
+lier, le lien (b-)|bond|A strong ___ exists between the mother and her young.
+détecter|detect|Dogs can ___ smells that humans cannot.
+l'humidité (contenue dans le sol, l'air, m-)|moisture|The roots absorb ___ from the soil.
+traiter, soigner|treat|Doctors ___ this disease with antibiotics.
+le territoire|territory|Wolves defend their ___ against other packs.
+interpréter|interpret|Historians ___ the same event in different ways.
+employer (e-)|employ|The two factories ___ over a thousand workers.
+vague, flou|vague|He gave only a ___ answer, without any details.
+efficace (qui donne le résultat voulu)|effective|The new drug is very ___ against malaria.
+responsable|responsible|The captain is ___ for the safety of the ship.
+anticiper, prévoir (a-)|anticipate|Good chess players ___ their opponent's next moves.
+équivalent|equivalent|One mile is ___ to about 1.6 kilometers.
+le mouvement|motion|The ___ of the boat made her feel sick.
+la trace, retrouver l'origine (t-)|trace|He disappeared without a ___.
+entrer en éruption|erupt|Nobody knows when the volcano will ___ again.
+le passage|passage|Read the ___ and answer the questions.
+tisser|weave|Spiders ___ webs to catch insects.
+représenter (en image, d-)|depict|The cave paintings ___ bison and horses.
+monotone|monotonous|He fell asleep because of the speaker's ___ voice.
+actuel (c-)|current|The ___ president was elected last year.
+la descendance, les petits|offspring|A lioness protects her ___ from danger.
+en cours, qui se poursuit|ongoing|The police refused to comment on the ___ investigation.
+le bétail|livestock|The farm produces grain and raises ___ such as cattle and sheep.
+inventer, mettre au point (dev-, sens d'imaginer)|devise|The prisoners tried to ___ a plan of escape.
+le contraste|contrast|There is a sharp ___ between the rich and poor districts.
+restaurer, rétablir|restore|Experts worked for years to ___ the old painting.
+le métier artisanal, l'artisanat (c-)|craft|Weaving is an ancient ___.
+dresser, former|train|It takes months to ___ a guide dog.
+consister en (en deux mots)|consist of|Most sentences ___ a subject and a verb.
+le site, l'emplacement (s-)|site|This field was the ___ of a famous battle.
+le groupe serré, la grappe (c-)|cluster|A ___ of small houses stood near the harbor.
+polluer|pollute|Chemicals from factories ___ the rivers.
+souligner, être à la base de (u-)|underlie|Several causes ___ the present crisis.
+la pourriture, se décomposer (d-)|decay|Sugar causes teeth to ___.
+marin, de la mer (m-)|marine|Whales and dolphins are ___ mammals.
+la renommée|fame|Her first novel brought her international ___.
+le don (à une association)|donation|The museum received a large ___ from a rich family.
+concevoir, dessiner (un objet)|design|Architects ___ buildings that can resist earthquakes.
+le taux, le rythme (r-)|rate|The birth ___ has fallen in many countries.
+efficace (sans gaspillage)|efficient|LED lamps are more ___ than old light bulbs.
+l'altitude|altitude|Water boils at a lower temperature at high ___.
+important, en vue (p-)|prominent|He came from a ___ family of politicians.
+négliger|neglect|Do not ___ your teeth: brush them twice a day.
+interrompre|interrupt|It is rude to ___ a speaker.
+la colonie|colony|Ants live together in a large ___.
+la province|province|Quebec is the largest ___ of Canada.
+la procédure, la marche à suivre|procedure|Follow the safety ___ in case of fire.
+sain, solide (raisonnement, so-)|sound|Her argument is ___, and nobody could answer it.
+s'arrêter, l'arrêt (h-)|halt|The strike brought production to a ___.
+le feuillage (f-)|foliage|In autumn the ___ of maple trees turns red.
+réagir|react|Some metals ___ strongly with water.
+le véhicule|vehicle|An ambulance is an emergency ___.
+la concurrence, la compétition|competition|There is strong ___ between the two companies.
+garantir, s'assurer que (e-)|ensure|Seat belts help to ___ the safety of passengers.
+cultiver|cultivate|The Incas learned to ___ potatoes on mountain slopes.
+mineur, peu important|minor|He made only a few ___ mistakes.
+uniforme (sans variation)|uniform|The boxes are of ___ size: all exactly the same.
+s'effondrer|collapse|The old roof may ___ under the weight of the snow.
+interdire (f-)|forbid|The rules ___ swimming in the lake.
+la qualité|quality|The ___ of the photograph is poor: it is not sharp.
+le satellite|satellite|The moon is a natural ___ of the earth.
+correspondre|correspond|The numbers on the map ___ to those in the list.
+conscient de|aware|Few drivers are ___ of the danger.
+terne (d-)|dull|The male bird is colorful, but the female is ___ brown.
+les précipitations, la pluie (r-)|rainfall|Annual ___ in the desert is less than ten centimeters.
+mécanique|mechanical|The flight was delayed by a ___ problem.
+disparaître (v-)|vanish|Stars ___ from sight when the sun rises.
+la marée|tide|At low ___, you can walk to the island.
+le sens, la signification|meaning|Look up the ___ of the word in a dictionary.
+devoir (de l'argent)|owe|Many students ___ money to the bank.
+fournir, l'approvisionnement (s-)|supply|The city's water ___ comes from a lake.
+avaler|swallow|Snakes ___ their prey whole.
+représenter (être le symbole de)|represent|On this map, blue lines ___ rivers.
+examiner|examine|Dentists ___ their patients' teeth.
+domestique|domestic|Cats and dogs are ___ animals.
+répéter|repeat|Parrots can ___ words that they hear.
+dépasser, surpasser (s-)|surpass|The results will ___ our best hopes.
+magnifique|magnificent|The palace has a ___ view of the mountains.
+ultime, final (u-)|ultimate|Their ___ goal is to find a cure for the disease.
+le terrain (relief)|terrain|These trucks can cross rough, rocky ___.
+le cadre, la charpente (f-)|frame|The painting is in a gold ___.
+la tendance (t-)|tendency|Iron has a ___ to rust.
+spectaculaire (d-)|dramatic|There was a ___ rise in prices, from one day to the next.
+coïncider|coincide|The festival is planned to ___ with the full moon.
+envahir|invade|Napoleon decided to ___ Russia in 1812.
+robuste, solide (st-)|sturdy|Hikers need ___ boots for rocky paths.
+progressif, graduel|gradual|There was a ___ change in the climate over many centuries.
+ressembler à|resemble|Some insects ___ dead leaves.
+inventer|invent|Did Edison ___ the light bulb alone?
+imperméable (résistant à l'eau)|waterproof|These boots are ___, so my feet stayed dry.
+faible, à peine perceptible (f-)|faint|We heard a ___ noise far away in the forest.
+l'institution, l'établissement|institution|The university is the oldest ___ in the city.
+s'emparer de, saisir (s-)|seize|The rebels tried to ___ the city.
+chercher, fouiller (sea-)|search|Teams continue to ___ the forest for the missing child.
+faire face, s'en sortir (c-)|cope|Hospitals could not ___ with so many patients.
+attribuer à (une cause, a-)|attribute|Historians ___ this painting to Leonardo.
+l'épidémie|epidemic|The flu ___ of 1918 killed millions of people.
+le paysage|landscape|The artist painted the green ___ of Ireland.
+le public, les spectateurs|audience|The ___ applauded at the end of the concert.
+atteindre (un niveau, a-)|attain|Some redwoods ___ a height of one hundred meters.
+abstrait|abstract|Justice is an ___ idea, not an object you can touch.
+justifier|justify|Nothing can ___ such violence.
+l'impulsion, l'incitation (inc-)|incentive|Lower taxes are an ___ for companies to invest.
+ferme, solide (f-)|firm|The mattress is too soft; I prefer a ___ one.
+suggérer|suggest|The data ___ that the climate is getting warmer.
+irriguer|irrigate|Farmers use river water to ___ their fields.
+fragile, cassant (b-)|brittle|Old paper becomes ___ and breaks easily.
+l'ancêtre|ancestor|The wolf is the ___ of the domestic dog.
+l'humidité|humidity|The high ___ makes the heat feel worse.
+l'intrigue (d'un film, p-)|plot|The ___ of the film is hard to follow.
+rapide (r-)|rapid|The patient made a ___ recovery and went home after two days.
+consacrer (d-, temps ou vie)|dedicate|She decided to ___ her life to medicine.
+la réputation|reputation|The hospital has an excellent ___.
+distinct, bien différent (d-)|distinct|The two languages have ___ alphabets.
+solaire|solar|The house uses ___ energy to heat water.
+protéger|protect|A helmet will ___ your head.
+primitif|primitive|Early humans used ___ tools made of stone.
+le dispositif, l'appareil (d-)|device|A thermometer is a ___ for measuring temperature.
+le plomb|lead|Old water pipes were often made of ___.
+crucial|crucial|Bees play a ___ role in the growth of fruit.
+le tissu (biologie)|tissue|Fat is a type of ___ that stores energy.
+obéir à|obey|Soldiers must ___ orders.
+la phase|phase|The first ___ of the project will take six months.
+saisonnier|seasonal|Picking fruit is ___ work.
+se contracter|contract|Metals expand in the heat and ___ in the cold.
+le poids|weight|The ___ of the truck damaged the bridge.
+considérer comme (r-)|regard|Many critics ___ this novel as her best work.
+la jeunesse|youth|In his ___, he was a famous swimmer.
+hiberner|hibernate|Bears ___ during the winter.
+légal|legal|In this country, it is not ___ to drive at fifteen.
+artificiel|artificial|The lake is ___: engineers created it by building a dam.
+le régime alimentaire|diet|The panda's ___ consists mostly of bamboo.
+la cible (t-)|target|The arrow hit the center of the ___.
+compliqué|complicated|The rules are so ___ that nobody understands them.
+le rôle|role|Women played an important ___ in the movement.
+émettre|emit|Stars ___ light and heat.
+reculer, se retirer (eaux, glacier)|recede|The waters began to ___ a week after the flood.
+observer|observe|Astronomers ___ the sky with powerful telescopes.
+le muscle|muscle|The heart is a ___ that never rests.
+étonnant (a-)|astonishing|The cheetah runs at an ___ speed.
+sélectionner, choisir (s-)|select|Judges ___ the ten best photographs.
+rude, sévère (climat, h-)|harsh|Few people live there because of the ___ climate.
+le point de repère, le monument|landmark|The tower is a famous ___ that sailors can see from far away.
+la particule|particle|A ___ of dust got into her eye.
+se rebeller|rebel|The colonies began to ___ against the king.
+simultané|simultaneous|There were ___ explosions in two different cities.
+la fondation, les bases|foundation|The house stands on a solid ___ of stone.
+s'élever très haut, planer (s-)|soar|Eagles ___ high above the mountains.
+dû à|due to|The delay was ___ bad weather.
+concevoir (une idée, c-)|conceive|Early engineers could not ___ of a flying machine.
+microscopique|microscopic|Bacteria are ___: we cannot see them with the naked eye.
+renforcer (r-)|reinforce|Steel bars ___ the concrete walls.
+la tendance, la mode (tr-)|trend|There is a growing ___ toward working from home.
+citer (une source, c-)|cite|Researchers must ___ their sources.
+encourager|encourage|Good teachers ___ their students to ask questions.
+principalement (pred-)|predominantly|The region is ___ agricultural: there is almost no industry.
+la plume|feather|A single ___ fell from the wing of the bird.
+le volume, la majeure partie (b-)|bulk|The ___ of the work was finished before lunch.
+réparer|repair|The mechanic could not ___ the old engine.
+la structure|structure|The Eiffel Tower is a ___ made of iron.
+qui prédomine, répandu (prev-)|prevalent|Malaria is ___ in many tropical countries.
+le conflit|conflict|The treaty ended a long ___ between the two nations.
+l'étendue, la mesure (ex-)|extent|We do not yet know the full ___ of the damage.
+prospère|prosperous|Trade made Venice a rich and ___ city.
+l'échantillon|sample|The doctor took a ___ of his blood.
+influencer|influence|Parents ___ the opinions of their children.
+disposé à, prêt à (w-)|willing|Few people were ___ to help.
+promouvoir|promote|The campaign aims to ___ healthy eating.
+évaluer (a-)|assess|Engineers came to ___ the damage after the earthquake.
+durable, solide (d-)|durable|Leather is a ___ material that lasts for years.
+sauter, bondir (l-)|leap|Salmon ___ out of the water as they swim upstream.
+être témoin de, le témoin|witness|The only ___ to the crime was a child.
+enterrer, enfouir|bury|Squirrels ___ nuts in the ground.
+délibéré|deliberate|It was not an accident but a ___ act.
+la norme, le niveau exigé|standard|The hotel offers a high ___ of service.
+probable|likely|With these dark clouds, rain is ___.
+le cuivre|copper|Electrical wires are often made of ___.
+la famine|famine|After two bad harvests, ___ spread across the country.
+le trésor|treasure|The divers found a ___ of gold coins.
+se concentrer|concentrate|It is hard to ___ in a noisy room.
+approprié, qui convient (a-)|appropriate|Jeans are not ___ clothing for a formal dinner.
+soutenir, maintenir dans la durée (s-)|sustain|The land cannot ___ such a large population.
+étranger (d'un autre pays)|foreign|She speaks two ___ languages, Arabic and Japanese.
+sphérique|spherical|A ball is ___.
+nu, dénudé (b-)|bare|In winter the branches of oak trees are ___.
+contrairement à (prép.)|unlike|___ his brother, he hates sports.
+continu, ininterrompu|continuous|The machine makes a low, ___ sound.
+aider (a-, sens soutenu)|assist|Guide dogs ___ people who cannot see.
+présenter, exposer (ex-)|exhibit|The gallery will ___ her paintings next month.
+la demeure, l'habitation (d-)|dwelling|A cave was often the first human ___.
+étroit (n-)|narrow|The street is so ___ that cars cannot pass.
+inspecter|inspect|Officials ___ restaurants once a year.
+varier|vary|Prices ___ from one shop to another.
+fertile|fertile|The soil in the river valley is very ___.
+le savoir, les connaissances|knowledge|A good ___ of chemistry is useful to a cook.
+gêner, entraver (h-)|hinder|Heavy snow will ___ the work of the rescue team.
+déduire (inf-)|infer|From the passage, we can ___ that the author disliked cities.
+le sommet (su-)|summit|The climbers reached the ___ at noon.
+rudimentaire, grossier (cr-)|crude|The first tools were ___ pieces of sharp stone.
+la solution de rechange, l'alternative|alternative|Wind power is an ___ to coal.
+gagner (de l'argent)|earn|Teachers ___ less than engineers in many countries.
+la population|population|The ___ of the city has doubled since 1950.
+la condition|condition|Good health is a ___ for becoming an astronaut.
+sembler|seem|The two problems ___ similar, but they are not.
+tranchant, net (sh-)|sharp|Be careful: that knife is very ___.
+le mammifère|mammal|The bat is the only ___ that can fly.
+battre en retraite, se retirer (r-)|retreat|The army was forced to ___ after its defeat.
+le minerai|ore|Iron ___ is melted in very hot furnaces.
+constant|constant|The museum keeps the room at a ___ temperature.
+supérieur|superior|The new engine is ___ to the old one in every way.
+le minerai, le minéral (m-)|mineral|Quartz is a very common ___.
+la tentative (a-)|attempt|His first ___ to climb the mountain failed.
+prévoir (la météo)|forecast|Satellites help scientists to ___ storms.
+accélérer|accelerate|Falling objects ___ as they approach the ground.
+la conséquence|consequence|The famine was a direct ___ of the drought.
+relativement|relatively|The test was ___ easy compared with last year's.
+la dépense, les frais (e-)|expense|The palace was built at great ___.
+originaire, natif (n-)|native|The potato is ___ to South America.
+évident (e-)|evident|From her smile, it was ___ that she was happy.
+vide, inoccupé (v-)|vacant|The house has been ___ since the owners left.
+la frontière, la limite (b-)|boundary|The river marks the ___ between the two states.
+la racine|root|A carrot is a ___ that we can eat.
+la brise|breeze|A cool ___ blew in from the sea.
+subir (une transformation, une opération)|undergo|The patient must ___ surgery tomorrow.
+comporter, être composé de (c-)|comprise|Fifty states ___ the United States.
+occasionnel|occasional|The weather will be sunny, with an ___ shower.
+mener, conduire (une étude, la chaleur)|conduct|Metals such as copper ___ electricity well.
+prohiber, interdire (p-)|prohibit|Many airlines ___ smoking on their planes.
+le bienfait, l'avantage (b-)|benefit|The main ___ of the new law is cleaner air.
+théorique|theoretical|The danger is only ___: it has never happened.
+la plaine|plain|Wheat grows well on this wide, flat ___.
+la carence, le manque (d-)|deficiency|A vitamin C ___ causes scurvy.
+l'étape, le stade (s-)|stage|At this ___ of development, the insect has no wings.
+sensible (qui réagit)|sensitive|Babies' skin is very ___ to the sun.
+particulier|particular|Is there a ___ kind of music that you like?
+féroce (f-)|fierce|Wolverines are small but ___ animals.
+en sécurité, solide (s-)|secure|Make sure the rope is ___ before you climb.
+diviser|divide|Cells ___ to produce new cells.
+démontrer, montrer (d-)|demonstrate|The experiment helped to ___ that light travels in waves.
+le propriétaire (o-)|owner|The ___ of the restaurant is also the cook.
+abandonner (a-)|abandon|The villagers had to ___ their homes when the volcano erupted.
