@@ -18,7 +18,7 @@ export default function Aujourdhui() {
   const sauvegarde = useLiveQuery(async () => ({ le: await lire('derniereSauvegarde', 0), n: await db.reponses.count() }))
   const p = useJournee(), ici = useEtapes()
   if (!seances || !creneaux || !p || !ici) return null
-  const { etapes, suivante } = p
+  const { etapes, suivante, libre } = p
   const rdv = prochain(creneaux, seances, j), a = alerte(seances, j)
   const en = bilanSemaine(seances, 'en', j), es = bilanSemaine(seances, 'es', j), reste = ecart(j, toefl)
   const l: Langue = suivante?.langue ?? etapes.at(-1)?.langue ?? 'es'
@@ -41,6 +41,7 @@ export default function Aujourdhui() {
             <li key={e.id} data-langue={e.id === 'controle' ? undefined : e.langue} className={e.fait ? 'fait' : e === suivante ? 'suite' : ''}><a href={e.lien}>
               <span className="pastille">{e.fait && <Coche />}</span><span className="quoi"><b>{e.titre}{e.fait && <span className="cache"> : fait</span>}</b><small>{e.detail}</small></span>{!e.fait && <small className="nb">{e.minutes} min</small>}</a></li>
           ))}</ol>
+          {libre && suivante && rdv && <p className="doux" style={{ marginTop: 14 }}>Pas de séance prévue aujourd'hui. Si tu veux : <a href={rdv.langue === 'es' ? '#/espagnol/seance' : '#/anglais/seance'}>prendre de l'avance {rdv.langue === 'es' ? 'en espagnol' : 'en anglais'}</a></p>}
         </section>}
         <section>
           <h2>Cette semaine</h2>

@@ -22,7 +22,7 @@ function ecrireMessage(e) {
     return { title: `C'est l'heure : séance ${LANGUE[l]}`, body: absence > 4 ? `${absence} jours sans séance. On reprend aujourd'hui, tout est prêt.` : e.dues[l] ? `Commence par ${Math.min(12, e.dues[l])} cartes, puis la séance. Tout est prêt.` : 'Tout est prêt, il n’y a qu’à appuyer sur Commencer.', lien: '#/' }
   }
   const hier = jourDe(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1))
-  const ratee = ['en', 'es'].find((l) => e.creneaux[l].jours.includes((n + 6) % 7) && !faite(l, hier) && !faite(l, auj))
+  const ratee = (!e.depuis || e.depuis <= hier) && ['en', 'es'].find((l) => e.creneaux[l].jours.includes((n + 6) % 7) && !faite(l, hier) && !faite(l, auj))
   if (ratee) return { title: `Hier, pas de séance ${LANGUE[ratee]}`, body: 'Rattrape-la aujourd’hui : elle t’attend.', lien: session(ratee) }
   const l = e.dues.es >= e.dues.en ? 'es' : 'en', c = e.dues[l]
   if (c) return { title: `${c} ${c > 1 ? 'cartes' : 'carte'} ${LANGUE[l]} à revoir`, body: `${Math.max(1, Math.round(Math.min(12, c) / 3))} min, avant que tu les oublies.`, lien: `#/cartes/revision/${l}` }
@@ -48,7 +48,7 @@ async function lireEtat() {
     const d = new Date(), lundi = jourDe(new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)))
     const faits = new Set([...r('leconsAcquises', []), ...r('blocsAnglais', [])])
     const dues = (l) => { const x = cartes.filter((c) => c.langue === l && (!c.apres || faits.has(c.apres))); return x.filter((c) => c.fsrs.reps > 0 && c.fsrs.dueAt <= fin).length + Math.min(5, x.filter((c) => !c.fsrs.reps).length) }
-    return { maintenant, seances, creneaux: r('creneaux', { en: vide, es: vide }), dues: { en: dues('en'), es: dues('es') }, test: r('rdvTest', { jour: 6, heure: '18:00' }), testFait: r('controles', []).some((t) => t.jour >= lundi) }
+    return { maintenant, seances, creneaux: r('creneaux', { en: vide, es: vide }), dues: { en: dues('en'), es: dues('es') }, test: r('rdvTest', { jour: 6, heure: '18:00' }), depuis: r('creneauxDepuis', ''), testFait: !r('controlePret', false) || r('controles', []).some((t) => t.jour >= lundi) }
   } finally { base.close() }
 }
 async function rappeler() {

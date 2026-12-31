@@ -21,6 +21,8 @@ export function combien(e: { neuves: number; aVoir: number; revisions: Revision[
 export async function renouveler(j: string) {
   await mettreAJour()
   const faits = await lireFaits()
+  // Horaires choisis avant cette version : on ne réclame pas les séances d'avant.
+  if (!(await lire('creneauxDepuis', ''))) await ecrire('creneauxDepuis', j)
   for (const l of ['en', 'es'] as Langue[]) {
     if (await lire(`renouvele-${l}`, '') === j) continue
     await ecrire(`renouvele-${l}`, j)

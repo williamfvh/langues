@@ -5,7 +5,7 @@ import { db, lire, NOM, type Langue, type Reponse, type Seance } from './db'
 import { leconDe, pretes } from './enonces'
 import { LECONS } from './espagnol'
 import { aVoir } from './fsrs'
-import { prochain, SANS_CRENEAU } from './creneaux'
+import { aRattraper, prochain, SANS_CRENEAU } from './creneaux'
 import { minutesBloc, NOM_BLOC, NOM_ES, prochainBloc, prochaineEs, SEANCES_EN, STRUCTURE, trousLecon, SUITES, type TrouSuivi } from './parcours'
 import { QUESTIONS } from './written'
 import { useJour } from './ui'
@@ -66,22 +66,23 @@ export function planifier(e: {
 }
 
 /** Tout ce que l'app propose aujourd'hui. */
-export function useJournee(): { etapes: Etape[]; suivante: Etape | null; conseil: Conseil } | undefined {
+export function useJournee(): { etapes: Etape[]; suivante: Etape | null; conseil: Conseil; libre: boolean; controlable: boolean } | undefined {
   const j = useJour()
   return useLiveQuery(async () => {
-    const [seances, cartes, revisions, reponses, testsBlancs, acquises, blocs, creneaux, tests, rdvTest, fEn, fEs] = await Promise.all([
+    const [seances, cartes, revisions, reponses, testsBlancs, acquises, blocs, creneaux, tests, rdvTest, fEn, fEs, depuis] = await Promise.all([
       db.seances.toArray(), db.cartes.toArray(), db.revisions.toArray(), db.reponses.toArray(), db.tests.toArray(),
-      lire<string[]>('leconsAcquises', []), lire<string[]>('blocsAnglais', []), lire('creneaux', SANS_CRENEAU), lire<MiniTest[]>('controles', []), lire('rdvTest', RDV_TEST), lire('erreurs-en', ''), lire('erreurs-es', '')])
+      lire<string[]>('leconsAcquises', []), lire<string[]>('blocsAnglais', []), lire('creneaux', SANS_CRENEAU), lire<MiniTest[]>('controles', []), lire('rdvTest', RDV_TEST), lire('erreurs-en', ''), lire('erreurs-es', ''), lire('creneauxDepuis', '')])
     const faits = new Set([...acquises, ...blocs]), vues = pretes(cartes, faits)
     const suite = prochaineEs(acquises), bloc = prochainBloc(blocs), rdv = prochain(creneaux, seances, j)
     const dues = { en: aVoir(vues, revisions, 'en').length, es: aVoir(vues, revisions, 'es').length }
     const auj = revisions.filter((r) => r.jour === j)
     const conseil = conseiller({ jour: j, seances, dues, lecon: suite ? `${suite.lecon.titre}. ${NOM_ES[suite.type]}.` : 'Programme terminé : choisis une leçon à refaire.',
       anglais: bloc && `${bloc.seance.titre}. ${NOM_BLOC[bloc.seance.blocs[bloc.index].type]}, ${minutesBloc(bloc.seance.blocs[bloc.index])} min. Séance ${SEANCES_EN.indexOf(bloc.seance) + 1} sur ${SEANCES_EN.length}.`,
-      testCetteSemaine: testsBlancs.some((t) => lundi(t.jour) === lundi(j)), prevu: rdv?.jour === j ? rdv.langue : null })
+      testCetteSemaine: testsBlancs.some((t) => lundi(t.jour) === lundi(j)), prevu: rdv?.jour === j ? rdv.langue : null, rattraper: aRattraper(creneaux, seances, j, depuis), libre: !!rdv })
     const r = ratees(reponses, j, faits)
+    const controlable = new Set(reponses.map((x) => x.question)).size >= 16 && QUESTIONS.some((q) => faits.has(leconDe(q.id)!)) && LECONS.some((l) => faits.has(l.id))
     const etapes = planifier({ jour: j, seances, dues, vues: { en: auj.filter((x) => x.langue === 'en').length, es: auj.filter((x) => x.langue === 'es').length }, conseil, reste: rdv?.jour === j,
-      ratees: { en: r.en.length, es: r.es.length }, erreursFaites: (['en', 'es'] as Langue[]).filter((l) => (l === 'en' ? fEn : fEs) === j), tests, rdvTest, assezVu: new Set(reponses.map((x) => x.question)).size >= 16 && QUESTIONS.some((q) => faits.has(leconDe(q.id)!)) && LECONS.some((l) => faits.has(l.id)) })
-    return { etapes, suivante: etapes.find((x) => !x.fait) ?? null, conseil }
+      ratees: { en: r.en.length, es: r.es.length }, erreursFaites: (['en', 'es'] as Langue[]).filter((l) => (l === 'en' ? fEn : fEs) === j), tests, rdvTest, assezVu: controlable })
+    return { etapes, suivante: etapes.find((x) => !x.fait) ?? null, conseil, controlable, libre: !!rdv && !etapes.some((x) => x.id.startsWith('seance-')) }
   }, [j])
 }

@@ -18,7 +18,7 @@ export default function Reglages() {
   const sons = useLiveQuery(() => lire('sons', true), [], true), toefl = useDateToefl()
   const rdvTest = useLiveQuery(() => lire('rdvTest', RDV_TEST), [], RDV_TEST)
   const creneaux = useLiveQuery(() => lire('creneaux', SANS_CRENEAU), [], SANS_CRENEAU)
-  const changer = (l: Langue, c: Partial<Creneau>) => ecrire('creneaux', { ...creneaux, [l]: { ...creneaux[l], ...c } })
+  const changer = async (l: Langue, c: Partial<Creneau>) => { await ecrire('creneaux', { ...creneaux, [l]: { ...creneaux[l], ...c } }); if (c.jours) await ecrire('creneauxDepuis', jour()) }
 
   function telecharger(contenu: string, type: string, nom: string) {
     const url = URL.createObjectURL(new Blob([contenu], { type }))

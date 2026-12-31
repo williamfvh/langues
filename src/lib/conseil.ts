@@ -46,7 +46,7 @@ export function alerte(seances: Seance[], j: string): { texte: string; langues: 
   return { texte, langues: vides.map((v) => v.langue) }
 }
 
-export function conseiller(e: { jour: string; seances: Seance[]; dues: Record<Langue, number>; lecon: string; anglais: string | null; testCetteSemaine: boolean; prevu?: Langue | null }): Conseil {
+export function conseiller(e: { jour: string; seances: Seance[]; dues: Record<Langue, number>; lecon: string; anglais: string | null; testCetteSemaine: boolean; prevu?: Langue | null; rattraper?: Langue | null; libre?: boolean }): Conseil {
   const { jour, seances, dues } = e
   const p = semaineDuPlan(jour)
   const espagnol: Conseil = { titre: "Séance d'espagnol, 20 min", detail: e.lecon, lien: '#/espagnol/seance' }
@@ -63,11 +63,13 @@ export function conseiller(e: { jour: string; seances: Seance[]; dues: Record<La
 
   if (e.prevu) return e.prevu === 'en' ? (a ? written : anglais) : espagnol
 
+  if (e.rattraper) { const c = e.rattraper === 'en' ? anglais : espagnol; return { ...c, titre: c.titre.replace(/^(Séance d'\w+)/, '$1 à rattraper') } }
+
   const en = bilanSemaine(seances, 'en', jour).minutes / BUT_ANGLAIS_MIN
   const es = bilanSemaine(seances, 'es', jour).nombre / BUT_ESPAGNOL
   const faitAujourdhui = seances.some((s) => s.jour === jour && estSeance(s))
-  // À retard égal, l'anglais passe d'abord.
-  if (!faitAujourdhui && Math.min(en, es) < 1) return en <= es ? anglais : espagnol
+  // Jour libre choisi dans les horaires : les cartes suffisent. Sinon, à retard égal, l'anglais passe d'abord.
+  if (!e.libre && !faitAujourdhui && Math.min(en, es) < 1) return en <= es ? anglais : espagnol
   if (dues.en + dues.es > 0) {
     const l: Langue = dues.en >= dues.es ? 'en' : 'es'
     return { titre: `Cartes ${l === 'en' ? "d'anglais" : "d'espagnol"}, 5 min`, detail: `${dues[l]} ${dues[l] > 1 ? 'cartes' : 'carte'} à voir.`, lien: `#/cartes/revision/${l}` }

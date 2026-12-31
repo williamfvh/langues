@@ -30,6 +30,20 @@ export function prochain(c: Creneaux, seances: Seance[], j: string): { langue: L
   return null
 }
 
+/** Séance prévue ces 6 derniers jours et jamais faite depuis. « depuis » : jour où les horaires ont été choisis. */
+export function aRattraper(c: Creneaux, seances: Seance[], j: string, depuis: string): Langue | null {
+  if (!depuis) return null
+  const manquees = LANGUES.flatMap((l) => {
+    for (let n = 1; n <= 6; n++) {
+      const d = ajouter(j, -n)
+      if (d < depuis) break
+      if (c[l].jours.includes(numero(d))) return seances.some((s) => s.langue === l && s.jour >= d && estSeance(s)) ? [] : [{ l, d }]
+    }
+    return []
+  })
+  return manquees.sort((a, b) => a.d.localeCompare(b.d))[0]?.l ?? null
+}
+
 /** Rendez-vous hebdomadaires pour le calendrier du téléphone, avec une alerte à l'heure dite. */
 export function calendrier(c: Creneaux, j: string): string {
   const compact = (d: string) => d.replaceAll('-', '')

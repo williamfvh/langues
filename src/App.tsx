@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef } from 'react'
-import { lire } from './lib/db'
+import { ecrire, lire } from './lib/db'
 import { useJournee } from './lib/journee'
 import { renouveler } from './lib/renouveler'
 import { useJour, useRoute } from './lib/ui'
@@ -36,9 +36,11 @@ export default function App() {
   const concentre = ['seance', 'entrainement', 'revision'].includes(action) || page === 'erreurs' || page === 'controle' || page === 'test'
   const langue = page === 'espagnol' || param === 'es' || (page === 'erreurs' && action === 'es') ? 'es' : page === 'anglais' || page === 'test' || param === 'en' || (page === 'erreurs' && action === 'en') ? 'en' : undefined
   const dernier = page === 'anglais' || page === 'espagnol' ? page : lireParcours()
-  const j = useJour(), afaire = useJournee()?.etapes.filter((e) => !e.fait).length
+  const j = useJour(), p = useJournee(), afaire = p?.etapes.filter((e) => !e.fait).length
   // Chaque jour, à l'ouverture : de nouveaux mots.
   useEffect(() => { renouveler(j) }, [j])
+  // La notification n'annonce le contrôle que s'il est vraiment proposé.
+  useEffect(() => { if (p) ecrire('controlePret', p.controlable) }, [p?.controlable])
   useEffect(() => { if (afaire !== undefined) (afaire ? navigator.setAppBadge?.(afaire) : navigator.clearAppBadge?.())?.catch(() => {}) }, [afaire])
   const occupe = useRef(concentre); occupe.current = concentre
   useEffect(() => {
