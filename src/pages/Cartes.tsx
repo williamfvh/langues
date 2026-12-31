@@ -3,11 +3,15 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef, useState } from 'react'
 import espagnolTxt from '../data/espagnol-diagnostic.txt?raw'
 import toeflTxt from '../data/toefl-itp-diagnostic.txt?raw'
-import { afficher, ajouterCartes, echapper, langueDuFichier, lireTxt } from '../lib/cartes'
+import { afficher, ajouterCartes, echapper, langueDuFichier, lireTxt, nettoyer } from '../lib/cartes'
 import { db, NOM, type Carte, type EtatFsrs, type Langue } from '../lib/db'
 import { apercu, aVoir, delai, enregistrerRevision } from '../lib/fsrs'
+import { Etude, Suite } from '../lib/exo'
+import { CARTES_PAR_SERIE } from '../lib/journee'
 import { useSuivi } from '../lib/journal'
+import { resteReserve } from '../lib/renouveler'
 import { Entete } from '../lib/ui'
+import { dire } from '../lib/voix'
 
 const LANGUES: Langue[] = ['en', 'es']
 
@@ -16,6 +20,7 @@ export function Cartes() {
   const revisions = useLiveQuery(() => db.revisions.toArray())
   const [langue, setLangue] = useState<Langue>('en')
   const [message, setMessage] = useState('')
+  const reserve = useLiveQuery(async () => ({ en: await resteReserve('en'), es: await resteReserve('es') }))
   const fichiers = useRef<HTMLInputElement>(null)
   if (!cartes || !revisions) return null
 
@@ -40,10 +45,13 @@ export function Cartes() {
           <div className="bloc paquet" key={l} data-langue={l}>
             <h2>{NOM[l]}</h2>
             <p className="nb">{total ? <><span className="grand">{n}</span> à voir sur {total}</> : 'Paquet vide'}</p>
+            {reserve && <p className="doux nb">{reserve[l] ? `${reserve[l]} nouveaux mots en réserve` : 'Réserve épuisée : tes erreurs continuent de créer des cartes'}</p>}
             {total > 0 && (n ? <a className="bouton principal" href={`#/cartes/revision/${l}`}>Réviser</a> : <p className="doux">Rien à revoir aujourd'hui.</p>)}
           </div>
         )
       })}
+      <p className="doux" style={{ marginTop: 18 }}>Les paquets se remplissent seuls : quelques mots par jour, tes erreurs, et les mots de tes séances. Si tu en rates beaucoup, le rythme ralentit.</p>
+      <details className="plus"><summary><h2>Gérer mes cartes</h2></summary>
       <section>
         <h2>Importer</h2>
         <div className="rangee">
@@ -59,6 +67,7 @@ export function Cartes() {
       </section>
       <Ajout langue={langue} setLangue={setLangue} />
       <Liste cartes={cartes.filter((c) => c.langue === langue)} langue={langue} />
+      </details>
     </>
   )
 }
@@ -108,6 +117,7 @@ export function RevisionCartes({ langue }: { langue: Langue }) {
   const [suites, setSuites] = useState<Record<number, EtatFsrs>>({})
   const [visible, setVisible] = useState(false)
   const [bilan, setBilan] = useState({ faites: 0, reste: 0 })
+  const [pause, setPause] = useState(false)
   const occupe = useRef(false)
   const suivre = useSuivi(langue, 'cartes')
 
@@ -127,33 +137,49 @@ export function RevisionCartes({ langue }: { langue: Langue }) {
       await enregistrerRevision(carte, note)
       const faites = bilan.faites + 1
       await suivre(`${faites} ${faites > 1 ? 'révisions' : 'révision'} de cartes`)
+      if (faites % CARTES_PAR_SERIE === 0) { setPause(true); scrollTo(0, 0) }
       await suivante(faites, carte.id)
     } finally { occupe.current = false }
   }
   const ici = useEtapes()
+  useEffect(() => {
+    const f = (e: KeyboardEvent) => {
+      if (!carte || pause) return
+      if (!visible && (e.key === ' ' || e.key === 'Enter') && (e.target as HTMLElement).tagName !== 'BUTTON') { e.preventDefault(); setVisible(true) }
+      if (visible && ['1', '2', '3', '4'].includes(e.key)) repondre(Number(e.key))
+    }
+    addEventListener('keydown', f)
+    return () => removeEventListener('keydown', f)
+  })
   if (carte === undefined) return null
-  if (carte === null) return (
+  if (carte === null || pause) return (
     <>
-      <Entete titre={`Cartes : ${NOM[langue].toLowerCase()}`} />
-      <Postale langue={langue} n={ici?.[langue] ?? 0} titre={bilan.faites ? 'Terminé pour aujourd’hui' : 'Rien à revoir'}>
-        {bilan.faites > 0 && <p>{bilan.faites} {bilan.faites > 1 ? 'révisions notées' : 'révision notée'} au journal.</p>}
-        <a className="bouton principal" href="#/">Retour à l'accueil</a></Postale>
+      <Postale langue={langue} n={ici?.[langue] ?? 0} titre={carte ? 'Bonne série' : bilan.faites ? 'Paquet à jour' : 'Rien à revoir'}>
+        <p>{bilan.faites ? `${bilan.faites} ${bilan.faites > 1 ? 'cartes revues' : 'carte revue'}.` : 'Reviens demain.'} {carte ? `${bilan.reste} attendent encore, sans urgence.` : ''}</p>
+      </Postale>
+      <div className="apres"><Suite />{carte && <button className="discret" onClick={() => setPause(false)}>Encore {Math.min(CARTES_PAR_SERIE, bilan.reste)} cartes</button>}</div>
     </>
   )
-  const t = Date.now()
+  const t = Date.now(), dansSerie = bilan.faites % CARTES_PAR_SERIE, phrase = phraseAudio(carte)
   return (
-    <>
-      <Entete titre={`Cartes : ${NOM[langue].toLowerCase()}`} droite={<a href="#/cartes">Arrêter</a>} />
-      <p className="doux nb">{bilan.reste} {bilan.reste > 1 ? 'restantes' : 'restante'}</p>
-      <div key={`${carte.id}${bilan.faites}`} className="bloc fiche" lang={langue}>
-        <div className="recto" dangerouslySetInnerHTML={afficher(carte.recto)} />
-        {visible && <div className="verso"><div dangerouslySetInnerHTML={afficher(carte.verso)} /><p className="doux" style={{ marginTop: 10 }} dangerouslySetInnerHTML={afficher(carte.note)} /></div>}
+    <Etude titre={NOM[langue]} valeur={dansSerie / Math.min(CARTES_PAR_SERIE, dansSerie + bilan.reste)} quitter="#/">
+      <div className="exo">
+        <div key={`${carte.id}${bilan.faites}`} className={`fiche${visible ? ' ouverte' : ''}`} lang={langue} onClick={() => setVisible(true)}>
+          <div className="recto" dangerouslySetInnerHTML={afficher(carte.recto)} />
+          {visible && <div className="verso"><div className="reponse" dangerouslySetInnerHTML={afficher(carte.verso)} />{carte.note && <p className="doux" dangerouslySetInnerHTML={afficher(carte.note)} />}
+            {phrase && <button className="lien" onClick={(e) => { e.stopPropagation(); dire([{ texte: phrase }], langue, 0.9) }}>Écouter la phrase</button>}</div>}
+        </div>
+        <div className="pied"><div>{visible
+          ? <><p className="petit centre">Tu l'avais ?</p><div className="notes">{NOTES.map(([n, nom]) => <button key={n} data-note={n} onClick={() => repondre(n)}>{nom}<small>{suites[n] && delai(suites[n].dueAt - t)}</small></button>)}</div></>
+          : <button className="principal" onClick={() => setVisible(true)}>Voir la réponse</button>}</div></div>
       </div>
-      <div style={{ marginTop: 14 }}>
-        {visible
-          ? <div className="notes">{NOTES.map(([n, nom]) => <button key={n} onClick={() => repondre(n)}>{nom}<small>{suites[n] && delai(suites[n].dueAt - t)}</small></button>)}</div>
-          : <button className="principal" onClick={() => setVisible(true)}>Voir la réponse</button>}
-      </div>
-    </>
+    </Etude>
   )
+}
+
+/** Phrase complète à lire à voix haute, quand le recto contient un trou. */
+function phraseAudio(c: Carte): string | null {
+  const texte = (h: string) => { const d = document.createElement('div'); d.innerHTML = nettoyer(h); return (d.querySelector('i') ?? d).textContent ?? '' }
+  const r = texte(c.recto)
+  return r.split('___').length === 2 && c.verso.length < 60 ? r.replace('___', texte(c.verso)).replace(/\([^)]*\)/g, '') : null
 }

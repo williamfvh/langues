@@ -1,69 +1,58 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Heros, etape } from '../lib/affiche'
-import { alerte, bilanSemaine, BUT_ANGLAIS_MIN, BUT_ESPAGNOL, conseiller, estSeance, semaineDuPlan } from '../lib/conseil'
+import { etape, Heros, useEtapes } from '../lib/affiche'
+import { alerte, bilanSemaine, BUT_ANGLAIS_MIN, BUT_ESPAGNOL, estSeance } from '../lib/conseil'
 import { JOURS, prochain, SANS_CRENEAU, type Creneaux } from '../lib/creneaux'
-import { ajouter, ecart, lisible, lundi } from '../lib/dates'
+import { ajouter, ecart, jour, lisible, lundi } from '../lib/dates'
 import { db, lire, NOM, type Langue, type Seance } from '../lib/db'
-import { LECONS } from '../lib/espagnol'
-import { minutesBloc, NOM_BLOC, NOM_ES, prochainBloc, prochaineEs, SEANCES_EN } from '../lib/parcours'
-import { aVoir } from '../lib/fsrs'
+import { Coche } from '../lib/exo'
+import { useJournee } from '../lib/journee'
 import { Barre, useDateToefl, useJour } from '../lib/ui'
+
+const EN_MOT = ['', 'Une étape', 'Deux étapes', 'Trois étapes', 'Quatre étapes', 'Cinq étapes', 'Six étapes', 'Sept étapes']
 
 export default function Aujourdhui() {
   const j = useJour()
   const toefl = useDateToefl()
   const seances = useLiveQuery(() => db.seances.toArray())
-  const testCetteSemaine = useLiveQuery(async () => (await db.tests.toArray()).some((t) => lundi(t.jour) === lundi(j)), [j], false)
-  const dues = useLiveQuery(async () => {
-    const [c, r] = await Promise.all([db.cartes.toArray(), db.revisions.toArray()])
-    return { en: aVoir(c, r, 'en').length, es: aVoir(c, r, 'es').length }
-  }, [j])
-  const acquises = useLiveQuery(() => lire<string[]>('leconsAcquises', []), [], [] as string[])
-  const suivante = prochaineEs(acquises)
-  const blocs = useLiveQuery(() => lire<string[]>('blocsAnglais', []), [], [] as string[])
-  const bloc = prochainBloc(blocs)
   const creneaux = useLiveQuery(() => lire('creneaux', SANS_CRENEAU))
-  if (!seances || !dues || !creneaux) return null
-  const rdv = prochain(creneaux, seances, j)
-
-  const c = conseiller({ jour: j, seances, dues, lecon: suivante ? `${suivante.lecon.titre}. ${NOM_ES[suivante.type]}.` : 'Programme terminé : choisis une leçon à refaire.',
-    anglais: bloc && `Séance ${SEANCES_EN.indexOf(bloc.seance) + 1} sur ${SEANCES_EN.length}. ${bloc.seance.titre}. Prochain bloc : ${NOM_BLOC[bloc.seance.blocs[bloc.index].type].toLowerCase()}, ${minutesBloc(bloc.seance.blocs[bloc.index])} min.`,
-    testCetteSemaine, prevu: rdv?.jour === j ? rdv.langue : null })
-  const a = alerte(seances, j)
-  const en = bilanSemaine(seances, 'en', j)
-  const es = bilanSemaine(seances, 'es', j)
-  const reste = ecart(j, toefl)
-  const p = semaineDuPlan(j)
-  const l: Langue = c.lien?.startsWith('#/espagnol') || c.lien === '#/cartes/revision/es' ? 'es' : 'en'
-  const ou = l === 'es' ? etape('es', suivante ? LECONS.indexOf(suivante.lecon) : LECONS.length) : etape('en', bloc ? SEANCES_EN.indexOf(bloc.seance) : SEANCES_EN.length)
+  const sauvegarde = useLiveQuery(async () => ({ le: await lire('derniereSauvegarde', 0), n: await db.reponses.count() }))
+  const p = useJournee(), ici = useEtapes()
+  if (!seances || !creneaux || !p || !ici) return null
+  const { etapes, suivante } = p
+  const rdv = prochain(creneaux, seances, j), a = alerte(seances, j)
+  const en = bilanSemaine(seances, 'en', j), es = bilanSemaine(seances, 'es', j), reste = ecart(j, toefl)
+  const l: Langue = suivante?.langue ?? etapes.at(-1)?.langue ?? 'es'
+  const afaire = etapes.filter((e) => !e.fait), minutes = afaire.reduce((t, e) => t + e.minutes, 0)
   return (
     <div data-langue={l}>
-      <Heros grand langue={l} n={ou} titre={c.titre} sur={lisible(j)} droite={<a href="#/reglages">Réglages</a>} />
+      <Heros langue={l} n={ici[l] ?? etape(l, 0)} titre={suivante ? suivante.titre : "C'est fait pour aujourd'hui"} sur={lisible(j)} droite={<a href="#/reglages">Réglages</a>} />
       <div className="feuille">
-        <p className="chapeau">{c.detail}</p>
-        {c.lien && <a className="bouton principal" href={c.lien}>Commencer</a>}
-        {a && <div className="alerte" role="status"><p><strong>{a.texte}</strong> 20 minutes maintenant suffisent pour repartir.</p></div>}
+        {suivante ? <>
+          <p className="chapeau">{suivante.detail}</p>
+          <a className="bouton principal" href={suivante.lien}>{etapes.some((e) => e.fait) ? 'Continuer' : 'Commencer'}, {suivante.minutes} min</a>
+        </> : <>
+          <p className="chapeau">{etapes.length ? `Tout est coché. ${rdv ? `Prochaine séance : ${rdv.jour === ajouter(j, 1) ? 'demain' : lisible(rdv.jour)}.` : 'À demain.'}` : 'Rien à revoir. Tu peux souffler, ou prendre un peu d’avance.'}</p>
+          <a className="bouton" style={{ width: '100%' }} href={l === 'es' ? '#/espagnol' : '#/anglais'}>Prendre un peu d'avance</a>
+        </>}
+        {a && suivante && <div className="alerte" role="status"><p><strong>{a.texte}</strong> 20 minutes maintenant suffisent pour repartir.</p></div>}
+        {etapes.length > 0 && <section>
+          <h2>Ta journée<small>{afaire.length ? `${EN_MOT[afaire.length]}, ${minutes} min` : 'Finie'}</small></h2>
+          <ol className="etapes">{etapes.map((e) => (
+            <li key={e.id} data-langue={e.id === 'controle' ? undefined : e.langue} className={e.fait ? 'fait' : e === suivante ? 'suite' : ''}><a href={e.lien}>
+              <span className="pastille">{e.fait && <Coche />}</span><span className="quoi"><b>{e.titre}{e.fait && <span className="cache"> : fait</span>}</b><small>{e.detail}</small></span>{!e.fait && <small className="nb">{e.minutes} min</small>}</a></li>
+          ))}</ol>
+        </section>}
         <section>
           <h2>Cette semaine</h2>
           <Semaine j={j} seances={seances} creneaux={creneaux} />
           <div className="deux nb">
-            <div data-langue="en"><b>{en.minutes}</b> min d'anglais<small>sur {BUT_ANGLAIS_MIN}</small><Barre valeur={en.minutes / BUT_ANGLAIS_MIN} /></div>
-            <div data-langue="es"><b>{es.nombre}</b> {es.nombre > 1 ? 'séances' : 'séance'} d'espagnol<small>sur {BUT_ESPAGNOL}</small><Barre valeur={es.nombre / BUT_ESPAGNOL} /></div>
+            <div data-langue="en"><b>{en.minutes}</b><small> sur {BUT_ANGLAIS_MIN} min d'anglais</small><Barre valeur={en.minutes / BUT_ANGLAIS_MIN} /></div>
+            <div data-langue="es"><b>{es.nombre}</b><small> sur {BUT_ESPAGNOL} séances d'espagnol</small><Barre valeur={es.nombre / BUT_ESPAGNOL} /></div>
           </div>
-          <p>{rdv
-            ? <>Prochain rendez-vous : <strong>{NOM[rdv.langue].toLowerCase()}, {rdv.jour === j ? "aujourd'hui" : rdv.jour === ajouter(j, 1) ? 'demain' : lisible(rdv.jour)} à {rdv.heure.replace(':', ' h ')}</strong>. <a href="#/reglages">Changer</a></>
-            : <a href="#/reglages">Choisis tes jours et tes heures de séance</a>}</p>
+          {!rdv && <a className="invite" href="#/reglages">Choisis tes horaires, l'app te relancera à l'heure dite</a>}
         </section>
-        <section className="compte">
-          {reste > 0 ? <p><span className="grand">{reste}</span> {reste > 1 ? 'jours' : 'jour'} avant le TOEFL ITP</p>
-            : <p>{reste === 0 ? "Le TOEFL ITP, c'est aujourd'hui." : 'La date du test est passée. Mets-la à jour si besoin.'}</p>}
-          {p?.section === 'Mesure' && <p>Cette semaine : {p.theme}</p>}
-          <details><summary>Changer la date</summary>
-            <label>Date du test
-              <input type="date" value={toefl} onChange={(e) => e.target.value && db.reglages.put({ cle: 'dateToefl', valeur: e.target.value })} />
-            </label>
-          </details>
-        </section>
+        <a className="compte" href="#/progres">{reste > 0 ? <><span className="grand nb">{reste}</span><span>{reste > 1 ? 'jours' : 'jour'} avant le TOEFL ITP</span></> : <span>{reste === 0 ? "Le TOEFL ITP, c'est aujourd'hui." : 'La date du test est passée : change-la dans Réglages.'}</span>}</a>
+        {sauvegarde && sauvegarde.n > 60 && ecart(jour(new Date(sauvegarde.le)), j) > 30 && <p className="doux" style={{ marginTop: 20 }}>{sauvegarde.le ? 'Ta dernière sauvegarde a plus d’un mois.' : 'Ta progression n’a jamais été sauvegardée.'} <a href="#/reglages">Sauvegarder</a></p>}
       </div>
     </div>
   )
@@ -76,7 +65,7 @@ function Semaine({ j, seances, creneaux }: { j: string; seances: Seance[]; crene
       const d = ajouter(lundi(j), i)
       const etats = (['en', 'es'] as Langue[]).map((l) => ({ l, fait: seances.some((s) => s.langue === l && s.jour === d && estSeance(s)), prevu: d >= j && creneaux[l].jours.includes(i) })).filter((x) => x.fait || x.prevu)
       return <li key={nom} className={d === j ? 'auj' : ''} aria-label={`${lisible(d)} : ${etats.map((x) => `${NOM[x.l].toLowerCase()} ${x.fait ? 'fait' : 'prévu'}`).join(', ') || 'rien'}`}>
-        <span>{nom}</span><div>{etats.map((x) => <i key={x.l} data-langue={x.l} className={x.fait ? 'fait' : ''} />)}</div></li>
+        <span>{nom[0]}</span><div>{etats.map((x) => <i key={x.l} data-langue={x.l} className={x.fait ? 'fait' : ''} />)}</div></li>
     })}</ul>
   )
 }

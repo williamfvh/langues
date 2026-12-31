@@ -2,16 +2,21 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useRef, useState } from 'react'
 import { jour, lisible } from '../lib/dates'
 import { calendrier, JOURS, SANS_CRENEAU, type Creneau } from '../lib/creneaux'
-import { ecrire, lire, NOM, type Langue } from '../lib/db'
+import { db, ecrire, lire, NOM, type Langue } from '../lib/db'
 import { exporter, restaurer, verifier, type Sauvegarde } from '../lib/sauvegarde'
-import { Entete } from '../lib/ui'
+import { RDV_TEST } from '../lib/journee'
+import { abonner, etatAppareil, moments, recoder, type Abonnement } from '../lib/rappels'
+import { Entete, useDateToefl } from '../lib/ui'
 
 export default function Reglages() {
   const theme = useLiveQuery(() => lire('theme', 'clair'), [], 'clair')
   const fichier = useRef<HTMLInputElement>(null)
+  const [avant, setAvant] = useState<Sauvegarde | null>(null)
   const [attente, setAttente] = useState<Sauvegarde | null>(null)
   const [message, setMessage] = useState('')
 
+  const sons = useLiveQuery(() => lire('sons', true), [], true), toefl = useDateToefl()
+  const rdvTest = useLiveQuery(() => lire('rdvTest', RDV_TEST), [], RDV_TEST)
   const creneaux = useLiveQuery(() => lire('creneaux', SANS_CRENEAU), [], SANS_CRENEAU)
   const changer = (l: Langue, c: Partial<Creneau>) => ecrire('creneaux', { ...creneaux, [l]: { ...creneaux[l], ...c } })
 
@@ -25,6 +30,7 @@ export default function Reglages() {
   }
   async function sauver() {
     telecharger(JSON.stringify(await exporter(), null, 1), 'application/json', `langues-${jour()}.json`)
+    await ecrire('derniereSauvegarde', Date.now())
     setMessage('Sauvegarde téléchargée.')
   }
   async function choisir(f?: File) {
@@ -47,14 +53,22 @@ export default function Reglages() {
           <label>Heure<input type="time" value={creneaux[l].heure} onChange={(e) => e.target.value && changer(l, { heure: e.target.value })} /></label>
         </div>
       ))}
-      {(creneaux.en.jours.length > 0 || creneaux.es.jours.length > 0) && <>
+      <strong>Contrôle de la semaine</strong>
+      <div className="jours">{JOURS.map((n, i) => <button key={n} aria-pressed={rdvTest.jour === i} onClick={() => ecrire('rdvTest', { ...rdvTest, jour: i })}>{n}</button>)}</div>
+      <label>Heure<input type="time" value={rdvTest.heure} onChange={(e) => e.target.value && ecrire('rdvTest', { ...rdvTest, heure: e.target.value })} /></label>
+      <Rappels moments={moments(creneaux, rdvTest)} pret={creneaux.en.jours.length > 0 || creneaux.es.jours.length > 0} />
+      {(creneaux.en.jours.length > 0 || creneaux.es.jours.length > 0) && <details className="plus"><summary><h2>Rappels par le calendrier</h2></summary>
         <button style={{ width: '100%' }} onClick={() => telecharger(calendrier(creneaux, jour()), 'text/calendar', 'seances-langues.ics')}>Mettre les rappels dans mon calendrier</button>
         <p className="doux" style={{ marginTop: 8 }}>Ouvre le fichier téléchargé avec ton calendrier : c'est lui qui te préviendra, même si l'app est fermée. Si tu changes d'heure ici, supprime les anciens rappels avant d'ajouter les nouveaux.</p>
-      </>}
-      <h2 style={{ marginTop: 28 }}>Thème</h2>
+      </details>}
+      <section>
+      <h2>Apparence et sons</h2>
       <div className="onglets">
         {['clair', 'sombre'].map((t) => <button key={t} aria-pressed={theme === t} onClick={() => ecrire('theme', t)}>{t === 'clair' ? 'Clair' : 'Sombre'}</button>)}
       </div>
+      <label className="interrupteur"><span>Sons et vibrations</span><input type="checkbox" role="switch" checked={sons} onChange={(e) => { ecrire('sons', e.target.checked) }} /></label>
+      <label>Date du TOEFL<input type="date" value={toefl} onChange={(e) => e.target.value && ecrire('dateToefl', e.target.value)} /></label>
+      </section>
       <section>
         <h2>Sauvegarde</h2>
         <p className="doux">Tes données sont seulement sur cet appareil. Exporte-les de temps en temps, et avant de changer de téléphone.</p>
@@ -68,12 +82,52 @@ export default function Reglages() {
             <p>Sauvegarde du {lisible(jour(new Date(attente.date)))} : {attente.donnees.cartes.length} cartes, {attente.donnees.seances.length} entrées de journal. Elle remplacera toutes les données de cet appareil.</p>
             <div className="rangee" style={{ marginTop: 12 }}>
               <button onClick={() => setAttente(null)}>Annuler</button>
-              <button onClick={async () => { await restaurer(attente); setAttente(null); setMessage('Données restaurées.') }}>Remplacer</button>
+              <button onClick={async () => { const a = await exporter(); await restaurer(attente); setAvant(a); setAttente(null); setMessage('Données restaurées.') }}>Remplacer</button>
             </div>
           </div>
         )}
         <p role="status" style={{ marginTop: 14 }}>{message}</p>
+        {avant && <button onClick={async () => { await restaurer(avant); setAvant(null); setMessage('Tes données d’avant sont revenues.') }}>Annuler la restauration</button>}
       </section>
     </>
+  )
+}
+
+const SECRET = 'RAPPELS'
+/** Page des secrets du dépôt qui sert ce site. Rien sur un PC en local. */
+const depot = location.hostname.endsWith('.github.io') ? `https://github.com/${location.hostname.split('.')[0]}/${location.pathname.split('/')[1]}` : null
+
+function Rappels({ moments: m, pret }: { moments: string[]; pret: boolean }) {
+  const a = useLiveQuery(async () => ({ abo: await lire<Abonnement | null>('rappels', null), recu: await lire('dernierRappel', 0) }))
+  const [message, setMessage] = useState('')
+  const [occupe, setOccupe] = useState(false)
+  const etat = etatAppareil()
+  if (!a) return null
+  const { abo, recu } = a, change = !!abo && abo.moments.join() !== m.join()
+  const muet = !!abo && Date.now() - Math.max(recu, abo.depuis) > 4 * 86_400_000
+  async function copier(t: string) {
+    try { await navigator.clipboard.writeText(t); setMessage('Code copié. Il est personnel : colle-le seulement dans GitHub.') } catch { setMessage('Copie bloquée par le navigateur. Réessaie depuis le site.') }
+  }
+  return (
+    <div className="bloc" style={{ margin: '18px 0' }}>
+      <h2>Notifications</h2>
+      {etat === 'installer' ? <p>Sur iPhone, ajoute d'abord l'app à l'écran d'accueil : Partager, puis « Sur l'écran d'accueil ». Ouvre-la de là, et reviens ici.</p>
+        : etat === 'impossible' ? <p>Ce navigateur ne gère pas les notifications. Utilise les rappels par le calendrier, plus bas.</p>
+        : etat === 'refuse' ? <p>Les notifications sont bloquées pour ce site. Autorise-les dans les réglages du téléphone ou du navigateur, puis reviens ici.</p>
+        : !depot ? <p>Active-les depuis le site en ligne, sur ton téléphone : c'est là que tu les recevras.</p>
+        : !abo ? <>
+          <p>L'app te prévient à l'heure de ta séance, te relance 2 h après si elle n'est pas faite, et te rappelle tes cartes les autres jours.</p>
+          {!pret && <p>Choisis d'abord au moins un jour ci-dessus.</p>}
+          <button className="principal" disabled={!pret || occupe} onClick={async () => { setOccupe(true); setMessage(''); try { await ecrire('rappels', await abonner(m)) } catch (e) { setMessage((e as Error).message) } setOccupe(false) }}>{occupe ? 'Un instant…' : 'Activer'}</button>
+        </> : <>
+          {change ? <p><strong>Tes horaires ont changé.</strong> Copie le nouveau code et remplace le secret {SECRET}.</p>
+            : recu > abo.depuis ? <p>{muet ? <strong>Aucun rappel reçu depuis plus de 4 jours. Vérifie le secret, ou réactive.</strong> : 'Les rappels fonctionnent.'} Dernier reçu : {lisible(jour(new Date(recu)))}.</p>
+            : <p>Dernière étape, une seule fois : donner le code à GitHub, qui enverra les rappels gratuitement.</p>}
+          <ol className="pas"><li><button onClick={async () => { const n = change ? recoder(abo, m) : abo; await ecrire('rappels', n); copier(n.code) }}>Copier le code</button></li>
+            <li><a className="bouton" href={`${depot}/settings/secrets/actions/new`} target="_blank" rel="noreferrer">Ouvrir GitHub</a><small>Nom : {SECRET}. Colle le code dans « Secret », puis « Add secret ».</small></li></ol>
+          <div className="rangee"><button onClick={async () => { (await navigator.serviceWorker.ready).active?.postMessage('essai-rappel') }}>Voir un exemple</button><button onClick={async () => { await (await (await navigator.serviceWorker.ready).pushManager.getSubscription())?.unsubscribe(); await db.reglages.bulkDelete(['rappels', 'dernierRappel']); setMessage('Notifications arrêtées sur cet appareil.') }}>Désactiver</button></div>
+        </>}
+      <p role="status" className="doux" style={{ margin: '10px 0 0' }}>{message}</p>
+    </div>
   )
 }

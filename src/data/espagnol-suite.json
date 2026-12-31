@@ -149,7 +149,7 @@
         {"phrase":"Mi hermano está enfermo, por eso ___ en la cama.","reponses":["está"],"explication":"Lieu → estar."},
         {"phrase":"La sopa ___ muy rica hoy, ¿la has probado?","reponses":["está"],"explication":"Goût constaté d'un plat → estar."},
         {"phrase":"Los niños ___ jugando en el parque.","reponses":["están"],"explication":"estar + gérondif."},
-        {"phrase":"No ___ (yo) de acuerdo contigo.","reponses":["estoy"],"explication":"estar de acuerdo. Piège : pas « soy de acuerdo »."}
+        {"phrase":"No ___ (yo) de acuerdo contigo.","reponses":["estoy"],"explication":"estar de acuerdo. Piège : pas « soy de acuerdo »."}
       ],
       "oral": "Au téléphone : dis où tu es, comment tu te sens et ce que tu es en train de faire."
     },
@@ -445,7 +445,7 @@
         {"fr":"pourvu que (souhait)","es":"ojalá","phrase":"¡___ no llueva mañana!"},
         {"fr":"envoyer (un message)","es":"mandar","phrase":"Te voy a ___ un mensaje.","autres":["enviar"]},
         {"fr":"pour que","es":"para que","phrase":"Te llamo ___ lo sepas."},
-        {"fr":"une accolade, « je t'embrasse »","es":"un abrazo","phrase":"Hasta pronto, ___."},
+        {"fr":"une accolade, « je t'embrasse »","es":"un abrazo","phrase":"Hasta pronto, ___."},
         {"fr":"il est possible que","es":"es posible que","phrase":"___ llegue tarde.","autres":["puede que"]},
         {"fr":"le temps (météo)","es":"tiempo","phrase":"¿Qué ___ hace en Lyon?","dico":"el tiempo","indice":"temps (météo)"}
       ],

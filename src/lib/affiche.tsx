@@ -1,6 +1,8 @@
 import { lire, type Langue } from './db'
 import { LECONS } from './espagnol'
 import { useLiveQuery } from 'dexie-react-hooks'
+import { useEffect } from 'react'
+import { jouer } from './sons'
 import { prochainBloc, prochaineEs, SEANCES_EN } from './parcours'
 import { useTheme } from './ui'
 
@@ -151,12 +153,13 @@ export function Heros({ langue, n, titre, sur, grand, droite }: { langue: Langue
 }
 
 /** En-tête d'une étape du voyage. Les étapes à venir restent dans la brume. */
-export function Escale({ langue, n, loin }: { langue: Langue; n: number; loin: boolean }) {
-  return <div className={`escale-tete${loin ? ' loin' : ''}`}><Affiche langue={langue} n={n} /><h3>{SCENES[langue][n].lieu}</h3></div>
+export function Escale({ langue, n, loin, detail }: { langue: Langue; n: number; loin: boolean; detail: string }) {
+  return <div className={`escale-tete${loin ? ' loin' : ''}`}><Affiche langue={langue} n={n} /><div><h3>{SCENES[langue][n].lieu}</h3><small>{detail}</small></div></div>
 }
 
 /** Carte postale de fin de séance, oblitérée à la date du jour. */
 export function Postale({ langue, n, titre, children }: { langue: Langue; n: number; titre: string; children: React.ReactNode }) {
+  useEffect(() => { jouer('fin'); scrollTo(0, 0) }, [])
   const jour = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })
   return (
     <div className="postale">

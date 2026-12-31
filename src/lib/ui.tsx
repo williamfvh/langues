@@ -29,6 +29,11 @@ export const useDateToefl = () => useLiveQuery(() => lire('dateToefl', DATE_TOEF
 export function Entete({ titre, droite }: { titre: string; droite?: React.ReactNode }) {
   return <header className="entete"><h1>{titre}</h1>{droite}</header>
 }
+/** Anglais ou espagnol, en haut du parcours. */
+export function Bascule({ langue }: { langue: 'en' | 'es' }) {
+  useEffect(() => { try { localStorage.setItem('parcours', langue === 'en' ? 'anglais' : 'espagnol') } catch { /* navigation privée */ } }, [langue])
+  return <div className="onglets" role="group" aria-label="Langue"><a href="#/espagnol" aria-current={langue === 'es' ? 'true' : undefined}>Espagnol</a><a href="#/anglais" aria-current={langue === 'en' ? 'true' : undefined}>Anglais</a></div>
+}
 export function Barre({ valeur }: { valeur: number }) {
   return <div className="barre" aria-hidden="true"><i style={{ width: `${Math.min(100, Math.max(0, valeur * 100))}%` }} /></div>
 }

@@ -9,6 +9,8 @@ export async function exporter(): Promise<Sauvegarde> {
   const donnees = {} as Sauvegarde['donnees']
   await db.transaction('r', db.tables, async () => {
     for (const t of TABLES) donnees[t] = await db.table(t).toArray()
+    // La clé des notifications est propre à cet appareil : elle ne voyage pas.
+    donnees.reglages = donnees.reglages.filter((r) => r.cle !== 'rappels')
   })
   return { app: 'langues', version: 1, date: new Date().toISOString(), donnees }
 }
@@ -27,7 +29,7 @@ const valide: Record<Nom, (l: any) => boolean> = {
   reponses: (l) => texte(l.id) && texte(l.question) && texte(l.regle) && typeof l.juste === 'boolean' && nombre(l.ts),
   tests: (l) => texte(l.id) && jourOk(l.jour) && scoreOk(l.L) && scoreOk(l.S) && scoreOk(l.R),
   textes: (l) => texte(l.id) && texte(l.lecon) && nombre(l.ts) && Array.isArray(l.phrases) && l.phrases.every(texte),
-  reglages: (l) => texte(l.cle) && (l.cle !== 'dateToefl' || jourOk(l.valeur)) && (l.cle !== 'creneaux' || creneauxValides(l.valeur)) && (l.cle !== 'theme' || l.valeur === 'clair' || l.valeur === 'sombre'),
+  reglages: (l) => texte(l.cle) && (!['controles', 'testsCourts', 'leconsAcquises', 'blocsAnglais', 'donnes-en', 'donnes-es'].includes(l.cle) || Array.isArray(l.valeur)) && (l.cle !== 'dateToefl' || jourOk(l.valeur)) && (l.cle !== 'creneaux' || creneauxValides(l.valeur)) && (l.cle !== 'theme' || l.valeur === 'clair' || l.valeur === 'sombre'),
 }
 
 /** Vérifie tout avant de toucher aux données : un fichier abîmé ne doit rien effacer. */
@@ -44,9 +46,11 @@ export function verifier(brut: string): Sauvegarde {
 
 export async function restaurer(s: Sauvegarde) {
   await db.transaction('rw', db.tables, async () => {
+    const rappels = await db.reglages.get('rappels')
     for (const t of TABLES) {
       await db.table(t).clear()
-      await db.table(t).bulkAdd(s.donnees[t])
+      await db.table(t).bulkAdd(s.donnees[t].filter((l) => l.cle !== 'rappels'))
     }
+    if (rappels) await db.reglages.put(rappels)
   })
 }

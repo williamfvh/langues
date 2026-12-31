@@ -1,0 +1,137 @@
+# français | mot attendu | phrase avec ___ | autres réponses acceptées, séparées par ;
+le rendez-vous (médecin, coiffeur)|cita|Tengo ___ con el médico a las cinco.|
+l'ordonnance|la receta|El médico me dio ___ para la farmacia.|una receta
+la douleur|dolor|Tengo un ___ muy fuerte en la espalda.|
+la toux|tos|Tengo fiebre y mucha ___.|
+se sentir mal|sentirse mal|Si vuelve a ___, tiene que ir al médico.|encontrarse mal
+ça ne vaut pas le coup (expression)|la pena|No vale ___ esperar tanto.|
+guérir, se remettre|recuperarse|Mi padre necesita dos semanas para ___.|curarse;reponerse
+le billet (de train)|el billete|No encuentro ___ de tren.|mi billete;el boleto
+le quai (de gare)|el andén|El tren sale desde ___ número tres.|
+le vol (avion)|el vuelo|___ a Madrid dura dos horas.|
+l'aller-retour|ida y vuelta|Quiero un billete de ___, por favor.|
+être sur le point de (expression)|punto|Estoy a ___ de salir de casa.|
+réserver|reservar|Quiero ___ una mesa para cuatro.|
+le séjour|la estancia|Durante ___ en Sevilla, visitamos el Alcázar.|nuestra estancia
+le carrefour|cruce|Gira a la derecha en el próximo ___.|
+tout droit|todo recto|Sigue ___ hasta la plaza.|recto;derecho;todo derecho
+le feu (de circulation)|el semáforo|Para el coche, ___ está rojo.|
+en avoir marre (expression)|harto|Juan está ___ de este ruido.|
+le trottoir|la acera|No aparques en ___, es para los peatones.|
+se perdre|perderme|Llevo un mapa para no ___.|
+le quartier|barrio|Vivo en un ___ tranquilo de Lyon.|
+le bruit|ruido|No puedo dormir con tanto ___.|
+l'étage|piso|Vivo en el tercer ___, sin ascensor.|
+jeter un coup d'œil (expression)|un vistazo|Voy a echar ___ a tu texto.|
+l'ascenseur|el ascensor|___ no funciona, sube por la escalera.|
+le propriétaire (d'un logement)|el dueño|___ del piso quiere subir el alquiler.|el propietario
+déménager|mudarme|Este mes dejo mi piso: voy a ___ a otro barrio.|cambiarme
+le frigo|la nevera|La leche está en ___.|el frigorífico;el frigo
+allumer (la lumière)|encender|No veo nada, voy a ___ la luz.|prender
+avoir envie de (expression)|ganas|Tengo ___ de ver el mar.|
+éteindre (la lumière)|apagar|Al salir, hay que ___ la luz.|
+casser|romper|Ten cuidado, vas a ___ el vaso.|
+réparer|arreglar|Voy a ___ la bici, tiene una rueda rota.|reparar
+le CV|el currículum|Envié ___ y una carta a la empresa.|mi currículum;el CV;mi CV;el currículo
+le stage|las prácticas|Empiezo ___ en junio, en una empresa.|mis prácticas;unas prácticas
+ça m'est égal (expression)|igual|Me da ___ ir al cine o al teatro.|lo mismo
+le collègue|compañero|Mi ___ de trabajo se llama Andrés.|colega
+la réunion|la reunión|___ empieza a las nueve en la sala dos.|
+le salaire|el sueldo|Me gusta el trabajo, pero ___ es bajo.|el salario
+embaucher|contratar|La empresa quiere ___ a dos ingenieros.|
+postuler, demander (un emploi)|solicitar|Voy a ___ un puesto en Bilbao.|pedir
+coûter les yeux de la tête (expression)|un ojo de la cara|Ese piso cuesta ___.|
+l'horaire|el horario|Mi jefe me cambia ___ cada semana.|
+le chômage|el paro|Desde que perdió el trabajo, está en ___.|el desempleo;paro
+l'expérience|experiencia|Buscan a alguien con ___ en ventas.|
+réussir (un examen)|aprobar|Tengo que estudiar para ___ el examen.|
+rater (un examen)|suspender|Si no estudias, vas a ___ el examen.|
+poser un lapin (expression)|plantón|Quedamos a las ocho y me dio ___.|
+les devoirs|los deberes|Primero hago ___ y después salgo.|mis deberes;la tarea
+le cours, la matière|asignatura|La física es mi ___ preferida.|materia
+la note (résultat)|nota|He sacado una buena ___ en matemáticas.|calificación
+l'inscription|la matrícula|Hay que pagar ___ antes de septiembre.|la inscripción
+résoudre|resolver|No consigo ___ este problema.|solucionar
+trouver quelqu'un sympathique (expression)|cae|Tu primo me ___ muy bien.|
+essayer de|intentar|Voy a ___ llegar pronto.|tratar de
+réussir à, arriver à|lograr|Con paciencia, vas a ___ hablar bien.|conseguir
+oublier de (+ infinitif)|olvidarte de|No puedes ___ llamar a tu madre. (tú)|
+se souvenir de|acordarme de|No puedo ___ su nombre. (yo)|recordar
+se rendre compte de|darse cuenta de|Tiene que ___ su error.|
+quelqu'un me manque (expression)|de menos|Echo ___ a mi familia.|
+faire semblant de|fingir|El niño va a ___ que duerme.|
+la honte|vergüenza|Me da ___ hablar en público.|
+la bonne humeur|buen humor|Hoy hace sol y estoy de ___.|
+inquiet|preocupado|Estoy ___ por el examen.|preocupada
+déçu|decepcionado|Perdimos el partido y estoy muy ___.|decepcionada
+sortir manger des tapas (expression)|de tapas|El viernes vamos ___ por el centro.|
+surpris|sorprendido|Me quedé ___ con la noticia.|sorprendida
+fier|orgulloso|Mi padre está ___ de mí.|
+gênant, ennuyeux (qui dérange)|molesto|Ese ruido es muy ___.|
+rire|reír|Esta película me hace ___ mucho.|
+pleurer|llorar|El bebé empezó a ___ a las tres.|
+donner un coup de main (expression)|una mano|¿Me echas ___ con las cajas?|
+se disputer|discutir|No quiero ___ contigo por dinero.|pelear;pelearme
+s'entendre bien|llevarse bien|Los dos hermanos tienen que ___.|
+tomber amoureux|enamorarse|Es fácil ___ de esta ciudad.|
+rencontrer, faire la connaissance de|conocer|Me gustaría ___ a tu familia.|
+inviter|invitar|Voy a ___ a mis amigos a cenar.|
+être dans la lune (expression)|en las nubes|En clase siempre está ___.|
+remercier|dar las gracias|Quiero ___ a mi profesora por su ayuda.|agradecer
+s'excuser|pedir perdón|Llegaste tarde, tienes que ___.|disculparte;pedir disculpas
+le mariage (la fête)|la boda|El sábado voy a ___ de mi primo.|
+l'addition (restaurant)|la cuenta|Camarero, ¿me trae ___, por favor?|
+le pourboire|propina|Dejamos dos euros de ___ al camarero.|
+savoir par cœur (expression)|de memoria|Me sé su número ___.|
+goûter (un plat)|probar|¿Quieres ___ la paella?|
+salé|salado|Este plato está demasiado ___.|
+épicé|picante|No me gusta la comida ___.|
+la recette (cuisine)|la receta|Mi abuela me dio ___ de la tortilla.|su receta
+le petit-déjeuner|el desayuno|Tomo ___ a las siete.|
+être pressé (expression)|prisa|No puedo hablar ahora, tengo ___.|
+la viande|carne|No como ___, soy vegetariano.|
+la cuillère|la cuchara|Para la sopa necesito ___.|una cuchara
+la pointure, la taille (vêtement)|talla|Busco una camisa de ___ mediana.|
+essayer (un vêtement)|probarme|Quiero ___ estos pantalones.|
+rembourser|devolver|Me tienen que ___ el dinero.|reembolsar
+il était temps ! (expression)|hora|¡Ya era ___! Por fin llega el tren.|
+la file d'attente|cola|Hay que hacer ___ para entrar al museo.|fila
+en espèces|en efectivo|¿Pagas con tarjeta o ___?|
+les soldes|las rebajas|En enero empiezan ___ en las tiendas.|
+gratuit|gratis|Los domingos el museo es ___.|gratuito
+économiser (de l'argent)|ahorrar|Quiero ___ para viajar en verano.|
+c'est du gâteau (expression)|pan comido|El examen fue ___.|
+dépenser|gastar|No quiero ___ tanto dinero.|
+emprunter, demander à prêter|pedir prestado|Voy a ___ un libro a Luis.|
+prêter|prestar|¿Me puedes ___ tu bici?|dejar
+l'orage|la tormenta|Anoche ___ rompió un árbol.|
+le nuage|nubes|Hoy no hay ___ en el cielo.|ninguna nube
+en un clin d'œil (expression)|en un abrir y cerrar de ojos|Terminó el trabajo ___.|
+la météo, les prévisions|el pronóstico|Según ___, mañana llueve.|el tiempo;la previsión
+la forêt|el bosque|Paseamos por ___ entre los árboles.|un bosque
+la montagne|la montaña|En invierno esquío en ___.|
+le lever du soleil|el amanecer|Nos levantamos a las seis para ver ___.|la salida del sol
+la poubelle (l'objet)|el cubo de basura|Tira el papel en ___.|la basura;la papelera
+tout à coup (expression)|de repente|Estábamos cenando y ___ se fue la luz.|
+en revanche, par contre|en cambio|Yo soy tímido; mi hermano, ___, habla con todos.|por el contrario
+cependant|sin embargo|Estudié mucho; ___, suspendí el examen.|no obstante
+c'est-à-dire|es decir|Vuelve el lunes, ___, en tres días.|o sea
+par exemple|por ejemplo|Me gusta la fruta, ___, las manzanas.|
+surtout|sobre todo|Me gusta España, ___ por su comida.|especialmente
+d'abord|primero|___ corta la cebolla y luego el ajo.|en primer lugar
+au lieu de|en vez de|Voy a pie ___ tomar el autobús.|en lugar de
+grâce à|gracias a|Encontré trabajo ___ mi profesora.|
+à cause de (cause négative)|por culpa de|Perdimos el tren ___ la lluvia.|a causa de;por
+dès que|en cuanto|Te llamo ___ llegue a casa.|tan pronto como
+jusqu'à|hasta|Trabajo de nueve ___ cinco.|a
+depuis (+ date)|desde|Vivo aquí ___ 2020.|
+il y a (+ durée)|hace|Llegué a Lyon ___ tres años.|
+la moitié|la mitad|Ya he leído ___ del libro.|
+au moins|al menos|Duermo ___ siete horas.|por lo menos
+à peine, presque pas|apenas|Hablaba tan bajo que ___ lo oía.|casi no
+d'habitude|normalmente|___ ceno a las ocho, pero hoy a las diez.|por lo general;de costumbre
+tout de suite|enseguida|Espera un momento, vuelvo ___.|ahora mismo;en seguida
+encore une fois|otra vez|No he entendido, ¿puedes repetirlo ___?|una vez más;de nuevo
+n'importe qui|cualquiera|Es muy fácil: ___ puede hacerlo.|cualquier persona
+s'habituer à|acostumbrarme a|Me cuesta ___ madrugar. (yo)|
+se plaindre de|quejarse de|Siempre tiene que ___ todo.|

@@ -1,14 +1,17 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef, useState } from 'react'
+import { Etude, Pied, Suite } from '../lib/exo'
+import { Traduire, TRADUCTIONS } from '../lib/traduire'
+import { Trous } from '../lib/trous'
 import { db, ecrire, lire, nouvelId } from '../lib/db'
 import { Escale, etape, Heros, Postale, SCENES } from '../lib/affiche'
 import { ajouterCartes, echapper } from '../lib/cartes'
 import { Ecouter } from '../lib/ecouter'
-import { comparer, consigne, consigneTexte, LECONS, SEUIL, type Lecon } from '../lib/espagnol'
+import { consigne, consigneTexte, LECONS, SEUIL, type Lecon } from '../lib/espagnol'
 import { useSuivi } from '../lib/journal'
 import { melanger, NOM_ES, prochaineEs, SEANCES_ES, SUITES, trousLecon, type SeanceEs, type TrouSuivi, type TypeEs } from '../lib/parcours'
 import { Qcm } from '../lib/qcm'
-import { Entete } from '../lib/ui'
+import { Bascule, Entete } from '../lib/ui'
 import { dire, taire } from '../lib/voix'
 
 const LIENS = [
@@ -33,27 +36,32 @@ export function Espagnol() {
     <>
       <Heros langue="es" n={ici} titre={suivante ? suivante.lecon.titre : 'Programme terminé'} sur={`Espagnol, ${faites.length} ${faites.length > 1 ? 'séances' : 'séance'} sur ${SEANCES_ES.length}`} />
       <div className="feuille">
+      <Bascule langue="es" />
       <div>
         <p className="chapeau">{suivante ? `${NOM_ES[suivante.type]}. ${DETAIL[suivante.type]} Environ 20 min.` : 'Reprends la séance de ton choix ci-dessous.'}</p>
         {suivante && <a className="bouton principal" href="#/espagnol/seance">Commencer</a>}
       </div>
       <section>
         <h2>Ton voyage</h2>
-        {SCENES.es.map((sc, e) => <div className="escale" key={sc.lieu}>
-          <Escale langue="es" n={e} loin={e > ici} />
-          <ol className="trajet">{LECONS.map((l, i) => etape('es', i) === e && (
-          <li key={l.id} className={SEANCES_ES.every((s) => s.lecon !== l || faites.includes(s.id)) ? 'fait' : l === suivante?.lecon ? 'suite' : ''}>
-            <span>{l.titre}</span>
-            <div className="trois">{SEANCES_ES.filter((s) => s.lecon === l).map((s) => (
-              <a key={s.id} className={faites.includes(s.id) ? 'fait' : s === suivante ? 'suite' : ''} href={`#/espagnol/seance/${s.id}`}>{NOM_ES[s.type]}</a>
-            ))}</div>
-          </li>
-        ))}</ol></div>)}
+        {SCENES.es.map((sc, e) => {
+          const lecons = LECONS.filter((_, i) => etape('es', i) === e), n = SEANCES_ES.filter((x) => lecons.includes(x.lecon) && faites.includes(x.id)).length
+          return <details className="escale" key={sc.lieu} open={e === ici}>
+            <summary><Escale langue="es" n={e} loin={e > ici} detail={`Niveau visé ${e < 2 ? 'A2' : 'B1'}, ${n === lecons.length * 3 ? 'terminé' : `${n} sur ${lecons.length * 3}`}`} /></summary>
+            <ol className="trajet">{lecons.map((l) => {
+              const x = SEANCES_ES.filter((q) => q.lecon === l), k = x.filter((q) => faites.includes(q.id)).length, actuelle = l === suivante?.lecon
+              return <li key={l.id} className={k === 3 ? 'fait' : actuelle ? 'suite' : ''}>
+                <details className="lecon-ligne" open={actuelle}><summary><span>{l.titre}</span><small className="points" role="img" aria-label={`${k} sur 3`}>{x.map((q) => <i key={q.id} className={faites.includes(q.id) ? 'plein' : ''} />)}</small></summary>
+                  <div className="trois">{x.map((q) => <a key={q.id} className={faites.includes(q.id) ? 'fait' : q === suivante ? 'suite' : ''} href={`#/espagnol/seance/${q.id}`}>{NOM_ES[q.type]}</a>)}</div>
+                </details></li>
+            })}</ol>
+          </details>
+        })}
       </section>
       <section>
-        <h2>Écouter plus, sans effort</h2>
+        <details className="plus"><summary><h2>Écouter plus, sans effort</h2></summary>
         <p className="doux">Dans le bus ou en cuisine. Vise ce que tu comprends presque en entier.</p>
         {LIENS.map(([nom, url]) => <div className="ligne" key={url}><a href={url} target="_blank" rel="noreferrer">{nom}</a></div>)}
+        </details>
       </section>
       </div>
     </>
@@ -74,7 +82,7 @@ export function SeanceEspagnol({ id }: { id?: string }) {
 }
 
 function Fin({ lecon, children }: { lecon: Lecon; children: React.ReactNode }) {
-  return <><Postale langue="es" n={etape('es', LECONS.indexOf(lecon))} titre="Séance terminée">{children}</Postale><p style={{ marginTop: 16 }}><a href="#/">Retour à l'accueil</a></p></>
+  return <><Postale langue="es" n={etape('es', LECONS.indexOf(lecon))} titre="Séance terminée">{children}</Postale><div className="apres"><Suite /></div></>
 }
 
 function SeanceEcoute({ s }: { s: SeanceEs }) {
@@ -85,43 +93,37 @@ function SeanceEcoute({ s }: { s: SeanceEs }) {
   const suivre = useSuivi('es', 'espagnol')
   const aller = (e: typeof etape) => { setEtape(e); scrollTo(0, 0) }
   const lignes = x.texte.map((texte) => ({ texte }))
-  return (
-    <>
-      <Entete titre={x.titre} droite={etape !== 'fin' && <a href="#/espagnol">Arrêter</a>} />
-      {etape === 'ecoute' && <>
-        <p>Écoute sans lire, deux fois au plus, puis réponds.</p>
-        <Ecouter langue="es" max={2} vitesse={0.85} lignes={lignes} />
-        <Qcm langue="es" items={x.questions.map((q, i) => ({ id: `es:${s.lecon.id}:q${i}`, regle: 'es-comprension', question: q.q, choix: q.choix }))} fini={(n) => { setComp(n); aller('texte') }} />
-      </>}
-      {etape === 'texte' && <div className="bloc">
-        <h2>Lis, écoute, répète</h2>
-        <p className="doux">Touche une phrase pour l'entendre, puis dis-la à voix haute.</p>
-        <Ecouter langue="es" vitesse={0.95} texte="Tout écouter" lignes={lignes} />
-        <div lang="es">{x.texte.map((t) => <button className="phrase" key={t} onClick={() => dire([{ texte: t }], 'es', 0.8)}>{t}</button>)}</div>
-        <button className="principal" style={{ marginTop: 14 }} onClick={() => { taire(); aller('mots') }}>Voir les 10 mots</button>
-      </div>}
-      {etape === 'mots' && <div className="bloc">
-        <h2>Lis-les, puis retrouve-les de mémoire</h2>
-        {x.mots.map(({ fr, es, dico }) => <div className="ligne" key={fr}><strong lang="es">{dico ?? es}</strong><span style={{ textAlign: 'right' }}>{fr}</span></div>)}
-        <button className="principal" style={{ marginTop: 14 }} onClick={() => aller('trous')}>Je les retrouve</button>
-      </div>}
-      {etape === 'trous' && <Trous liste={x.mots.map(({ fr, es, phrase, dico, indice, autres = [] }, i) => ({ cle: `es:${s.lecon.id}:m${i}`, regle: 'es-vocabulaire', trou: { phrase, reponses: [es, ...autres], explication: `${fr} = ${dico ?? es}` }, aide: indice ?? fr }))} bouton="Terminer" fini={async (n) => {
-        const r = await ajouterCartes('es', x.mots.map(({ fr, es, phrase, dico, indice }) => ({ recto: `${echapper(indice ?? fr)}<br><i>${echapper(phrase)}</i>`, verso: echapper(es), note: dico ? echapper(dico) : '' })))
-        await marquer(s.id)
-        await suivre(`${x.titre} : compréhension ${comp}/${x.questions.length}, mots ${n}/${x.mots.length}`)
-        setBilan(`Compréhension ${comp} sur ${x.questions.length}, mots ${n} sur ${x.mots.length}. ${r.ajoutees ? `${r.ajoutees} mots ajoutés à tes cartes : tu les reverras au bon moment.` : ''}`)
-        aller('fin')
-      }} />}
-      {etape === 'fin' && <Fin lecon={s.lecon}><p>{bilan}</p></Fin>}
-    </>
+  const quitter = '#/espagnol'
+  if (etape === 'ecoute') return <Qcm titre="Écoute sans lire, puis réponds" quitter={quitter} langue="es" haut={<div className="haut-ecoute"><Ecouter langue="es" max={2} vitesse={0.85} texte="Écouter" lignes={lignes} /></div>}
+    items={x.questions.map((q, i) => ({ id: `es:${s.lecon.id}:q${i}`, regle: 'es-comprension', question: q.q, choix: q.choix }))} fini={(n) => { setComp(n); aller('texte') }} />
+  if (etape === 'texte') return (
+    <Etude titre={x.titre} valeur={0.4} quitter={quitter}><div className="exo"><div className="exo-corps">
+      <p className="doux">Touche une phrase pour l'entendre, puis dis-la à voix haute.</p>
+      <Ecouter langue="es" vitesse={0.95} texte="Tout écouter" lignes={lignes} />
+      <div lang="es">{x.texte.map((t) => <button className="phrase" key={t} onClick={() => dire([{ texte: t }], 'es', 0.8)}>{t}</button>)}</div>
+    </div><Pied action="Voir les 10 mots" suite={() => { taire(); aller('mots') }} /></div></Etude>
   )
+  if (etape === 'mots') return (
+    <Etude titre="Lis ces 10 mots, tu vas les retrouver de mémoire" valeur={0.6} quitter={quitter}><div className="exo"><div className="exo-corps">
+      {x.mots.map(({ fr, es, dico }) => <button className="mot" key={fr} onClick={() => dire([{ texte: dico ?? es }], 'es', 0.85)}><strong lang="es">{dico ?? es}</strong><span>{fr}</span></button>)}
+    </div><Pied action="Je les retrouve" suite={() => aller('trous')} /></div></Etude>
+  )
+  if (etape === 'trous') return <Trous titre="Retrouve le mot" quitter={quitter} liste={x.mots.map(({ fr, es, phrase, dico, indice, autres = [] }, i) => ({ cle: `es:${s.lecon.id}:m${i}`, regle: 'es-vocabulaire', trou: { phrase, reponses: [es, ...autres], explication: `${fr} = ${dico ?? es}` }, aide: indice ?? fr }))} fini={async (n) => {
+    const r = await ajouterCartes('es', x.mots.map(({ fr, es, phrase, dico, indice }) => ({ recto: `${echapper(indice ?? fr)}<br><i>${echapper(phrase)}</i>`, verso: echapper(es), note: dico ? echapper(dico) : '' })))
+    await marquer(s.id)
+    await suivre(`${x.titre} : compréhension ${comp}/${x.questions.length}, mots ${n}/${x.mots.length}`)
+    setBilan(`Compréhension ${comp} sur ${x.questions.length}, mots ${n} sur ${x.mots.length}.${r.ajoutees ? ` ${r.ajoutees} mots rejoignent tes cartes.` : ''}`)
+    aller('fin')
+  }} />
+  return <Fin lecon={s.lecon}><p>{bilan}</p></Fin>
 }
 
 function SeanceMelange({ s }: { s: SeanceEs }) {
   const x = SUITES[s.lecon.id]
-  const [etape, setEtape] = useState<'trous' | 'oral' | 'ecrit' | 'fin'>('trous')
+  const [etape, setEtape] = useState<'trous' | 'traduire' | 'oral' | 'ecrit' | 'fin'>('trous')
   const [liste, setListe] = useState<TrouSuivi[]>([])
   const [justes, setJustes] = useState(0)
+  const [traduites, setTraduites] = useState(0)
   const [texte, setTexte] = useState('')
   const suivre = useSuivi('es', 'espagnol')
   const aller = (e: typeof etape) => { setEtape(e); scrollTo(0, 0) }
@@ -129,35 +131,34 @@ function SeanceMelange({ s }: { s: SeanceEs }) {
     db.reponses.toArray().then((r) => setListe(melanger(s.lecon, r)))
     lire<Brouillon | null>('brouillon', null).then((b) => { if (b?.lecon === s.id) setTexte(b.phrases[0] ?? '') })
   }, [])
-  return (
-    <>
-      <Entete titre="Mélange et oral" droite={etape !== 'fin' && <a href="#/espagnol">Arrêter</a>} />
-      {etape === 'trous' && liste.length > 0 && <Trous liste={liste} bouton="Passer à l'oral" fini={(n) => { setJustes(n); suivre(`Mélange : ${n}/${liste.length}`); aller('oral') }} />}
-      {etape === 'oral' && <div className="bloc">
-        <h2>Parle 2 minutes, à voix haute</h2>
-        <p>{x.oral}</p>
-        <p className="doux">Prépare-toi 1 min sans écrire de phrases. Parle, puis recommence la même chose plus vite. Un mot te manque ? Contourne-le, sans t'arrêter.</p>
-        <Chrono />
-        <button className="principal" onClick={() => aller('ecrit')}>C'est dit</button>
-      </div>}
-      {etape === 'ecrit' && <>
-        <p>Écris maintenant ce que tu viens de dire, en 5 à 8 phrases.</p>
-        <label>{x.oral}<textarea lang="es" rows={9} spellCheck={false} value={texte} onChange={(e) => { setTexte(e.target.value); ecrire('brouillon', { lecon: s.id, phrases: [e.target.value] } satisfies Brouillon) }} /></label>
-        <button className="principal" disabled={!texte.trim()} onClick={async () => {
-          await db.textes.add({ id: nouvelId(), lecon: s.id, ts: Date.now(), phrases: [texte] })
-          await db.reglages.delete('brouillon')
-          await marquer(s.id)
-          await suivre(`Mélange ${justes}/${liste.length}, oral et texte`)
-          aller('fin')
-        }}>Terminer la séance</button>
-      </>}
-      {etape === 'fin' && <Fin lecon={s.lecon}>
-        <p>{justes} sur {liste.length} aux phrases mélangées. Celles que tu as ratées reviendront en premier.</p>
-        <p>Fais corriger ton texte : copie-le, puis colle-le dans Claude.</p>
-        <Copier texte={consigneTexte(s.lecon, x.oral, texte)} />
-      </Fin>}
-    </>
+  const quitter = '#/espagnol'
+  if (etape === 'trous') return liste.length ? <Trous titre="Complète la phrase" quitter={quitter} liste={liste} fini={(n) => { setJustes(n); suivre(`Mélange : ${n}/${liste.length}`); aller('traduire') }} /> : null
+  if (etape === 'traduire') return <Traduire quitter={quitter} base={0.42} liste={TRADUCTIONS.filter((t) => t.lecon === s.lecon.id)} fini={(n) => { setTraduites(n); aller('oral') }} />
+  if (etape === 'oral') return (
+    <Etude titre="Parle 2 minutes, à voix haute" valeur={0.6} quitter={quitter}><div className="exo"><div className="exo-corps">
+      <p className="enonce">{x.oral}</p>
+      <Chrono />
+      <p className="doux">Prépare-toi 1 min sans écrire de phrases. Parle, puis recommence plus vite. Un mot te manque ? Contourne-le, sans t'arrêter.</p>
+    </div><Pied action="C'est dit" suite={() => aller('ecrit')} /></div></Etude>
   )
+  if (etape === 'ecrit') return (
+    <Etude titre="Écris ce que tu viens de dire" valeur={0.8} quitter={quitter}><form className="exo" onSubmit={async (e) => {
+      e.preventDefault()
+      await db.textes.add({ id: nouvelId(), lecon: s.id, ts: Date.now(), phrases: [texte] })
+      await db.reglages.delete('brouillon')
+      await marquer(s.id)
+      await suivre(`Mélange ${justes}/${liste.length}, oral et texte`)
+      aller('fin')
+    }}><div className="exo-corps">
+      <label>{x.oral} En 5 à 8 phrases.<textarea lang="es" rows={9} spellCheck={false} value={texte} onChange={(e) => { setTexte(e.target.value); ecrire('brouillon', { lecon: s.id, phrases: [e.target.value] } satisfies Brouillon) }} /></label>
+      <p className="doux">Ton texte est gardé si tu quittes.</p>
+    </div><Pied action="Terminer la séance" desactive={!texte.trim()} /></form></Etude>
+  )
+  return <Fin lecon={s.lecon}>
+    <p>{justes} sur {liste.length} aux phrases mélangées, {traduites} sur 3 en traduction. Les ratées reviendront en premier.</p>
+    <p>Fais corriger ton texte : copie-le, puis colle-le dans Claude.</p>
+    <Copier texte={consigneTexte(s.lecon, x.oral, texte)} />
+  </Fin>
 }
 
 function Chrono() {
@@ -205,93 +206,36 @@ function Seance({ lecon, brouillon }: { lecon: Lecon; brouillon: string[] }) {
     await suivre(`${lecon.titre} : ${justes}/${lecon.trous.length} et 5 phrases`)
     aller('fin')
   }
-  return (
-    <>
-      <Entete titre={lecon.titre} droite={etape !== 'fin' && <a href="#/espagnol">Arrêter</a>} />
-      {etape === 'cours' && (
-        <div className="bloc lecon">
-          <ul>{lecon.explication.map((e) => <li key={e}>{e}</li>)}</ul>
-          <button className="principal" onClick={() => aller('trous')}>Passer aux phrases à trous</button>
-        </div>
-      )}
-      {etape === 'trous' && <Trous liste={trousLecon(lecon)} bouton="Passer à l'écriture" fini={(n) => {
-        setJustes(n)
-        // La séance compte dès ce moment, même sans les phrases.
-        suivre(`${lecon.titre} : ${n}/${lecon.trous.length}`)
-        aller('ecrire')
-      }} />}
-      {etape === 'ecrire' && (
-        <>
-          <p>Trous : <strong className="nb">{justes} sur {lecon.trous.length}</strong>. Maintenant, écris 5 phrases en espagnol.</p>
-          {lecon.ecrire.map((c, i) => (
-            <label key={c}>{i + 1}. {c}
-              <textarea lang="es" spellCheck={false} value={phrases[i]} onChange={(e) => {
-                const p = phrases.map((x, k) => (k === i ? e.target.value : x))
-                setPhrases(p); ecrire('brouillon', { lecon: lecon.id, phrases: p } satisfies Brouillon)
-              }} />
-            </label>
-          ))}
-          <button className="principal" disabled={phrases.some((p) => !p.trim())} onClick={terminer}>Terminer la séance</button>
-          <p className="doux" style={{ marginTop: 10 }}>Ton texte est gardé si tu quittes.</p>
-        </>
-      )}
-      {etape === 'fin' && (
-        <Fin lecon={lecon}>
-            <p>{acquis ? 'Bien. La prochaine séance fait écouter et lire ce point, puis il reviendra dans les mélanges.' : `${justes} sur ${lecon.trous.length} aux trous : ce point revient à la prochaine séance.`}</p>
-            <p>Fais corriger tes phrases : copie le texte, puis colle-le dans Claude.</p>
-            <Copier texte={consigne(lecon, phrases)} />
-        </Fin>
-      )}
-    </>
+  const quitter = '#/espagnol'
+  if (etape === 'cours') return (
+    <Etude titre={lecon.titre} valeur={0} quitter={quitter}><div className="exo"><div className="exo-corps lecon"><ul>{lecon.explication.map((e) => <li key={e}>{e}</li>)}</ul></div>
+      <Pied action="J'ai lu, je m'entraîne" suite={() => aller('trous')} /></div></Etude>
   )
-}
-
-function Trous({ liste, bouton, fini }: { liste: (TrouSuivi & { aide?: string })[]; bouton: string; fini: (justes: number) => void }) {
-  const [i, setI] = useState(0)
-  const [saisie, setSaisie] = useState('')
-  const [verdict, setVerdict] = useState<ReturnType<typeof comparer> | null>(null)
-  const [justes, setJustes] = useState(0)
-  const champ = useRef<HTMLInputElement>(null)
-  const { trou: t, cle, regle, aide } = liste[i]
-  function valider() {
-    if (verdict) {
-      if (i + 1 === liste.length) return fini(justes)
-      setI(i + 1); setSaisie(''); setVerdict(null); champ.current?.focus()
-      return
-    }
-    if (!saisie.trim()) return
-    const v = comparer(saisie, t.reponses)
-    setVerdict(v)
-    db.reponses.add({ id: nouvelId(), question: cle, regle, juste: v === 'juste', ms: 0, ts: Date.now() })
-    if (v === 'juste') setJustes(justes + 1)
-  }
+  if (etape === 'trous') return <Trous titre="Complète la phrase" quitter={quitter} liste={trousLecon(lecon)} fini={(n) => {
+    setJustes(n)
+    // La séance compte dès ce moment, même sans les phrases.
+    suivre(`${lecon.titre} : ${n}/${lecon.trous.length}`)
+    aller('ecrire')
+  }} />
+  if (etape === 'ecrire') return (
+    <Etude titre="À toi : 5 phrases en espagnol" valeur={0.7} quitter={quitter}><form className="exo" onSubmit={(e) => { e.preventDefault(); terminer() }}><div className="exo-corps">
+      {lecon.ecrire.map((c, i) => (
+        <label key={c}>{i + 1}. {c}
+          <textarea lang="es" spellCheck={false} value={phrases[i]} onChange={(e) => {
+            const p = phrases.map((x, k) => (k === i ? e.target.value : x))
+            setPhrases(p); ecrire('brouillon', { lecon: lecon.id, phrases: p } satisfies Brouillon)
+          }} />
+        </label>
+      ))}
+      <p className="doux">Ton texte est gardé si tu quittes.</p>
+    </div><Pied action="Terminer la séance" desactive={phrases.some((p) => !p.trim())} /></form></Etude>
+  )
   return (
-    <form className="bloc" onSubmit={(e) => { e.preventDefault(); valider() }}>
-      <p className="doux nb">Phrase {i + 1} sur {liste.length}</p>
-      {aide && <p><strong>{aide}</strong></p>}
-      <p lang="es" style={{ fontSize: '1.2rem' }}>{t.phrase}</p>
-      <label>Ta réponse
-        <input ref={champ} lang="es" value={saisie} readOnly={!!verdict} autoCapitalize="none" autoCorrect="off" autoComplete="off" spellCheck={false} onChange={(e) => setSaisie(e.target.value)} />
-      </label>
-      {!verdict && (
-        <div className="accents">{[...'áéíóúñ'].map((c) => (
-          <button type="button" key={c} onClick={() => {
-            const el = champ.current!, d = el.selectionStart ?? saisie.length, f = el.selectionEnd ?? d
-            setSaisie(saisie.slice(0, d) + c + saisie.slice(f))
-            requestAnimationFrame(() => { el.focus(); el.setSelectionRange(d + 1, d + 1) })
-          }}>{c}</button>
-        ))}</div>
-      )}
-      <div role="status">{verdict && (
-        <>
-          <p className={verdict === 'juste' ? 'bon' : 'mauvais'}><strong>
-            {verdict === 'juste' ? 'Juste' : verdict === 'accent' ? `Presque : l'accent compte. ${t.reponses[0]}` : `Réponse : ${t.reponses[0]}`}
-          </strong></p>
-          <p>{t.explication}</p>
-        </>
-      )}</div>
-      <button className="principal" disabled={!saisie.trim()}>{!verdict ? 'Valider' : i + 1 < liste.length ? 'Phrase suivante' : bouton}</button>
-    </form>
+    <Fin lecon={lecon}>
+      <p>{acquis ? 'Ce point est acquis pour aujourd’hui. La prochaine séance te le fait écouter et lire.' : `${justes} sur ${lecon.trous.length} aux trous : ce point revient à la prochaine séance.`}</p>
+      <p>Fais corriger tes phrases : copie le texte, puis colle-le dans Claude.</p>
+      <Copier texte={consigne(lecon, phrases)} />
+    </Fin>
   )
 }
 
@@ -300,7 +244,7 @@ function Copier({ texte }: { texte: string }) {
   const zone = useRef<HTMLTextAreaElement>(null)
   return (
     <>
-      <button className="principal" onClick={async () => {
+      <button style={{ width: '100%' }} onClick={async () => {
         try { await navigator.clipboard.writeText(texte); setEtat('Copié. Colle-le dans Claude.') } catch {
           // Hors HTTPS, le presse-papiers moderne est bloqué.
           zone.current!.select()

@@ -65,4 +65,4 @@ export function melanger(jusqua: Lecon, reponses: Reponse[], n = 12, hasard = Ma
   while (choix.length < n && piles.some((p) => p.length)) for (const p of piles) if (p.length && choix.length < n) choix.push(p.shift()!)
   return choix.map((t) => ({ t, h: hasard() })).sort((a, b) => a.h - b.h).map((x) => x.t)
 }
-export const titreRegle = (regle: string) => regle === 'es-comprension' ? 'Compréhension' : regle === 'es-vocabulaire' ? 'Vocabulaire' : LECONS.find((l) => `es-${l.id}` === regle)?.titre
+export const titreRegle = (regle: string) => regle === 'es-comprension' ? 'Compréhension' : regle === 'es-vocabulaire' ? 'Vocabulaire' : regle === 'es-traduction' ? 'Traduction' : LECONS.find((l) => `es-${l.id}` === regle)?.titre

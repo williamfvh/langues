@@ -1,9 +1,11 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useState } from 'react'
-import { ecart, lisible } from '../lib/dates'
+import { ajouter, ecart, jour, lisible, lundi } from '../lib/dates'
 import { Affiche, SCENES, useEtapes } from '../lib/affiche'
-import { db, NOM, nouvelId, type Langue, type TestBlanc } from '../lib/db'
-import { DEPART, OBJECTIF, parRegle, SECTIONS, SOMME_VISEE, total, type Section } from '../lib/score'
+import { db, lire, NOM, nouvelId, type Langue, type Reponse, type Seance, type TestBlanc } from '../lib/db'
+import type { MiniTest } from '../lib/journee'
+import type { TestCourt } from './TestBlanc'
+import { DEPART, OBJECTIF, parCompetence, parRegle, SECTIONS, SOMME_VISEE, total, type Section } from '../lib/score'
 import { titreRegle } from '../lib/parcours'
 import { Barre, Entete, useDateToefl, useJour } from '../lib/ui'
 import { REGLES } from '../lib/written'
@@ -21,11 +23,15 @@ export default function Progres({ cible }: { cible?: string }) {
   return (
     <>
       <Entete titre="Progrès" />
-      <Courbe tests={tests} />
-      <Carnet />
-      <section id="tests"><Tests tests={tests} /></section>
-      <section>
-        <h2>Réussite par règle</h2>
+      <Temps seances={seances} />
+      <Competences reponses={reponses} />
+      <Priorites reponses={reponses} />
+      <Memoire />
+      <section><Courbe tests={tests} /></section>
+      <Controles />
+      <Courts />
+      <section><details className="plus" id="tests" open={cible === 'tests' || undefined}><summary><h2>Tests blancs TOEFL</h2></summary><Tests tests={tests} /></details>
+      <details className="plus"><summary><h2>Réussite par règle</h2></summary>
         {!groupes.length && <p className="doux">Fais une première séance pour voir tes taux.</p>}
         {groupes.map((g) => <div key={g.l} data-langue={g.l}>{groupes.length > 1 && <h3>{NOM[g.l]}</h3>}{g.regles.map((r) => (
           <div key={r.regle}>
@@ -34,19 +40,107 @@ export default function Progres({ cible }: { cible?: string }) {
           </div>
         ))}</div>)}
         {groupes.length > 0 && <p className="doux">Sur tes 20 dernières réponses par règle, la plus faible en haut.</p>}
-      </section>
-      <section id="noter"><Noter /></section>
-      <section>
-        <h2>Journal</h2>
+      </details>
+      <details className="plus" id="noter" open={cible === 'noter' || undefined}><summary><h2>Noter une séance hors de l'app</h2></summary><Noter /></details>
+      <details className="plus"><summary><h2>Journal</h2></summary>
         {[...seances].sort((a, b) => b.jour.localeCompare(a.jour) || b.ts - a.ts).map((s) => (
           <div className="ligne" key={s.id}>
             <div>{NOM[s.langue]} : {s.detail}<div className="doux nb">{lisible(s.jour)}{s.minutes ? `, ${s.minutes} min` : ''}</div></div>
             {s.type === 'libre' && s.minutes > 0 && <button className="lien" onClick={() => confirm('Supprimer cette séance du journal ?') && db.seances.delete(s.id)}>Supprimer</button>}
           </div>
         ))}
-      </section>
+      </details></section>
+      <Carnet />
     </>
   )
+}
+
+const heures = (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`)
+
+/** Barres empilées : 8 dernières semaines, ou 7 prochains jours. Toucher une barre donne le détail. */
+function Barres({ donnees, nom, unite, defaut }: { donnees: { cle: string; court: string; long: string; en: number; es: number }[]; nom: string; unite: (n: number) => string; defaut: number }) {
+  const [choisi, setChoisi] = useState(defaut)
+  const max = Math.max(1, ...donnees.map((d) => d.en + d.es)), c = donnees[choisi]
+  return (
+    <div className="graphe">
+      <p role="status" className="nb"><strong>{c.long}</strong> : {c.en + c.es ? `${unite(c.en + c.es)}, dont ${unite(c.es)} d'espagnol et ${unite(c.en)} d'anglais` : 'rien'}</p>
+      <div className="barres" role="group" aria-label={nom}>{donnees.map((d, i) => (
+        <button key={d.cle} aria-pressed={i === choisi} aria-label={`${d.long} : espagnol ${unite(d.es)}, anglais ${unite(d.en)}`} onClick={() => setChoisi(i)} onMouseEnter={() => setChoisi(i)}>
+          <span className="colonne"><i data-langue="en" style={{ height: `${(d.en / max) * 100}%` }} /><i data-langue="es" style={{ height: `${(d.es / max) * 100}%` }} /></span><small>{d.court}</small></button>
+      ))}</div>
+      <p className="legende"><span><i data-langue="es" />Espagnol</span><span><i data-langue="en" />Anglais</span></p>
+    </div>
+  )
+}
+
+function Temps({ seances }: { seances: Seance[] }) {
+  const j = useJour()
+  const semaines = Array.from({ length: 8 }, (_, i) => {
+    const l = ajouter(lundi(j), (i - 7) * 7), x = seances.filter((s) => lundi(s.jour) === l), m = (k: Langue) => x.filter((s) => s.langue === k).reduce((t, s) => t + s.minutes, 0)
+    return { cle: l, court: i === 7 ? 'Auj.' : `${Number(l.slice(8))}/${Number(l.slice(5, 7))}`, long: i === 7 ? 'Cette semaine' : `Semaine du ${lisible(l, true)}`, en: m('en'), es: m('es') }
+  })
+  const tout = seances.reduce((t, s) => t + s.minutes, 0)
+  return <section><h2>Ton temps<small>{heures(tout)} en tout</small></h2>
+    {tout ? <Barres donnees={semaines} nom="Minutes par semaine" unite={heures} defaut={7} /> : <p className="doux">Ta première séance s'affichera ici.</p>}</section>
+}
+
+function Competences({ reponses }: { reponses: Reponse[] }) {
+  const c = parCompetence(reponses)
+  return <section><h2>Tes compétences</h2>
+    <div className="competences">{(['en', 'es'] as Langue[]).map((l) => <div key={l} data-langue={l}><h3>{NOM[l]}</h3>{c.filter((x) => x.langue === l).map((x) => <div className="competence" key={x.id}>
+      <span>{x.nom}</span><strong className="nb">{x.taux === null ? <small>dès 10 réponses</small> : `${Math.round(x.taux * 100)} %`}{!!x.ecart && <small> {x.ecart > 0 ? '+' : '−'}{Math.abs(x.ecart)}</small>}</strong>
+      {x.taux !== null && <Barre valeur={x.taux} />}</div>)}</div>)}</div>
+    <p className="doux">Réponses justes sur les 40 dernières. Le petit chiffre compare aux 40 d'avant.</p></section>
+}
+
+function Courts() {
+  const l = useLiveQuery(() => lire<TestCourt[]>('testsCourts', []))
+  if (!l?.length) return null
+  const pc = ([a, b]: [number, number]) => `${Math.round((a / b) * 100)} %`
+  return <section><h2>Tests blancs courts</h2><table><thead><tr><th>Date</th><th>Listening</th><th>Structure</th><th>Reading</th></tr></thead><tbody>{[...l].reverse().slice(0, 8).map((t, i) => <tr key={i}><td>{lisible(t.jour, true)}</td><td>{pc(t.L)}</td><td>{pc(t.S)}</td><td>{pc(t.R)}</td></tr>)}</tbody></table></section>
+}
+
+/** Les règles les moins sûres, avec de quoi les travailler tout de suite. */
+function Priorites({ reponses }: { reponses: Reponse[] }) {
+  const r = parRegle(reponses).filter((x) => x.sur >= 5), faibles = r.filter((x) => x.taux < 0.85).slice(0, 3), solides = r.filter((x) => x.taux >= 0.85)
+  const nom = (k: string) => REGLES[k] ?? titreRegle(k) ?? k
+  const lien = (k: string) => k.startsWith('es-') ? (['es-comprension', 'es-vocabulaire', 'es-traduction'].includes(k) ? '#/espagnol' : `#/espagnol/seance/${k.slice(3)}`) : ['ecoute', 'expose', 'lecture', 'reduite', 'relative'].includes(k) ? '#/anglais' : `#/anglais/entrainement/10/${k}`
+  return (
+    <section><h2>À travailler d'abord</h2>
+      {!r.length && <p className="doux">Il faut 5 réponses sur une même règle pour juger. Fais encore une séance.</p>}
+      {r.length > 0 && !faibles.length && <p>Rien d'inquiétant : toutes tes règles testées dépassent 85 %.</p>}
+      {faibles.map((x) => <a className="priorite" key={x.regle} href={lien(x.regle)} data-langue={x.regle.startsWith('es-') ? 'es' : 'en'}>
+        <span><b>{nom(x.regle)}</b><small className="nb">{Math.round(x.taux * x.sur)} justes sur tes {x.sur} dernières</small></span><strong className="nb">{Math.round(x.taux * 100)} %</strong></a>)}
+      {solides.length > 0 && <p className="doux" style={{ marginTop: 12 }}>Solide : {solides.map((x) => nom(x.regle).toLowerCase()).join(', ')}.</p>}
+    </section>
+  )
+}
+
+function Memoire() {
+  const j = useJour()
+  const x = useLiveQuery(async () => ({ cartes: await db.cartes.toArray(), rev: await db.revisions.toArray() }))
+  if (!x || !x.cartes.some((c) => c.fsrs.reps)) return null
+  const vues = x.cartes.filter((c) => c.fsrs.reps), ancrees = vues.filter((c) => c.fsrs.stability >= 21).length
+  const r = x.rev.filter((y) => !y.nouvelle && ecart(y.jour, j) <= 30), su = r.filter((y) => y.note > 1).length
+  const jours = Array.from({ length: 7 }, (_, i) => {
+    const d = ajouter(j, i), n = (l: Langue) => vues.filter((c) => { const q = jour(new Date(c.fsrs.dueAt)); return c.langue === l && (i ? q === d : q <= d) }).length
+    return { cle: d, court: i ? lisible(d).slice(0, 3) : 'Auj.', long: i ? lisible(d)[0].toUpperCase() + lisible(d).slice(1) : "Aujourd'hui", en: n('en'), es: n('es') }
+  })
+  return (
+    <section><h2>Ta mémoire</h2>
+      <div className="deux nb"><div><b>{ancrees}</b><small> {ancrees > 1 ? 'cartes ancrées' : 'carte ancrée'} sur {vues.length} vues</small></div>
+        <div>{r.length >= 10 ? <><b>{Math.round((su / r.length) * 100)} %</b><small> retrouvées en 30 jours</small></> : <small>Taux de réussite après 10 révisions</small>}</div></div>
+      <p className="doux">Ancrée : tu devrais encore la savoir dans 3 semaines.</p>
+      <h3>Révisions à venir</h3>
+      <Barres donnees={jours} nom="Cartes à revoir par jour" unite={(n) => `${n} ${n > 1 ? 'cartes' : 'carte'}`} defaut={0} />
+    </section>
+  )
+}
+
+function Controles() {
+  const l = useLiveQuery(() => lire<MiniTest[]>('controles', []))
+  if (!l?.length) return null
+  return <section><h2>Contrôles de la semaine</h2><table><thead><tr><th>Date</th><th>Espagnol</th><th>Anglais</th></tr></thead><tbody>{[...l].reverse().slice(0, 8).map((t) => <tr key={t.jour}><td>{lisible(t.jour, true)}</td><td>{t.es.join(' sur ')}</td><td>{t.en.join(' sur ')}</td></tr>)}</tbody></table></section>
 }
 
 /** Les paysages déjà atteints. Rien à gagner : c'est juste le chemin parcouru. */
@@ -126,7 +220,6 @@ function Tests({ tests }: { tests: TestBlanc[] }) {
   }
   return (
     <>
-      <h2>Tests blancs</h2>
       {!tests.some((x) => x.L !== null) && <p>Le Listening n'a pas encore été testé : commence par lui.</p>}
       {tests.length > 0 && (
         <table>
@@ -170,7 +263,6 @@ function Noter() {
   const m = Number(f.minutes)
   return (
     <>
-      <h2>Noter une séance faite hors de l'app</h2>
       <form onSubmit={async (e) => {
         e.preventDefault()
         await db.seances.add({ id: nouvelId(), jour: f.jour, ts: Date.now(), langue: f.langue, type: 'libre', minutes: m, detail: f.detail.trim() || 'Séance hors app' })

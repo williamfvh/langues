@@ -1,0 +1,49 @@
+# leçon | français | espagnol | autres versions acceptées, séparées par ;
+passe-reguliers|Hier, j'ai parlé avec mon frère.|Ayer hablé con mi hermano.|Hablé con mi hermano ayer
+passe-reguliers|Samedi, nous avons mangé très tard.|El sábado comimos muy tarde.|Comimos muy tarde el sábado
+passe-reguliers|À quelle heure es-tu rentré hier soir ?|¿A qué hora volviste anoche?|¿A qué hora volviste ayer por la noche?
+passe-irreguliers|L'année dernière, je suis allé au Mexique.|El año pasado fui a México.|Fui a México el año pasado
+passe-irreguliers|Elle a eu un problème avec la voiture.|Tuvo un problema con el coche.|Ella tuvo un problema con el coche
+passe-irreguliers|Qu'est-ce que tu as fait dimanche ?|¿Qué hiciste el domingo?|
+ser|Ma sœur est infirmière.|Mi hermana es enfermera.|
+ser|La fête est chez Pablo.|La fiesta es en casa de Pablo.|
+ser|Ces chaussures sont à moi.|Estos zapatos son míos.|Esos zapatos son míos
+estar|Je suis fatigué, mais je suis content.|Estoy cansado, pero estoy contento.|Estoy cansado, pero contento;Estoy cansada, pero estoy contenta;Estoy cansada, pero contenta
+estar|La soupe est froide.|La sopa está fría.|
+estar|Madrid est au centre de l'Espagne.|Madrid está en el centro de España.|
+imparfait|Quand j'étais petit, je jouais au foot tous les jours.|Cuando era pequeño, jugaba al fútbol todos los días.|Cuando era niño, jugaba al fútbol todos los días;Cuando era pequeña, jugaba al fútbol todos los días
+imparfait|Il y avait beaucoup de monde dans la rue.|Había mucha gente en la calle.|
+imparfait|Avant, nous habitions à Séville.|Antes vivíamos en Sevilla.|
+passe-ou-imparfait|Je dormais quand tu as appelé.|Estaba durmiendo cuando llamaste.|Dormía cuando llamaste
+passe-ou-imparfait|Il pleuvait, alors nous sommes restés à la maison.|Llovía, así que nos quedamos en casa.|Estaba lloviendo, así que nos quedamos en casa
+passe-ou-imparfait|Elle avait vingt ans quand elle a connu Luis.|Tenía veinte años cuando conoció a Luis.|Ella tenía veinte años cuando conoció a Luis
+futur-proche|Demain, je vais travailler toute la journée.|Mañana voy a trabajar todo el día.|Voy a trabajar todo el día mañana
+futur-proche|Qu'est-ce que vous allez faire cet été ? (à des amis)|¿Qué vais a hacer este verano?|
+futur-proche|Nous n'allons pas sortir ce soir.|No vamos a salir esta noche.|Esta noche no vamos a salir
+reperes-futur|La semaine prochaine, j'ai un examen.|La semana que viene tengo un examen.|La próxima semana tengo un examen
+reperes-futur|Dans deux ans, je veux vivre à l'étranger.|Dentro de dos años quiero vivir en el extranjero.|En dos años quiero vivir en el extranjero
+reperes-futur|J'ai l'intention d'apprendre à conduire.|Tengo la intención de aprender a conducir.|Pienso aprender a conducir
+pronoms-directs|Les clés ? Je les ai dans mon sac.|¿Las llaves? Las tengo en el bolso.|¿Las llaves? Las tengo en mi bolso
+pronoms-directs|Ce film, je l'ai vu hier.|Esa película la vi ayer.|Esta película la vi ayer
+pronoms-directs|Je veux l'acheter. (le livre)|Quiero comprarlo.|Lo quiero comprar
+pronoms-indirects|Je lui ai écrit hier.|Le escribí ayer.|Ayer le escribí
+pronoms-indirects|Je le lui ai donné. (le livre)|Se lo di.|
+pronoms-indirects|Le café ne leur plaît pas.|No les gusta el café.|El café no les gusta
+subjonctif-formes|J'espère que tu vas bien.|Espero que estés bien.|
+subjonctif-formes|Je veux qu'il vienne avec nous.|Quiero que venga con nosotros.|Quiero que él venga con nosotros
+subjonctif-formes|Il est nécessaire que nous parlions.|Es necesario que hablemos.|Hace falta que hablemos
+subjonctif-emplois|Quand tu arriveras, appelle-moi.|Cuando llegues, llámame.|Llámame cuando llegues
+subjonctif-emplois|Je ne crois pas que ce soit vrai.|No creo que sea verdad.|No creo que sea cierto
+subjonctif-emplois|Je te le dis pour que tu le saches.|Te lo digo para que lo sepas.|
+passe-compose|Cette semaine, j'ai beaucoup travaillé.|Esta semana he trabajado mucho.|He trabajado mucho esta semana
+passe-compose|Tu as déjà mangé ?|¿Ya has comido?|¿Has comido ya?
+passe-compose|Je n'ai jamais vu la neige.|Nunca he visto la nieve.|No he visto nunca la nieve;No he visto la nieve nunca
+por-para|Merci pour ton aide.|Gracias por tu ayuda.|
+por-para|Ce cadeau est pour ma mère.|Este regalo es para mi madre.|
+por-para|J'étudie l'espagnol pour voyager.|Estudio español para viajar.|
+imperatif|Attends un moment, s'il te plaît.|Espera un momento, por favor.|
+imperatif|Ne t'inquiète pas.|No te preocupes.|
+imperatif|Dis-moi la vérité.|Dime la verdad.|
+futur-conditionnel|J'aimerais vivre près de la mer.|Me gustaría vivir cerca del mar.|
+futur-conditionnel|Un jour, je parlerai bien espagnol.|Algún día hablaré bien español.|Un día hablaré bien español
+futur-conditionnel|À ta place, je parlerais avec lui.|En tu lugar, hablaría con él.|Yo en tu lugar hablaría con él;Yo que tú hablaría con él
