@@ -3,6 +3,7 @@ import { Postale, useEtapes } from '../lib/affiche'
 import { jour } from '../lib/dates'
 import { db, ecrire, lire, type Langue } from '../lib/db'
 import { LECONS } from '../lib/espagnol'
+import { leconDe, lireFaits } from '../lib/enonces'
 import { Etude, Pied, Suite } from '../lib/exo'
 import { ratees, trouDe, type MiniTest } from '../lib/journee'
 import { useSuivi } from '../lib/journal'
@@ -19,8 +20,8 @@ export function Erreurs({ langue }: { langue: Langue }) {
   const [bilan, setBilan] = useState({ ok: 0, sur: 0 })
   const suivre = useSuivi(langue, 'cartes'), ici = useEtapes()
   useEffect(() => {
-    db.reponses.toArray().then((r) => {
-      const cles = ratees(r, jour())[langue].slice(0, 8)
+    Promise.all([db.reponses.toArray(), lireFaits()]).then(([r, faits]) => {
+      const cles = ratees(r, jour(), faits)[langue].slice(0, 8)
       setX({ trous: cles.map(trouDe).filter((t) => t !== null), ecrit: QUESTIONS.filter((q) => cles.includes(q.id)), choix: STRUCTURE.filter((q) => cles.includes(q.id)) })
     })
   }, [])
@@ -49,10 +50,9 @@ export function ControleSemaine() {
   const suivre = useSuivi('en', 'cartes'), ici = useEtapes()
   useEffect(() => {
     (async () => {
-      const r = await db.reponses.toArray()
-      const vue = Math.max(0, ...r.map((y) => LECONS.findIndex((l) => `es-${l.id}` === y.regle)))
-      const regles = new Set(r.map((y) => y.regle)), vues = QUESTIONS.filter((q) => regles.has(q.regle))
-      setX({ es: melanger(LECONS[vue], r, 8), en: choisir(vues.length >= 8 ? vues : QUESTIONS, r, 8) })
+      const r = await db.reponses.toArray(), faits = await lireFaits()
+      const vue = Math.max(0, ...LECONS.map((l, i) => (faits.has(l.id) ? i : 0))), vues = QUESTIONS.filter((q) => faits.has(leconDe(q.id)!))
+      setX({ es: melanger(LECONS[vue], r, 8), en: choisir(vues.length ? vues : QUESTIONS.filter((q) => q.regle === 'accord'), r, 8) })
       setAvant((await lire<MiniTest[]>('controles', [])).at(-1) ?? null)
     })()
   }, [])

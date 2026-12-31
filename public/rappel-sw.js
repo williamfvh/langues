@@ -46,7 +46,8 @@ async function lireEtat() {
     const maintenant = Date.now(), fin = new Date().setHours(23, 59, 59, 999), vide = { jours: [], heure: '18:00' }
     tx.objectStore('reglages').put({ cle: 'dernierRappel', valeur: maintenant })
     const d = new Date(), lundi = jourDe(new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)))
-    const dues = (l) => { const x = cartes.filter((c) => c.langue === l); return x.filter((c) => c.fsrs.reps > 0 && c.fsrs.dueAt <= fin).length + Math.min(5, x.filter((c) => !c.fsrs.reps).length) }
+    const faits = new Set([...r('leconsAcquises', []), ...r('blocsAnglais', [])])
+    const dues = (l) => { const x = cartes.filter((c) => c.langue === l && (!c.apres || faits.has(c.apres))); return x.filter((c) => c.fsrs.reps > 0 && c.fsrs.dueAt <= fin).length + Math.min(5, x.filter((c) => !c.fsrs.reps).length) }
     return { maintenant, seances, creneaux: r('creneaux', { en: vide, es: vide }), dues: { en: dues('en'), es: dues('es') }, test: r('rdvTest', { jour: 6, heure: '18:00' }), testFait: r('controles', []).some((t) => t.jour >= lundi) }
   } finally { base.close() }
 }

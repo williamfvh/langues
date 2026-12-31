@@ -6,9 +6,9 @@ Trouve l'erreur :<br><i>Wright <u>designed</u> buildings <u>that</u> harmonized 
 Trouve l'erreur :<br><i><u>Penguins</u> <u>swim</u> <u>very</u> <u>efficient</u>.</i>	efficient → <b>efficiently</b>	Un verbe se modifie avec un <b>adverbe</b>.
 Trouve l'erreur :<br><i><u>Bees</u> communicate <u>by</u> <u>perform</u> a <u>dance</u>.</i>	perform → <b>performing</b>	Après une préposition (<i>by, for, without</i>) : verbe en <b>-ing</b>.
 Written Expression : les 5 réflexes devant un mot souligné ?	1. Verbe : vrai sujet ?<br>2. Nom : singulier/pluriel ?<br>3. Pronom : quel nom ?<br>4. Forme : adj/adv, -ing/to ?<br>5. Parallélisme / comparatif ?	Ne jamais répondre « au feeling ».
-Complète :<br><i>Not until 1900 ___ to use electricity.</i>	<b>did people begin</b>	Négation en tête de phrase (<i>Not until, Only when, Never</i>) → <b>inversion</b> comme une question.
-Complète :<br><i>The more a muscle is exercised, ___.</i>	<b>the stronger it becomes</b>	Structure figée : <i>the more…, the + comparatif + sujet + verbe</i>.
-Complète :<br><i>___ in 1869, the railroad linked both coasts.</i>	<b>Completed</b>	Proposition réduite : la phrase a déjà son sujet et son verbe (<i>the railroad linked</i>).
+Choisis la bonne réponse :<br><i>Not until 1900 ___ to use electricity.</i><ul><li>people began</li><li>did people begin</li><li>began people</li><li>people did begin</li></ul>	<b>did people begin</b>	Négation en tête de phrase (<i>Not until, Only when, Never</i>) → <b>inversion</b> comme une question.
+Choisis la bonne réponse :<br><i>The more a muscle is exercised, ___.</i><ul><li>it becomes stronger</li><li>stronger it becomes</li><li>the stronger it becomes</li><li>the stronger becomes it</li></ul>	<b>the stronger it becomes</b>	Structure figée : <i>the more…, the + comparatif + sujet + verbe</i>.
+Choisis la bonne réponse :<br><i>___ in 1869, the railroad linked both coasts.</i><ul><li>Completed</li><li>It was completed</li><li>Completing</li><li>Was completed</li></ul>	<b>Completed</b>	Proposition réduite : la phrase a déjà son sujet et son verbe (<i>the railroad linked</i>).
 Structure partie A : premier réflexe ?	Compter les <b>sujets</b> et les <b>verbes conjugués</b> de la phrase.	1 proposition = 1 sujet + 1 verbe. Il manque souvent l'un des deux.
 Structure : temps par question ?	\(\frac{25 \times 60}{40} = 37{,}5\) s	Bloqué plus d'1 min → on coche et on passe. Pas de pénalité : jamais de case vide.
 Score total ITP : formule ?	\(\frac{(L+S+R)\times 10}{3}\)	590 ⇒ \(L+S+R=177\) (550 ⇒ 165).

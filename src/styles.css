@@ -260,3 +260,6 @@ summary { list-style: none; } summary::-webkit-details-marker { display: none; }
   main.concentre:has(.large) { max-width: 1080px; } .avec-texte { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr auto; column-gap: 40px; } .avec-texte .pied { grid-column: 1 / -1; } .passage { align-self: start; position: sticky; top: 76px; max-height: 70vh; overflow-y: auto; }
   .feuillet { margin: auto; border-radius: 26px; } .pied.bon, .pied.mauvais { border-radius: 24px; margin-bottom: 20px; }
 }
+.fiche ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; font-size: 17px; text-align: left; }
+.fiche li { border: 1px solid var(--trait, currentColor); border-radius: 12px; padding: 8px 14px; }
+.fiche:has(ul) { max-height: none; }

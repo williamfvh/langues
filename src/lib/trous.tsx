@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { db, nouvelId } from './db'
 import { comparer } from './espagnol'
+import { CONSIGNES } from './enonces'
 import { Etude, Pied } from './exo'
 import { trouDe } from './journee'
 import type { TrouSuivi } from './parcours'
@@ -19,7 +20,7 @@ export function Trous({ titre, liste, quitter, muet, surReponse, fini }: { titre
   const [verdict, setVerdict] = useState<ReturnType<typeof comparer> | null>(null)
   const justes = useRef(0)
   const champ = useRef<HTMLInputElement>(null)
-  const { t: { trou: t, cle, regle, aide }, bis } = file[i]
+  const { t: { trou: t, cle, regle, aide = CONSIGNES[regle.replace('es-', '')] }, bis } = file[i]
   const [avant, apres] = t.phrase.split('___')
   const complete = avant + (verdict === 'juste' ? saisie.trim() : t.reponses[0]) + apres
 

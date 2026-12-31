@@ -19,7 +19,7 @@ export function formules(t: string): string {
 }
 export const afficher = (html: string) => ({ __html: nettoyer(formules(html)) })
 
-export interface Lue { recto: string; verso: string; note: string }
+export interface Lue { recto: string; verso: string; note: string; apres?: string }
 
 /** Lit un export texte d'Anki : en-têtes « # », séparateur, champs éventuellement entre guillemets. */
 export function lireTxt(brut: string): { cartes: Lue[]; ignorees: number } {
@@ -72,7 +72,7 @@ export async function ajouterCartes(langue: Langue, lues: Lue[]): Promise<{ ajou
       if (connues.has(k)) continue
       connues.add(k)
       const id = nouvelId()
-      neuves.push({ id, langue, recto: nettoyer(l.recto), verso: nettoyer(l.verso), note: nettoyer(l.note), cree: ts + neuves.length, fsrs: etatNeuf(id, ts) })
+      neuves.push({ id, langue, recto: nettoyer(l.recto), verso: nettoyer(l.verso), note: nettoyer(l.note), cree: ts + neuves.length, fsrs: etatNeuf(id, ts), ...(l.apres && { apres: l.apres }) })
     }
     await db.cartes.bulkAdd(neuves)
     return { ajoutees: neuves.length, doublons: lues.length - neuves.length }

@@ -1,15 +1,14 @@
 import { Postale, useEtapes } from '../lib/affiche'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef, useState } from 'react'
-import espagnolTxt from '../data/espagnol-diagnostic.txt?raw'
-import toeflTxt from '../data/toefl-itp-diagnostic.txt?raw'
 import { afficher, ajouterCartes, echapper, langueDuFichier, lireTxt, nettoyer } from '../lib/cartes'
 import { db, NOM, type Carte, type EtatFsrs, type Langue } from '../lib/db'
+import { cartesDiagnostic, lireFaits, pretes } from '../lib/enonces'
 import { apercu, aVoir, delai, enregistrerRevision } from '../lib/fsrs'
 import { Etude, Suite } from '../lib/exo'
 import { CARTES_PAR_SERIE } from '../lib/journee'
 import { useSuivi } from '../lib/journal'
-import { remplacer, resteReserve } from '../lib/renouveler'
+import { mettreAJour, remplacer, resteReserve } from '../lib/renouveler'
 import { jour } from '../lib/dates'
 import { Entete } from '../lib/ui'
 import { dire } from '../lib/voix'
@@ -22,8 +21,9 @@ export function Cartes() {
   const [langue, setLangue] = useState<Langue>('en')
   const [message, setMessage] = useState('')
   const reserve = useLiveQuery(async () => ({ en: await resteReserve('en'), es: await resteReserve('es') }))
+  const faits = useLiveQuery(lireFaits)
   const fichiers = useRef<HTMLInputElement>(null)
-  if (!cartes || !revisions) return null
+  if (!cartes || !revisions || !faits) return null
 
   async function importer(liste: { nom: string; texte: string }[]) {
     const bilan: string[] = []
@@ -34,18 +34,24 @@ export function Cartes() {
       const r = await ajouterCartes(l, lues)
       bilan.push(`${NOM[l]} : ${r.ajoutees} ajoutées${r.doublons ? `, ${r.doublons} déjà présentes` : ''}${ignorees ? `, ${ignorees} lignes incomplètes ignorées` : ''}.`)
     }
+    await mettreAJour()
     setMessage(bilan.join(' '))
+  }
+  async function ajouterDiagnostic() {
+    const n = (await ajouterCartes('en', cartesDiagnostic('en'))).ajoutees + (await ajouterCartes('es', cartesDiagnostic('es'))).ajoutees
+    setMessage(n ? `${n} ${n > 1 ? 'cartes ajoutées' : 'carte ajoutée'}.` : 'Ces cartes sont déjà là.')
   }
   return (
     <>
       <Entete titre="Cartes" />
       {LANGUES.map((l) => {
-        const n = aVoir(cartes, revisions, l).length
-        const total = cartes.filter((c) => c.langue === l).length
+        const n = aVoir(pretes(cartes, faits), revisions, l).length
+        const total = pretes(cartes, faits).filter((c) => c.langue === l).length, attente = cartes.filter((c) => c.langue === l).length - total
         return (
           <div className="bloc paquet" key={l} data-langue={l}>
             <h2>{NOM[l]}</h2>
             <p className="nb">{total ? <><span className="grand">{n}</span> à voir sur {total}</> : 'Paquet vide'}</p>
+            {attente > 0 && <p className="doux nb">{attente} {attente > 1 ? 'cartes de grammaire attendent leur leçon' : 'carte de grammaire attend sa leçon'}</p>}
             {reserve && <p className="doux nb">{reserve[l] ? `${reserve[l]} nouveaux mots en réserve` : 'Réserve épuisée : tes erreurs continuent de créer des cartes'}</p>}
             {total > 0 && (n ? <a className="bouton principal" href={`#/cartes/revision/${l}`}>Réviser</a> : <p className="doux">Rien à revoir aujourd'hui.</p>)}
           </div>
@@ -56,7 +62,7 @@ export function Cartes() {
       <section>
         <h2>Importer</h2>
         <div className="rangee">
-          <button onClick={() => importer([{ nom: 'toefl', texte: toeflTxt }, { nom: 'espagnol', texte: espagnolTxt }])}>Mes 39 cartes du diagnostic</button>
+          <button onClick={() => ajouterDiagnostic()}>Mes 39 cartes du diagnostic</button>
           <button onClick={() => fichiers.current!.click()}>Un fichier .txt</button>
         </div>
         <input ref={fichiers} type="file" accept=".txt,text/plain" multiple hidden onChange={async (e) => {
@@ -123,7 +129,7 @@ export function RevisionCartes({ langue }: { langue: Langue }) {
   const suivre = useSuivi(langue, 'cartes')
 
   async function suivante(faites: number, derniere?: string) {
-    const file = aVoir(await db.cartes.toArray(), await db.revisions.toArray(), langue)
+    const file = aVoir(pretes(await db.cartes.toArray(), await lireFaits()), await db.revisions.toArray(), langue)
     // Évite de remontrer tout de suite la même carte s'il en reste d'autres.
     const c = file.find((x) => x.id !== derniere) ?? file[0] ?? null
     if (c) setSuites(await apercu(c.fsrs))

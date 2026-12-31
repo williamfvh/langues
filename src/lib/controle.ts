@@ -3,6 +3,7 @@ import reserveEn from '../data/reserve-en.txt?raw'
 import reserveEs from '../data/reserve-es.txt?raw'
 import toeflCartes from '../data/toefl-itp-diagnostic.txt?raw'
 import { lireTxt } from './cartes'
+import { blocDeRegle, CONSIGNES } from './enonces'
 import type { Langue } from './db'
 import { LECONS, type Trou } from './espagnol'
 import { DIALOGUES, EXPOSES, LECTURES, SEANCES_EN, STRUCTURE, SUITES } from './parcours'
@@ -70,11 +71,14 @@ export function controler(reserve = RESERVE): string[] {
     if (b.type === 'lecture') non(LECTURES.some((x) => x.id === b.id), ou, 'texte introuvable')
   })
 
+  for (const q of [...QUESTIONS, ...STRUCTURE]) non(blocDeRegle(q.regle), q.id, 'aucune séance n’explique cette règle')
+
   // Espagnol
   uniques(LECONS.map((l) => l.id), 'leçons')
   const phrases: string[] = []
   for (const l of LECONS) {
     const x = SUITES[l.id]
+    non(CONSIGNES[l.id], l.id, 'consigne manquante')
     non(x, l.id, 'suite manquante'); if (!x) continue
     non(l.trous.length === 8 && l.ecrire.length === 5 && x.trous.length === 5 && x.mots.length === 10, l.id, 'nombre d’exercices inattendu')
     ;[...l.trous, ...x.trous].forEach((t, i) => { trou(t, `${l.id} trou ${i + 1}`); phrases.push(t.phrase) })
@@ -107,7 +111,9 @@ export function controler(reserve = RESERVE): string[] {
   for (const c of fiches.flatMap((f) => f.cartes)) {
     const nu = (t: string) => t.replace(/<[^>]*>/g, '').trim().toLowerCase()
     if (c.recto.startsWith("Trouve l'erreur")) non(c.recto.split('<u>').length === 5, nu(c.recto), 'il faut 4 parties soulignées')
-    if (c.recto.includes('___')) for (const r of nu(c.verso).split(' / ')) non(!new RegExp(`(^|[^\\p{L}])${r.replace(/[^\p{L} ]/gu, '.')}([^\\p{L}]|$)`, 'iu').test(nu(c.recto.split('<i>')[1] ?? '')), nu(c.recto), 'la phrase donne la réponse')
+    if (c.recto.startsWith('Choisis')) non(c.recto.split('<li>').length === 5 && c.recto.includes(`<li>${c.verso.replace(/<[^>]*>/g, '')}</li>`), nu(c.recto), 'il faut 4 choix, dont le bon')
+    non(!c.recto.startsWith('Complète'), nu(c.recto), 'consigne trop vague')
+    if (c.recto.includes('___')) for (const r of nu(c.verso).split(' / ')) non(!new RegExp(`(^|[^\\p{L}])${r.replace(/[^\p{L} ]/gu, '.')}([^\\p{L}]|$)`, 'iu').test(nu(c.recto.split('<i>')[1]?.split('</i>')[0] ?? '')), nu(c.recto), 'la phrase donne la réponse')
   }
   return p
 }

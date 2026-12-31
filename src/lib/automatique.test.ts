@@ -9,8 +9,10 @@ import { coder, moments, recoder } from './rappels'
 import { parCompetence } from './score'
 import { TRADUCTIONS, verifierPhrase } from './traduire'
 import { QUESTIONS } from './written'
+import { lireFaits, pretes } from './enonces'
+import { STRUCTURE } from './parcours'
 import { ajouterCartes, lireTxt } from './cartes'
-import { carteEcrit, carteTrou, combien, remplacer, renouveler, resouligner } from './renouveler'
+import { carteChoix, carteEcrit, carteTrou, combien, mettreAJour, remplacer, renouveler } from './renouveler'
 import { aVoir, enregistrerRevision } from './fsrs'
 import { jour } from './dates'
 
@@ -140,10 +142,32 @@ test("« Trouve l'erreur » : rien ne désigne la faute, et les anciennes cartes
   await ajouterCartes('en', vieux)
   await enregistrerRevision((await db.cartes.toArray())[0], 3)
   const avant = new Map((await db.cartes.toArray()).map((c) => [c.id, c]))
-  await resouligner(); await resouligner()
+  await mettreAJour(); await mettreAJour()
   const apres = await db.cartes.toArray()
   expect(apres).toHaveLength(avant.size)
-  for (const c of apres) { expect(c.recto.split('<u>').length).toBe(c.recto.includes('My own') ? 1 : 5); expect({ ...c, recto: '' }).toEqual({ ...avant.get(c.id), recto: '' }) }
+  for (const c of apres) { expect(c.recto.split('<u>').length).toBe(c.recto.includes('My own') ? 1 : 5); expect({ ...c, recto: '', apres: undefined }).toEqual({ ...avant.get(c.id), recto: '' }) }
   for (const q of QUESTIONS) await carteEcrit(q)
   expect(await db.cartes.count()).toBe(avant.size) // pas de doublon
+})
+test('« Complète » : les anciennes cartes montrent les choix ou la consigne, sans doublon', async () => {
+  const q = STRUCTURE.find((x) => x.id === 'structure-20'), t = trouDe('es:estar:a0')
+  await ajouterCartes('en', [{ recto: `Complète :<br><i>${q.phrase}</i>`, verso: q.choix[0], note: '' }, { recto: 'Complète :<br><i>The more a muscle is exercised, ___.</i>', verso: 'x', note: '' }])
+  await ajouterCartes('es', [{ recto: `<i>${t.trou.phrase}</i>`, verso: 'está', note: '' }])
+  await mettreAJour(); await carteChoix(q); await carteTrou(t)
+  const l = await db.cartes.toArray()
+  expect(l).toHaveLength(3)
+  expect(l.filter((c) => c.langue === 'en').every((c) => c.recto.split('<li>').length === 5)).toBe(true)
+  expect(l.find((c) => c.langue === 'es').recto).toContain('Ser ou estar ?')
+})
+test('une carte de grammaire attend sa leçon, pas le vocabulaire', async () => {
+  await renouveler('2027-01-04')
+  const vues = async () => pretes(await db.cartes.toArray(), await lireFaits())
+  expect((await vues()).some((c) => /Trouve l'erreur|Choisis|SER ou ESTAR|Passé simple/.test(c.recto))).toBe(false)
+  expect((await vues()).filter((c) => c.langue === 'es').length).toBeGreaterThan(10)
+  await ecrire('leconsAcquises', ['ser', 'ser-ecoute', 'estar'])
+  expect((await vues()).filter((c) => c.recto.includes('SER ou ESTAR'))).toHaveLength(3)
+  await ecrire('blocsAnglais', ['en-01/0'])
+  expect((await vues()).filter((c) => c.recto.includes("Trouve l'erreur"))).toHaveLength(1)
+  const r = [{ question: 'accord-01', juste: false, ts: 1 }, { question: 'structure-20', juste: false, ts: 1 }, { question: 'es:estar:a1', juste: false, ts: 1 }, { question: 'es:por-para:a1', juste: false, ts: 1 }]
+  expect(ratees(r, '2027-01-05', await lireFaits())).toEqual({ en: ['accord-01'], es: ['es:estar:a1'] })
 })

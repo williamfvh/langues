@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { conseiller, estSeance, type Conseil } from './conseil'
 import { ajouter, lundi, versDate } from './dates'
 import { db, lire, NOM, type Langue, type Reponse, type Seance } from './db'
+import { leconDe, pretes } from './enonces'
 import { LECONS } from './espagnol'
 import { aVoir } from './fsrs'
 import { prochain, SANS_CRENEAU } from './creneaux'
@@ -16,12 +17,12 @@ export interface MiniTest { jour: string; en: [number, number]; es: [number, num
 export interface Rdv { jour: number; heure: string }
 export const RDV_TEST: Rdv = { jour: 6, heure: '18:00' }
 
-/** Questions dont la dernière réponse est fausse, données avant aujourd'hui : on laisse passer une nuit. */
-export function ratees(reponses: Reponse[], avant: string): Record<Langue, string[]> {
+/** Questions dont la dernière réponse est fausse, données avant aujourd'hui : on laisse passer une nuit. « faits » : seulement les leçons déjà faites. */
+export function ratees(reponses: Reponse[], avant: string, faits?: Set<string>): Record<Langue, string[]> {
   const der = new Map<string, Reponse>()
   for (const r of [...reponses].sort((a, b) => a.ts - b.ts)) der.set(r.question, r)
   const limite = versDate(avant).getTime()
-  const l = [...der.values()].filter((r) => !r.juste && r.ts < limite).sort((a, b) => a.ts - b.ts).map((r) => r.question)
+  const l = [...der.values()].filter((r) => !r.juste && r.ts < limite && (!faits || faits.has(leconDe(r.question) ?? ''))).sort((a, b) => a.ts - b.ts).map((r) => r.question)
   return { en: l.filter((k) => QUESTIONS.some((q) => q.id === k) || STRUCTURE.some((q) => q.id === k)), es: l.filter((k) => trouDe(k)) }
 }
 /** Retrouve un trou de grammaire à partir de sa clé es:leçon:a3. */
@@ -71,15 +72,16 @@ export function useJournee(): { etapes: Etape[]; suivante: Etape | null; conseil
     const [seances, cartes, revisions, reponses, testsBlancs, acquises, blocs, creneaux, tests, rdvTest, fEn, fEs] = await Promise.all([
       db.seances.toArray(), db.cartes.toArray(), db.revisions.toArray(), db.reponses.toArray(), db.tests.toArray(),
       lire<string[]>('leconsAcquises', []), lire<string[]>('blocsAnglais', []), lire('creneaux', SANS_CRENEAU), lire<MiniTest[]>('controles', []), lire('rdvTest', RDV_TEST), lire('erreurs-en', ''), lire('erreurs-es', '')])
+    const faits = new Set([...acquises, ...blocs]), vues = pretes(cartes, faits)
     const suite = prochaineEs(acquises), bloc = prochainBloc(blocs), rdv = prochain(creneaux, seances, j)
-    const dues = { en: aVoir(cartes, revisions, 'en').length, es: aVoir(cartes, revisions, 'es').length }
+    const dues = { en: aVoir(vues, revisions, 'en').length, es: aVoir(vues, revisions, 'es').length }
     const auj = revisions.filter((r) => r.jour === j)
     const conseil = conseiller({ jour: j, seances, dues, lecon: suite ? `${suite.lecon.titre}. ${NOM_ES[suite.type]}.` : 'Programme terminé : choisis une leçon à refaire.',
       anglais: bloc && `${bloc.seance.titre}. ${NOM_BLOC[bloc.seance.blocs[bloc.index].type]}, ${minutesBloc(bloc.seance.blocs[bloc.index])} min. Séance ${SEANCES_EN.indexOf(bloc.seance) + 1} sur ${SEANCES_EN.length}.`,
       testCetteSemaine: testsBlancs.some((t) => lundi(t.jour) === lundi(j)), prevu: rdv?.jour === j ? rdv.langue : null })
-    const r = ratees(reponses, j)
+    const r = ratees(reponses, j, faits)
     const etapes = planifier({ jour: j, seances, dues, vues: { en: auj.filter((x) => x.langue === 'en').length, es: auj.filter((x) => x.langue === 'es').length }, conseil, reste: rdv?.jour === j,
-      ratees: { en: r.en.length, es: r.es.length }, erreursFaites: (['en', 'es'] as Langue[]).filter((l) => (l === 'en' ? fEn : fEs) === j), tests, rdvTest, assezVu: new Set(reponses.map((x) => x.question)).size >= 16 })
+      ratees: { en: r.en.length, es: r.es.length }, erreursFaites: (['en', 'es'] as Langue[]).filter((l) => (l === 'en' ? fEn : fEs) === j), tests, rdvTest, assezVu: new Set(reponses.map((x) => x.question)).size >= 16 && QUESTIONS.some((q) => faits.has(leconDe(q.id)!)) && LECONS.some((l) => faits.has(l.id)) })
     return { etapes, suivante: etapes.find((x) => !x.fait) ?? null, conseil }
   }, [j])
 }

@@ -18,7 +18,7 @@ export interface EtatFsrs {
   scheduledDays: number
   learningStep: number
 }
-export interface Carte { id: string; langue: Langue; recto: string; verso: string; note: string; cree: number; fsrs: EtatFsrs }
+export interface Carte { id: string; langue: Langue; recto: string; verso: string; note: string; cree: number; fsrs: EtatFsrs; /** Leçon à faire avant de voir la carte. */ apres?: string }
 export interface Revision { id: string; carteId: string; langue: Langue; note: number; nouvelle: boolean; jour: string; ts: number }
 export type TypeSeance = 'cartes' | 'written' | 'espagnol' | 'test' | 'libre'
 export interface Seance { id: string; jour: string; ts: number; langue: Langue; type: TypeSeance; minutes: number; detail: string }
