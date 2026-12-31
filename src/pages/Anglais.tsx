@@ -1,5 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef, useState } from 'react'
+import { Escale, etape as etapeDe, Heros, Postale, SCENES, useEtapes } from '../lib/affiche'
 import { ajouterCartes, echapper } from '../lib/cartes'
 import { semaineDuPlan } from '../lib/conseil'
 import { db, ecrire, lire, nouvelId } from '../lib/db'
@@ -25,26 +26,32 @@ export function Anglais() {
   if (!faits) return null
   const presentes = Object.keys(REGLES).filter((r) => QUESTIONS.some((q) => q.regle === r))
   const suite = prochainBloc(faits)
+  const ici = etapeDe('en', suite ? SEANCES_EN.indexOf(suite.seance) : SEANCES_EN.length)
   return (
     <>
-      <Entete titre="Anglais" />
-      <div className="bloc">
-        <h2>{suite ? `Séance ${SEANCES_EN.indexOf(suite.seance) + 1} : ${suite.seance.titre}` : 'Parcours terminé'}</h2>
+      <Heros langue="en" n={ici} titre={suite ? suite.seance.titre : 'Parcours terminé'} sur={suite ? `Anglais, séance ${SEANCES_EN.indexOf(suite.seance) + 1} sur ${SEANCES_EN.length}` : 'Anglais'} />
+      <div className="feuille">
+      <div>
         {suite ? <>
-          <p>{suite.seance.blocs.map((b) => `${NOM_BLOC[b.type]} (${minutesBloc(b)} min)`).join(', ')}. Tu peux t'arrêter après chaque bloc.</p>
+          <p className="chapeau">{suite.seance.blocs.map((b) => `${NOM_BLOC[b.type]} (${minutesBloc(b)} min)`).join(', ')}. Tu peux t'arrêter après chaque bloc.</p>
           <a className="bouton principal" href="#/anglais/seance">{suite.index ? 'Continuer' : 'Commencer'}</a>
         </> : <p>Refais une séance ci-dessous, ou une série libre.</p>}
       </div>
       <section>
         <h2>Les 12 séances</h2>
-        {SEANCES_EN.map((x, i) => {
-          const n = x.blocs.filter((_, k) => faits.includes(cleBloc(x, k))).length
-          return <div className="ligne" key={x.id}><a href={`#/anglais/seance/${x.id}`}>{i + 1}. {x.titre}</a><span className="doux nb" style={{ whiteSpace: 'nowrap' }}>{n} / {x.blocs.length}</span></div>
-        })}
+        {SCENES.en.map((sc, e) => <div className="escale" key={sc.lieu}>
+          <Escale langue="en" n={e} loin={e > ici} />
+          <ol className="trajet">{SEANCES_EN.map((x, i) => {
+            if (etapeDe('en', i) !== e) return null
+            const n = x.blocs.filter((_, k) => faits.includes(cleBloc(x, k))).length
+            return <li key={x.id} className={n === x.blocs.length ? 'fait' : x === suite?.seance ? 'suite' : ''}><a href={`#/anglais/seance/${x.id}`}>{x.titre}<small className="nb">{n === x.blocs.length ? 'Terminée' : n ? `${n} blocs sur ${x.blocs.length}` : `${x.blocs.reduce((t, b) => t + minutesBloc(b), 0)} min`}</small></a></li>
+          })}</ol>
+        </div>)}
       </section>
-      <h2 style={{ marginTop: 28 }}>Série libre</h2>
+      <section>
+      <h2>Série libre</h2>
       <div className="bloc">
-        <h2>Written Expression</h2>
+        <h3>Written Expression</h3>
         <p>Quatre parties soulignées, une seule est fausse. {SECONDES} s par question.</p>
         <label>Règle
           <select value={regle} onChange={(e) => setRegle(e.target.value)}>
@@ -56,6 +63,7 @@ export function Anglais() {
           {[10, 20].map((n) => <a key={n} className="bouton" href={`#/anglais/entrainement/${n}/${regle}`}>{n} questions</a>)}
         </div>
       </div>
+      </section>
       <section>
         <h2>Les 5 réflexes, pour chaque mot souligné</h2>
         <ol style={{ paddingLeft: 22, margin: 0 }}>
@@ -71,6 +79,7 @@ export function Anglais() {
         {p?.section === 'Mesure' && <p>Cette semaine : {p.theme}</p>}
         <a href="#/anglais/hors-app">Travailler hors de l'app et le noter</a>
       </section>
+      </div>
     </>
   )
 }
@@ -176,11 +185,12 @@ function CreerCarte({ q }: { q: Question }) {
 
 function Bilan({ resultats }: { resultats: Resultat[] }) {
   const ok = resultats.filter((r) => r.juste).length
+  const ici = useEtapes()
   const regles = [...new Set(resultats.map((r) => r.q.regle))]
   return (
     <>
       <Entete titre="Bilan" />
-      <div className="bloc">
+      <Postale langue="en" n={ici?.en ?? 0} titre="Série terminée">
         <p><span className="grand">{ok}</span> sur {resultats.length}</p>
         {regles.map((r) => {
           const x = resultats.filter((y) => y.q.regle === r)
@@ -188,7 +198,7 @@ function Bilan({ resultats }: { resultats: Resultat[] }) {
         })}
         <p className="doux" style={{ marginTop: 12 }}>Séance notée au journal.</p>
         <a className="bouton principal" href="#/">Retour à l'accueil</a>
-      </div>
+      </Postale>
     </>
   )
 }
@@ -230,13 +240,12 @@ export function SeanceEn({ id }: { id?: string }) {
   const suivant = seance.blocs[index + 1]
   if (etape === 'pause') return (
     <>
-      <Entete titre={suivant ? 'Bloc terminé' : 'Séance terminée'} />
-      <div className="bloc">
+      <Postale langue="en" n={etapeDe('en', numero - 1)} titre={suivant ? 'Bloc terminé' : 'Séance terminée'}>
         <p><span className="grand">{note.ok}</span> sur {note.sur}</p>
         <p className="doux">Noté au journal.</p>
         {suivant && <button className="principal" style={{ marginBottom: 10 }} onClick={() => { setOu({ seance, index: index + 1 }); aller('bloc') }}>Continuer : {NOM_BLOC[suivant.type].toLowerCase()}, {minutesBloc(suivant)} min</button>}
         <a className={suivant ? 'bouton' : 'bouton principal'} style={{ width: '100%' }} href="#/">{suivant ? "M'arrêter là" : "Retour à l'accueil"}</a>
-      </div>
+      </Postale>
     </>
   )
   return <Exercice key={index} seance={seance} bloc={bloc} noter={noter} fini={fini} />

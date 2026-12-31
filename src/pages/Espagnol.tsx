@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef, useState } from 'react'
 import { db, ecrire, lire, nouvelId } from '../lib/db'
+import { Escale, etape, Heros, Postale, SCENES } from '../lib/affiche'
 import { ajouterCartes, echapper } from '../lib/cartes'
 import { Ecouter } from '../lib/ecouter'
 import { comparer, consigne, consigneTexte, LECONS, SEUIL, type Lecon } from '../lib/espagnol'
@@ -27,30 +28,34 @@ export function Espagnol() {
   const faites = useLiveQuery(() => lire<string[]>('leconsAcquises', []))
   if (!faites) return null
   const suivante = prochaineEs(faites)
+  const ici = etape('es', suivante ? LECONS.indexOf(suivante.lecon) : LECONS.length)
   return (
     <>
-      <Entete titre="Espagnol" />
-      <div className="bloc">
-        <h2>{suivante ? suivante.lecon.titre : 'Programme terminé'}</h2>
-        <p>{suivante ? `${NOM_ES[suivante.type]}. ${DETAIL[suivante.type]} Environ 20 min.` : 'Reprends la séance de ton choix ci-dessous.'}</p>
+      <Heros langue="es" n={ici} titre={suivante ? suivante.lecon.titre : 'Programme terminé'} sur={`Espagnol, ${faites.length} ${faites.length > 1 ? 'séances' : 'séance'} sur ${SEANCES_ES.length}`} />
+      <div className="feuille">
+      <div>
+        <p className="chapeau">{suivante ? `${NOM_ES[suivante.type]}. ${DETAIL[suivante.type]} Environ 20 min.` : 'Reprends la séance de ton choix ci-dessous.'}</p>
         {suivante && <a className="bouton principal" href="#/espagnol/seance">Commencer</a>}
       </div>
       <section>
-        <h2>Programme : {faites.length} {faites.length > 1 ? 'séances' : 'séance'} sur {SEANCES_ES.length}</h2>
-        {LECONS.map((l) => (
-          <div style={{ padding: '10px 0' }} key={l.id}>
-            {l.point}. {l.titre}
+        <h2>Ton voyage</h2>
+        {SCENES.es.map((sc, e) => <div className="escale" key={sc.lieu}>
+          <Escale langue="es" n={e} loin={e > ici} />
+          <ol className="trajet">{LECONS.map((l, i) => etape('es', i) === e && (
+          <li key={l.id} className={SEANCES_ES.every((s) => s.lecon !== l || faites.includes(s.id)) ? 'fait' : l === suivante?.lecon ? 'suite' : ''}>
+            <span>{l.titre}</span>
             <div className="trois">{SEANCES_ES.filter((s) => s.lecon === l).map((s) => (
               <a key={s.id} className={faites.includes(s.id) ? 'fait' : s === suivante ? 'suite' : ''} href={`#/espagnol/seance/${s.id}`}>{NOM_ES[s.type]}</a>
             ))}</div>
-          </div>
-        ))}
+          </li>
+        ))}</ol></div>)}
       </section>
       <section>
         <h2>Écouter plus, sans effort</h2>
         <p className="doux">Dans le bus ou en cuisine. Vise ce que tu comprends presque en entier.</p>
         {LIENS.map(([nom, url]) => <div className="ligne" key={url}><a href={url} target="_blank" rel="noreferrer">{nom}</a></div>)}
       </section>
+      </div>
     </>
   )
 }
@@ -68,8 +73,8 @@ export function SeanceEspagnol({ id }: { id?: string }) {
   return s.type === 'regle' ? <SeanceRegle id={s.id} /> : s.type === 'ecoute' ? <SeanceEcoute s={s} /> : <SeanceMelange s={s} />
 }
 
-function Fin({ children }: { children: React.ReactNode }) {
-  return <><div className="bloc"><h2>Séance notée au journal</h2>{children}</div><p style={{ marginTop: 16 }}><a href="#/">Retour à l'accueil</a></p></>
+function Fin({ lecon, children }: { lecon: Lecon; children: React.ReactNode }) {
+  return <><Postale langue="es" n={etape('es', LECONS.indexOf(lecon))} titre="Séance terminée">{children}</Postale><p style={{ marginTop: 16 }}><a href="#/">Retour à l'accueil</a></p></>
 }
 
 function SeanceEcoute({ s }: { s: SeanceEs }) {
@@ -107,7 +112,7 @@ function SeanceEcoute({ s }: { s: SeanceEs }) {
         setBilan(`Compréhension ${comp} sur ${x.questions.length}, mots ${n} sur ${x.mots.length}. ${r.ajoutees ? `${r.ajoutees} mots ajoutés à tes cartes : tu les reverras au bon moment.` : ''}`)
         aller('fin')
       }} />}
-      {etape === 'fin' && <Fin><p>{bilan}</p></Fin>}
+      {etape === 'fin' && <Fin lecon={s.lecon}><p>{bilan}</p></Fin>}
     </>
   )
 }
@@ -146,7 +151,7 @@ function SeanceMelange({ s }: { s: SeanceEs }) {
           aller('fin')
         }}>Terminer la séance</button>
       </>}
-      {etape === 'fin' && <Fin>
+      {etape === 'fin' && <Fin lecon={s.lecon}>
         <p>{justes} sur {liste.length} aux phrases mélangées. Celles que tu as ratées reviendront en premier.</p>
         <p>Fais corriger ton texte : copie-le, puis colle-le dans Claude.</p>
         <Copier texte={consigneTexte(s.lecon, x.oral, texte)} />
@@ -231,15 +236,11 @@ function Seance({ lecon, brouillon }: { lecon: Lecon; brouillon: string[] }) {
         </>
       )}
       {etape === 'fin' && (
-        <>
-          <div className="bloc">
-            <h2>Séance notée au journal</h2>
+        <Fin lecon={lecon}>
             <p>{acquis ? 'Bien. La prochaine séance fait écouter et lire ce point, puis il reviendra dans les mélanges.' : `${justes} sur ${lecon.trous.length} aux trous : ce point revient à la prochaine séance.`}</p>
             <p>Fais corriger tes phrases : copie le texte, puis colle-le dans Claude.</p>
             <Copier texte={consigne(lecon, phrases)} />
-          </div>
-          <p style={{ marginTop: 16 }}><a href="#/">Retour à l'accueil</a></p>
-        </>
+        </Fin>
       )}
     </>
   )

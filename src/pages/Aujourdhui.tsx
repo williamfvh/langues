@@ -1,11 +1,13 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { alerte, bilanSemaine, BUT_ANGLAIS_MIN, BUT_ESPAGNOL, conseiller, semaineDuPlan } from '../lib/conseil'
-import { prochain, SANS_CRENEAU } from '../lib/creneaux'
+import { Heros, etape } from '../lib/affiche'
+import { alerte, bilanSemaine, BUT_ANGLAIS_MIN, BUT_ESPAGNOL, conseiller, estSeance, semaineDuPlan } from '../lib/conseil'
+import { JOURS, prochain, SANS_CRENEAU, type Creneaux } from '../lib/creneaux'
 import { ajouter, ecart, lisible, lundi } from '../lib/dates'
-import { db, lire, NOM } from '../lib/db'
+import { db, lire, NOM, type Langue, type Seance } from '../lib/db'
+import { LECONS } from '../lib/espagnol'
 import { minutesBloc, NOM_BLOC, NOM_ES, prochainBloc, prochaineEs, SEANCES_EN } from '../lib/parcours'
 import { aVoir } from '../lib/fsrs'
-import { Barre, Entete, useDateToefl, useJour } from '../lib/ui'
+import { Barre, useDateToefl, useJour } from '../lib/ui'
 
 export default function Aujourdhui() {
   const j = useJour()
@@ -32,35 +34,49 @@ export default function Aujourdhui() {
   const es = bilanSemaine(seances, 'es', j)
   const reste = ecart(j, toefl)
   const p = semaineDuPlan(j)
+  const l: Langue = c.lien?.startsWith('#/espagnol') || c.lien === '#/cartes/revision/es' ? 'es' : 'en'
+  const ou = l === 'es' ? etape('es', suivante ? LECONS.indexOf(suivante.lecon) : LECONS.length) : etape('en', bloc ? SEANCES_EN.indexOf(bloc.seance) : SEANCES_EN.length)
   return (
-    <>
-      <Entete titre="Aujourd'hui" droite={<a href="#/reglages">Réglages</a>} />
-      <p className="doux">{lisible(j)}</p>
-      {a && <div className="alerte" role="status"><p><strong>{a.texte}</strong> 20 minutes maintenant suffisent pour repartir.</p></div>}
-      <div className="bloc">
-        <h2 style={{ fontSize: '1.3rem' }}>{c.titre}</h2>
-        <p>{c.detail}</p>
+    <div data-langue={l}>
+      <Heros grand langue={l} n={ou} titre={c.titre} sur={lisible(j)} droite={<a href="#/reglages">Réglages</a>} />
+      <div className="feuille">
+        <p className="chapeau">{c.detail}</p>
         {c.lien && <a className="bouton principal" href={c.lien}>Commencer</a>}
+        {a && <div className="alerte" role="status"><p><strong>{a.texte}</strong> 20 minutes maintenant suffisent pour repartir.</p></div>}
+        <section>
+          <h2>Cette semaine</h2>
+          <Semaine j={j} seances={seances} creneaux={creneaux} />
+          <div className="deux nb">
+            <div data-langue="en"><b>{en.minutes}</b> min d'anglais<small>sur {BUT_ANGLAIS_MIN}</small><Barre valeur={en.minutes / BUT_ANGLAIS_MIN} /></div>
+            <div data-langue="es"><b>{es.nombre}</b> {es.nombre > 1 ? 'séances' : 'séance'} d'espagnol<small>sur {BUT_ESPAGNOL}</small><Barre valeur={es.nombre / BUT_ESPAGNOL} /></div>
+          </div>
+          <p>{rdv
+            ? <>Prochain rendez-vous : <strong>{NOM[rdv.langue].toLowerCase()}, {rdv.jour === j ? "aujourd'hui" : rdv.jour === ajouter(j, 1) ? 'demain' : lisible(rdv.jour)} à {rdv.heure.replace(':', ' h ')}</strong>. <a href="#/reglages">Changer</a></>
+            : <a href="#/reglages">Choisis tes jours et tes heures de séance</a>}</p>
+        </section>
+        <section className="compte">
+          {reste > 0 ? <p><span className="grand">{reste}</span> {reste > 1 ? 'jours' : 'jour'} avant le TOEFL ITP</p>
+            : <p>{reste === 0 ? "Le TOEFL ITP, c'est aujourd'hui." : 'La date du test est passée. Mets-la à jour si besoin.'}</p>}
+          {p?.section === 'Mesure' && <p>Cette semaine : {p.theme}</p>}
+          <details><summary>Changer la date</summary>
+            <label>Date du test
+              <input type="date" value={toefl} onChange={(e) => e.target.value && db.reglages.put({ cle: 'dateToefl', valeur: e.target.value })} />
+            </label>
+          </details>
+        </section>
       </div>
-      <p style={{ marginTop: 14 }}>{rdv
-        ? <>Prochaine séance prévue : <strong>{NOM[rdv.langue].toLowerCase()}, {rdv.jour === j ? "aujourd'hui" : rdv.jour === ajouter(j, 1) ? 'demain' : lisible(rdv.jour)} à {rdv.heure.replace(':', ' h ')}</strong>. <a href="#/reglages">Changer</a></>
-        : <a href="#/reglages">Choisis tes jours et tes heures de séance</a>}</p>
-      <section>
-        <h2>Cette semaine</h2>
-        <div className="nb">Anglais : {en.minutes} min sur {BUT_ANGLAIS_MIN} <span className="doux">({en.nombre} {en.nombre > 1 ? 'séances' : 'séance'})</span></div>
-        <Barre valeur={en.minutes / BUT_ANGLAIS_MIN} />
-        <div className="nb">Espagnol : {es.nombre} {es.nombre > 1 ? 'séances' : 'séance'} sur {BUT_ESPAGNOL}</div>
-        <Barre valeur={es.nombre / BUT_ESPAGNOL} />
-      </section>
-      <section>
-        <h2>TOEFL ITP</h2>
-        {reste > 0 ? <p><span className="grand">{reste}</span> {reste > 1 ? 'jours restants' : 'jour restant'}</p>
-          : <p>{reste === 0 ? "C'est aujourd'hui." : "La date du test est passée. Mets-la à jour si besoin."}</p>}
-        {p?.section === 'Mesure' && <p className="doux">Cette semaine : {p.theme}</p>}
-        <label>Date du test
-          <input type="date" value={toefl} onChange={(e) => e.target.value && db.reglages.put({ cle: 'dateToefl', valeur: e.target.value })} />
-        </label>
-      </section>
-    </>
+    </div>
+  )
+}
+
+/** Les 7 jours : plein = séance faite, cercle = séance prévue. */
+function Semaine({ j, seances, creneaux }: { j: string; seances: Seance[]; creneaux: Creneaux }) {
+  return (
+    <ul className="semaine">{JOURS.map((nom, i) => {
+      const d = ajouter(lundi(j), i)
+      const etats = (['en', 'es'] as Langue[]).map((l) => ({ l, fait: seances.some((s) => s.langue === l && s.jour === d && estSeance(s)), prevu: d >= j && creneaux[l].jours.includes(i) })).filter((x) => x.fait || x.prevu)
+      return <li key={nom} className={d === j ? 'auj' : ''} aria-label={`${lisible(d)} : ${etats.map((x) => `${NOM[x.l].toLowerCase()} ${x.fait ? 'fait' : 'prévu'}`).join(', ') || 'rien'}`}>
+        <span>{nom}</span><div>{etats.map((x) => <i key={x.l} data-langue={x.l} className={x.fait ? 'fait' : ''} />)}</div></li>
+    })}</ul>
   )
 }

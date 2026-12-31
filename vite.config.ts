@@ -9,9 +9,11 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      // Polices comprises, pour rester belle hors ligne. Seul l'alphabet latin sert ici.
+      workbox: { globPatterns: ['**/*.{js,css,html}', '**/*-latin-wght-normal*.woff2'] },
       manifest: {
         name: 'Langues', short_name: 'Langues', description: "Suivi personnel d'anglais et d'espagnol", lang: 'fr',
-        start_url: './', scope: './', display: 'standalone', background_color: '#f7f7f5', theme_color: '#f7f7f5',
+        start_url: './', scope: './', display: 'standalone', background_color: '#ffffff', theme_color: '#ffffff',
         icons: [
           { src: 'icone-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icone-512.png', sizes: '512x512', type: 'image/png' },

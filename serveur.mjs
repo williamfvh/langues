@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 
 const docs = fileURLToPath(new URL('./docs/', import.meta.url))
 const port = Number(process.argv[2] ?? 4173)
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webmanifest': 'application/manifest+json' }
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' }
 
 createServer(async (q, r) => {
   try {

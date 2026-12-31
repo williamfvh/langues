@@ -23,6 +23,7 @@ export function useJour(): string {
   }, [])
   return j
 }
+export const useTheme = () => useLiveQuery(() => lire('theme', 'clair'), [], document.documentElement.dataset.theme ?? 'clair')
 export const useDateToefl = () => useLiveQuery(() => lire('dateToefl', DATE_TOEFL), [], DATE_TOEFL)
 
 export function Entete({ titre, droite }: { titre: string; droite?: React.ReactNode }) {

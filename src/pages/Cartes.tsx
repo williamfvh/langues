@@ -1,3 +1,4 @@
+import { Postale, useEtapes } from '../lib/affiche'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef, useState } from 'react'
 import espagnolTxt from '../data/espagnol-diagnostic.txt?raw'
@@ -36,9 +37,9 @@ export function Cartes() {
         const n = aVoir(cartes, revisions, l).length
         const total = cartes.filter((c) => c.langue === l).length
         return (
-          <div className="bloc" key={l}>
+          <div className="bloc paquet" key={l} data-langue={l}>
             <h2>{NOM[l]}</h2>
-            <p className="nb">{total ? `${n} à voir sur ${total}` : 'Paquet vide'}</p>
+            <p className="nb">{total ? <><span className="grand">{n}</span> à voir sur {total}</> : 'Paquet vide'}</p>
             {total > 0 && (n ? <a className="bouton principal" href={`#/cartes/revision/${l}`}>Réviser</a> : <p className="doux">Rien à revoir aujourd'hui.</p>)}
           </div>
         )
@@ -129,13 +130,14 @@ export function RevisionCartes({ langue }: { langue: Langue }) {
       await suivante(faites, carte.id)
     } finally { occupe.current = false }
   }
+  const ici = useEtapes()
   if (carte === undefined) return null
   if (carte === null) return (
     <>
       <Entete titre={`Cartes : ${NOM[langue].toLowerCase()}`} />
-      <div className="bloc"><h2>{bilan.faites ? 'Terminé pour aujourd’hui' : 'Rien à revoir'}</h2>
+      <Postale langue={langue} n={ici?.[langue] ?? 0} titre={bilan.faites ? 'Terminé pour aujourd’hui' : 'Rien à revoir'}>
         {bilan.faites > 0 && <p>{bilan.faites} {bilan.faites > 1 ? 'révisions notées' : 'révision notée'} au journal.</p>}
-        <a className="bouton principal" href="#/">Retour à l'accueil</a></div>
+        <a className="bouton principal" href="#/">Retour à l'accueil</a></Postale>
     </>
   )
   const t = Date.now()
@@ -143,7 +145,7 @@ export function RevisionCartes({ langue }: { langue: Langue }) {
     <>
       <Entete titre={`Cartes : ${NOM[langue].toLowerCase()}`} droite={<a href="#/cartes">Arrêter</a>} />
       <p className="doux nb">{bilan.reste} {bilan.reste > 1 ? 'restantes' : 'restante'}</p>
-      <div className="bloc" lang={langue}>
+      <div key={`${carte.id}${bilan.faites}`} className="bloc fiche" lang={langue}>
         <div className="recto" dangerouslySetInnerHTML={afficher(carte.recto)} />
         {visible && <div className="verso"><div dangerouslySetInnerHTML={afficher(carte.verso)} /><p className="doux" style={{ marginTop: 10 }} dangerouslySetInnerHTML={afficher(carte.note)} /></div>}
       </div>

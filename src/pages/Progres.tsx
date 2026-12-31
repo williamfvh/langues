@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useState } from 'react'
 import { ecart, lisible } from '../lib/dates'
+import { Affiche, SCENES, useEtapes } from '../lib/affiche'
 import { db, NOM, nouvelId, type Langue, type TestBlanc } from '../lib/db'
 import { DEPART, OBJECTIF, parRegle, SECTIONS, SOMME_VISEE, total, type Section } from '../lib/score'
 import { titreRegle } from '../lib/parcours'
@@ -21,11 +22,12 @@ export default function Progres({ cible }: { cible?: string }) {
     <>
       <Entete titre="Progrès" />
       <Courbe tests={tests} />
+      <Carnet />
       <section id="tests"><Tests tests={tests} /></section>
       <section>
         <h2>Réussite par règle</h2>
         {!groupes.length && <p className="doux">Fais une première séance pour voir tes taux.</p>}
-        {groupes.map((g) => <div key={g.l}>{groupes.length > 1 && <h3>{NOM[g.l]}</h3>}{g.regles.map((r) => (
+        {groupes.map((g) => <div key={g.l} data-langue={g.l}>{groupes.length > 1 && <h3>{NOM[g.l]}</h3>}{g.regles.map((r) => (
           <div key={r.regle}>
             <div className="nb" style={{ display: 'flex', justifyContent: 'space-between' }}><span>{REGLES[r.regle] ?? titreRegle(r.regle) ?? r.regle}</span><strong>{Math.round(r.taux * 100)} %</strong></div>
             <Barre valeur={r.taux} />
@@ -44,6 +46,20 @@ export default function Progres({ cible }: { cible?: string }) {
         ))}
       </section>
     </>
+  )
+}
+
+/** Les paysages déjà atteints. Rien à gagner : c'est juste le chemin parcouru. */
+function Carnet() {
+  const ici = useEtapes()
+  if (!ici) return null
+  return (
+    <section>
+      <h2>Carnet de voyage</h2>
+      <div className="carnet">{(['es', 'en'] as Langue[]).flatMap((l) => SCENES[l].map((s, n) => (
+        <figure key={s.lieu} className={n > ici[l] ? 'loin' : ''}><Affiche langue={l} n={n} /><figcaption>{n > ici[l] ? 'À venir' : s.lieu}</figcaption></figure>
+      )))}</div>
+    </section>
   )
 }
 
