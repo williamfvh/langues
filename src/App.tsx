@@ -1,6 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef } from 'react'
 import { ecrire, lire } from './lib/db'
+import { corrigerTout } from './lib/corriger'
 import { useJournee } from './lib/journee'
 import { renouveler } from './lib/renouveler'
 import { useJour, useRoute } from './lib/ui'
@@ -39,6 +40,8 @@ export default function App() {
   const j = useJour(), p = useJournee(), afaire = p?.etapes.filter((e) => !e.fait).length
   // Chaque jour, à l'ouverture : de nouveaux mots.
   useEffect(() => { renouveler(j) }, [j])
+  // Textes écrits sans connexion : corrigés dès que possible.
+  useEffect(() => { corrigerTout(); addEventListener('online', corrigerTout); return () => removeEventListener('online', corrigerTout) }, [])
   // La notification n'annonce le contrôle que s'il est vraiment proposé.
   useEffect(() => { if (p) ecrire('controlePret', p.controlable) }, [p?.controlable])
   useEffect(() => { if (afaire !== undefined) (afaire ? navigator.setAppBadge?.(afaire) : navigator.clearAppBadge?.())?.catch(() => {}) }, [afaire])

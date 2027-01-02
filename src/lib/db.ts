@@ -24,7 +24,10 @@ export type TypeSeance = 'cartes' | 'written' | 'espagnol' | 'test' | 'libre'
 export interface Seance { id: string; jour: string; ts: number; langue: Langue; type: TypeSeance; minutes: number; detail: string }
 export interface Reponse { id: string; question: string; regle: string; juste: boolean; ms: number; ts: number }
 export interface TestBlanc { id: string; jour: string; L: number | null; S: number | null; R: number | null }
-export interface Texte { id: string; lecon: string; ts: number; phrases: string[] }
+/** « cartes » : nombre de cartes créées à partir des erreurs. */
+export interface Correction { phrases: { corrigee: string; erreurs: string[] }[]; bilan: string; cartes: number }
+/** « attend » : à corriger dès que possible. « souci » : pourquoi le dernier essai a échoué. */
+export interface Texte { id: string; lecon: string; ts: number; phrases: string[]; attend?: boolean; essais?: number; souci?: string; correction?: Correction }
 export interface Reglage { cle: string; valeur: unknown }
 
 class Base extends Dexie {

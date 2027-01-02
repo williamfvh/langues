@@ -34,8 +34,11 @@ export function trouDe(cle: string): TrouSuivi | null {
   return trou ? { cle, regle: `es-${id}`, trou } : null
 }
 
+/** « 12 cartes : 4 nouvelles, 8 déjà vues » */
+export const contenu = (n: number, neuves = 0) => `${n} ${n > 1 ? 'cartes' : 'carte'}${neuves ? (neuves === n ? (n > 1 ? ', toutes nouvelles' : ', nouvelle') : ` : ${neuves} ${neuves > 1 ? 'nouvelles' : 'nouvelle'}, ${n - neuves} déjà ${n - neuves > 1 ? 'vues' : 'vue'}`) : ''}`
+
 export function planifier(e: {
-  jour: string; seances: Seance[]; dues: Record<Langue, number>; vues: Record<Langue, number>; conseil: Conseil; reste: boolean
+  jour: string; seances: Seance[]; dues: Record<Langue, number>; neuves?: Record<Langue, number>; vues: Record<Langue, number>; conseil: Conseil; reste: boolean
   ratees: Record<Langue, number>; erreursFaites: Langue[]; tests: MiniTest[]; rdvTest: Rdv; assezVu: boolean
 }): Etape[] {
   const etapes: Etape[] = []
@@ -47,7 +50,7 @@ export function planifier(e: {
   // 1. Les cartes d'abord : court, facile à commencer.
   for (const l of [principale, principale === 'en' ? 'es' : 'en'] as Langue[]) {
     const n = Math.min(CARTES_PAR_SERIE, e.dues[l]), fait = e.vues[l] > 0 && (e.vues[l] >= CARTES_PAR_SERIE || !e.dues[l])
-    if (fait || n) etapes.push({ id: `cartes-${l}`, langue: l, fait, titre: `Cartes ${l === 'en' ? "d'anglais" : "d'espagnol"}`, detail: fait ? `${e.vues[l]} vues aujourd'hui` : `${n} ${n > 1 ? 'cartes' : 'carte'}`, minutes: Math.max(1, Math.round(n / 3)), lien: `#/cartes/revision/${l}` })
+    if (fait || n) etapes.push({ id: `cartes-${l}`, langue: l, fait, titre: `Cartes ${l === 'en' ? "d'anglais" : "d'espagnol"}`, detail: fait ? `${e.vues[l]} vues aujourd'hui` : contenu(n, e.neuves?.[l]), minutes: Math.max(1, Math.round(n / 3)), lien: `#/cartes/revision/${l}` })
   }
   // 2. La séance, juste après les cartes de la même langue.
   const seances: Etape[] = []
@@ -74,14 +77,15 @@ export function useJournee(): { etapes: Etape[]; suivante: Etape | null; conseil
       lire<string[]>('leconsAcquises', []), lire<string[]>('blocsAnglais', []), lire('creneaux', SANS_CRENEAU), lire<MiniTest[]>('controles', []), lire('rdvTest', RDV_TEST), lire('erreurs-en', ''), lire('erreurs-es', ''), lire('creneauxDepuis', '')])
     const faits = new Set([...acquises, ...blocs]), vues = pretes(cartes, faits)
     const suite = prochaineEs(acquises), bloc = prochainBloc(blocs), rdv = prochain(creneaux, seances, j)
-    const dues = { en: aVoir(vues, revisions, 'en').length, es: aVoir(vues, revisions, 'es').length }
+    const files = { en: aVoir(vues, revisions, 'en'), es: aVoir(vues, revisions, 'es') }, dues = { en: files.en.length, es: files.es.length }
+    const nouvelles = (l: Langue) => files[l].slice(0, CARTES_PAR_SERIE).filter((c) => !c.fsrs.reps).length
     const auj = revisions.filter((r) => r.jour === j)
     const conseil = conseiller({ jour: j, seances, dues, lecon: suite ? `${suite.lecon.titre}. ${NOM_ES[suite.type]}.` : 'Programme terminé : choisis une leçon à refaire.',
       anglais: bloc && `${bloc.seance.titre}. ${NOM_BLOC[bloc.seance.blocs[bloc.index].type]}, ${minutesBloc(bloc.seance.blocs[bloc.index])} min. Séance ${SEANCES_EN.indexOf(bloc.seance) + 1} sur ${SEANCES_EN.length}.`,
       testCetteSemaine: testsBlancs.some((t) => lundi(t.jour) === lundi(j)), prevu: rdv?.jour === j ? rdv.langue : null, rattraper: aRattraper(creneaux, seances, j, depuis), libre: !!rdv })
     const r = ratees(reponses, j, faits)
     const controlable = new Set(reponses.map((x) => x.question)).size >= 16 && QUESTIONS.some((q) => faits.has(leconDe(q.id)!)) && LECONS.some((l) => faits.has(l.id))
-    const etapes = planifier({ jour: j, seances, dues, vues: { en: auj.filter((x) => x.langue === 'en').length, es: auj.filter((x) => x.langue === 'es').length }, conseil, reste: rdv?.jour === j,
+    const etapes = planifier({ jour: j, seances, dues, neuves: { en: nouvelles('en'), es: nouvelles('es') }, vues: { en: auj.filter((x) => x.langue === 'en').length, es: auj.filter((x) => x.langue === 'es').length }, conseil, reste: rdv?.jour === j,
       ratees: { en: r.en.length, es: r.es.length }, erreursFaites: (['en', 'es'] as Langue[]).filter((l) => (l === 'en' ? fEn : fEs) === j), tests, rdvTest, assezVu: controlable })
     return { etapes, suivante: etapes.find((x) => !x.fait) ?? null, conseil, controlable, libre: !!rdv && !etapes.some((x) => x.id.startsWith('seance-')) }
   }, [j])

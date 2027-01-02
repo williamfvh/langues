@@ -263,3 +263,6 @@ summary { list-style: none; } summary::-webkit-details-marker { display: none; }
 .fiche ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; font-size: 17px; text-align: left; }
 .fiche li { border: 1px solid var(--trait, currentColor); border-radius: 12px; padding: 8px 14px; }
 .fiche:has(ul) { max-height: none; }
+
+.corrige { text-align: left; } .corrige-phrase { padding: 12px 0; border-bottom: 1px solid var(--trait); } .corrige-phrase p { margin: 4px 0; } .corrige-phrase ul { margin: 6px 0 0; padding-left: 20px; } .corrige .bonne { font-weight: 650; } .corrige > p { margin-top: 14px; }
+.texte-ligne { padding: 12px 0; border-bottom: 1px solid var(--trait); } .texte-ligne > small { display: block; }

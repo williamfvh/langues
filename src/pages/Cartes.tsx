@@ -2,15 +2,16 @@ import { Postale, useEtapes } from '../lib/affiche'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useRef, useState } from 'react'
 import { afficher, ajouterCartes, echapper, langueDuFichier, lireTxt, nettoyer } from '../lib/cartes'
-import { db, NOM, type Carte, type EtatFsrs, type Langue } from '../lib/db'
+import { db, NOM, type Carte, type EtatFsrs, type Langue, type Revision } from '../lib/db'
 import { cartesDiagnostic, lireFaits, pretes } from '../lib/enonces'
 import { apercu, aVoir, delai, enregistrerRevision } from '../lib/fsrs'
 import { Etude, Suite } from '../lib/exo'
 import { CARTES_PAR_SERIE } from '../lib/journee'
 import { useSuivi } from '../lib/journal'
 import { mettreAJour, remplacer, resteReserve } from '../lib/renouveler'
-import { jour } from '../lib/dates'
+import { ecart, jour } from '../lib/dates'
 import { Entete } from '../lib/ui'
+import { Coller } from '../lib/correction'
 import { dire } from '../lib/voix'
 
 const LANGUES: Langue[] = ['en', 'es']
@@ -98,6 +99,7 @@ function Ajout({ langue, setLangue }: { langue: Langue; setLangue: (l: Langue) =
         <label>Explication (facultatif)<input value={c.note} onChange={(e) => setC({ ...c, note: e.target.value })} /></label>
         <button disabled={!c.recto.trim() || !c.verso.trim()}>Ajouter</button> <span role="status">{message}</span>
       </form>
+      <Coller langue={langue} />
     </section>
   )
 }
@@ -121,6 +123,7 @@ const NOTES = [[1, 'À revoir'], [2, 'Difficile'], [3, 'Bien'], [4, 'Facile']] a
 
 export function RevisionCartes({ langue }: { langue: Langue }) {
   const [carte, setCarte] = useState<Carte | null | undefined>(undefined)
+  const [passe, setPasse] = useState('')
   const [suites, setSuites] = useState<Record<number, EtatFsrs>>({})
   const [visible, setVisible] = useState(false)
   const [bilan, setBilan] = useState({ faites: 0, reste: 0 })
@@ -129,10 +132,11 @@ export function RevisionCartes({ langue }: { langue: Langue }) {
   const suivre = useSuivi(langue, 'cartes')
 
   async function suivante(faites: number, derniere?: string) {
-    const file = aVoir(pretes(await db.cartes.toArray(), await lireFaits()), await db.revisions.toArray(), langue)
+    const revisions = await db.revisions.toArray()
+    const file = aVoir(pretes(await db.cartes.toArray(), await lireFaits()), revisions, langue)
     // Évite de remontrer tout de suite la même carte s'il en reste d'autres.
     const c = file.find((x) => x.id !== derniere) ?? file[0] ?? null
-    if (c) setSuites(await apercu(c.fsrs))
+    if (c) { setSuites(await apercu(c.fsrs)); setPasse(histoire(c, revisions)) }
     setVisible(false); setCarte(c); setBilan({ faites, reste: file.length })
   }
   useEffect(() => { suivante(0) }, [langue])
@@ -172,6 +176,7 @@ export function RevisionCartes({ langue }: { langue: Langue }) {
   return (
     <Etude titre={NOM[langue]} valeur={dansSerie / Math.min(CARTES_PAR_SERIE, dansSerie + bilan.reste)} quitter="#/">
       <div className="exo">
+        <p className="aide">{passe}</p>
         <div key={`${carte.id}${bilan.faites}`} className={`fiche${visible ? ' ouverte' : ''}`} lang={langue} onClick={() => setVisible(true)}>
           <div className="recto" dangerouslySetInnerHTML={afficher(carte.recto)} />
           {visible && <div className="verso"><div className="reponse" dangerouslySetInnerHTML={afficher(carte.verso)} />{carte.note && <p className="doux" dangerouslySetInnerHTML={afficher(carte.note)} />}
@@ -183,6 +188,14 @@ export function RevisionCartes({ langue }: { langue: Langue }) {
       </div>
     </Etude>
   )
+}
+
+/** Pourquoi cette carte est là : nouvelle, ou revue à cause de ta dernière réponse. */
+function histoire(c: Carte, revisions: Revision[]): string {
+  const r = revisions.filter((x) => x.carteId === c.id).sort((a, b) => b.ts - a.ts)[0]
+  if (!c.fsrs.reps || !r) return 'Nouvelle carte'
+  const n = ecart(r.jour, jour()), quand = n <= 0 ? "aujourd'hui" : n === 1 ? 'hier' : `il y a ${n} jours`
+  return `Vue ${quand}, notée « ${NOTES.find(([x]) => x === r.note)?.[1] ?? 'Bien'} »`
 }
 
 /** Phrase complète à lire à voix haute, quand le recto contient un trou. */

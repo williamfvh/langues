@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Etude, Pied, Suite } from '../lib/exo'
 import { Traduire, TRADUCTIONS } from '../lib/traduire'
 import { Trous } from '../lib/trous'
@@ -7,7 +7,9 @@ import { db, ecrire, lire, nouvelId } from '../lib/db'
 import { Escale, etape, Heros, Postale, SCENES } from '../lib/affiche'
 import { ajouterCartes, echapper } from '../lib/cartes'
 import { Ecouter } from '../lib/ecouter'
-import { consigne, consigneTexte, LECONS, SEUIL, type Lecon } from '../lib/espagnol'
+import { Corrige, MesTextes } from '../lib/correction'
+import { corrigerTout } from '../lib/corriger'
+import { LECONS, SEUIL, type Lecon } from '../lib/espagnol'
 import { useSuivi } from '../lib/journal'
 import { melanger, NOM_ES, prochaineEs, SEANCES_ES, SUITES, trousLecon, type SeanceEs, type TrouSuivi, type TypeEs } from '../lib/parcours'
 import { Qcm } from '../lib/qcm'
@@ -57,6 +59,7 @@ export function Espagnol() {
           </details>
         })}
       </section>
+      <MesTextes />
       <section>
         <details className="plus"><summary><h2>Écouter plus, sans effort</h2></summary>
         <p className="doux">Dans le bus ou en cuisine. Vise ce que tu comprends presque en entier.</p>
@@ -68,6 +71,14 @@ export function Espagnol() {
   )
 }
 
+/** Garde le texte, puis lance la correction sans attendre. */
+async function garder(lecon: string, phrases: string[]) {
+  const id = nouvelId()
+  await db.textes.add({ id, lecon, ts: Date.now(), phrases, attend: true })
+  await db.reglages.delete('brouillon')
+  corrigerTout()
+  return id
+}
 async function marquer(id: string) {
   const f = await lire<string[]>('leconsAcquises', [])
   if (!f.includes(id)) await ecrire('leconsAcquises', [...f, id])
@@ -125,6 +136,7 @@ function SeanceMelange({ s }: { s: SeanceEs }) {
   const [justes, setJustes] = useState(0)
   const [traduites, setTraduites] = useState(0)
   const [texte, setTexte] = useState('')
+  const [ecrit, setEcrit] = useState('')
   const suivre = useSuivi('es', 'espagnol')
   const aller = (e: typeof etape) => { setEtape(e); scrollTo(0, 0) }
   useEffect(() => {
@@ -144,8 +156,7 @@ function SeanceMelange({ s }: { s: SeanceEs }) {
   if (etape === 'ecrit') return (
     <Etude titre="Écris ce que tu viens de dire" valeur={0.8} quitter={quitter}><form className="exo" onSubmit={async (e) => {
       e.preventDefault()
-      await db.textes.add({ id: nouvelId(), lecon: s.id, ts: Date.now(), phrases: [texte] })
-      await db.reglages.delete('brouillon')
+      setEcrit(await garder(s.id, [texte]))
       await marquer(s.id)
       await suivre(`Mélange ${justes}/${liste.length}, oral et texte`)
       aller('fin')
@@ -156,8 +167,7 @@ function SeanceMelange({ s }: { s: SeanceEs }) {
   )
   return <Fin lecon={s.lecon}>
     <p>{justes} sur {liste.length} aux phrases mélangées, {traduites} sur 3 en traduction. Les ratées reviendront en premier.</p>
-    <p>Fais corriger ton texte : copie-le, puis colle-le dans Claude.</p>
-    <Copier texte={consigneTexte(s.lecon, x.oral, texte)} />
+    <Corrige id={ecrit} />
   </Fin>
 }
 
@@ -195,13 +205,13 @@ function Seance({ lecon, brouillon }: { lecon: Lecon; brouillon: string[] }) {
   const [etape, setEtape] = useState<'cours' | 'trous' | 'ecrire' | 'fin'>('cours')
   const [justes, setJustes] = useState(0)
   const [phrases, setPhrases] = useState(brouillon)
+  const [ecrit, setEcrit] = useState('')
   const suivre = useSuivi('es', 'espagnol')
   const acquis = justes / lecon.trous.length >= SEUIL
   const aller = (e: typeof etape) => { setEtape(e); scrollTo(0, 0) }
 
   async function terminer() {
-    await db.textes.add({ id: nouvelId(), lecon: lecon.id, ts: Date.now(), phrases })
-    await db.reglages.delete('brouillon')
+    setEcrit(await garder(lecon.id, phrases))
     if (acquis) await marquer(lecon.id)
     await suivre(`${lecon.titre} : ${justes}/${lecon.trous.length} et 5 phrases`)
     aller('fin')
@@ -233,26 +243,7 @@ function Seance({ lecon, brouillon }: { lecon: Lecon; brouillon: string[] }) {
   return (
     <Fin lecon={lecon}>
       <p>{acquis ? 'Ce point est acquis pour aujourd’hui. La prochaine séance te le fait écouter et lire.' : `${justes} sur ${lecon.trous.length} aux trous : ce point revient à la prochaine séance.`}</p>
-      <p>Fais corriger tes phrases : copie le texte, puis colle-le dans Claude.</p>
-      <Copier texte={consigne(lecon, phrases)} />
+      <Corrige id={ecrit} />
     </Fin>
-  )
-}
-
-function Copier({ texte }: { texte: string }) {
-  const [etat, setEtat] = useState('')
-  const zone = useRef<HTMLTextAreaElement>(null)
-  return (
-    <>
-      <button style={{ width: '100%' }} onClick={async () => {
-        try { await navigator.clipboard.writeText(texte); setEtat('Copié. Colle-le dans Claude.') } catch {
-          // Hors HTTPS, le presse-papiers moderne est bloqué.
-          zone.current!.select()
-          setEtat(document.execCommand('copy') ? 'Copié. Colle-le dans Claude.' : 'Copie bloquée : sélectionne le texte ci-dessous.')
-        }
-      }}>Copier mon texte pour Claude</button>
-      <p role="status" className="doux" style={{ marginTop: 8 }}>{etat}</p>
-      <details><summary>Voir le texte copié</summary><textarea ref={zone} readOnly value={texte} rows={12} /></details>
-    </>
   )
 }

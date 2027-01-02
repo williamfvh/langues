@@ -30,7 +30,7 @@ export async function noter(e: EtatFsrs, note: number, ts = Date.now()): Promise
 }
 
 /**
- * Cartes à voir maintenant : apprentissage en cours, puis révisions, puis nouvelles (10 par jour et par paquet).
+ * Cartes à voir maintenant : apprentissage en cours, puis deux révisions pour une nouvelle (10 nouvelles par jour et par paquet).
  * Une révision prévue aujourd'hui est proposée dès le matin.
  */
 export function aVoir(cartes: Carte[], revisions: Revision[], langue: Langue, ts = Date.now()): Carte[] {
@@ -46,7 +46,10 @@ export function aVoir(cartes: Carte[], revisions: Revision[], langue: Langue, ts
   const neuves = paquet.filter((c) => c.fsrs.reps === 0).sort((a, b) => a.cree - b.cree).slice(0, Math.max(0, NOUVELLES_PAR_JOUR - vues))
   // Plus rien d'autre : on n'attend pas les dernières minutes d'une carte ratée.
   const bientot = paquet.filter((c) => courte(c) && c.fsrs.dueAt > ts && c.fsrs.dueAt <= ts + 20 * 60_000).sort(parDate)
-  return [...apprentissage, ...revoir, ...neuves, ...bientot]
+  // Les nouvelles sont mêlées aux révisions : placées à la fin, elles n'arrivaient jamais dans une série courte.
+  const melees: Carte[] = []
+  for (let n = revisions.filter((r) => r.langue === langue && r.jour === auj).length; revoir.length || neuves.length; n++) melees.push((neuves.length && (n % 3 === 2 || !revoir.length) ? neuves : revoir).shift()!)
+  return [...apprentissage, ...melees, ...bientot]
 }
 
 export async function enregistrerRevision(c: Carte, note: number, ts = Date.now()) {

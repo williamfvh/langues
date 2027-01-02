@@ -1,11 +1,12 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { jour, lisible } from '../lib/dates'
 import { calendrier, JOURS, SANS_CRENEAU, type Creneau } from '../lib/creneaux'
 import { db, ecrire, lire, NOM, type Langue } from '../lib/db'
 import { exporter, restaurer, verifier, type Sauvegarde } from '../lib/sauvegarde'
 import { RDV_TEST } from '../lib/journee'
 import { abonner, etatAppareil, moments, recoder, type Abonnement } from '../lib/rappels'
+import { corrigerTout, essayerCle } from '../lib/corriger'
 import { Entete, useDateToefl } from '../lib/ui'
 
 export default function Reglages() {
@@ -61,6 +62,7 @@ export default function Reglages() {
         <button style={{ width: '100%' }} onClick={() => telecharger(calendrier(creneaux, jour()), 'text/calendar', 'seances-langues.ics')}>Mettre les rappels dans mon calendrier</button>
         <p className="doux" style={{ marginTop: 8 }}>Ouvre le fichier téléchargé avec ton calendrier : c'est lui qui te préviendra, même si l'app est fermée. Si tu changes d'heure ici, supprime les anciens rappels avant d'ajouter les nouveaux.</p>
       </details>}
+      <Correcteur />
       <section>
       <h2>Apparence et sons</h2>
       <div className="onglets">
@@ -90,6 +92,40 @@ export default function Reglages() {
         {avant && <button onClick={async () => { await restaurer(avant); setAvant(null); setMessage('Tes données d’avant sont revenues.') }}>Annuler la restauration</button>}
       </section>
     </>
+  )
+}
+
+/** La clé reste sur l'appareil : ni dans le site, ni dans les sauvegardes. */
+function Correcteur() {
+  const cle = useLiveQuery(() => lire('cleCorrection', ''))
+  const [saisie, setSaisie] = useState('')
+  const [message, setMessage] = useState('')
+  const [occupe, setOccupe] = useState(false)
+  const bloc = useRef<HTMLDivElement>(null)
+  useEffect(() => { if (cle !== undefined && location.hash.endsWith('/correction')) bloc.current?.scrollIntoView() }, [cle === undefined])
+  if (cle === undefined) return null
+  return (
+    <div className="bloc" ref={bloc} style={{ margin: '18px 0' }}>
+      <h2>Correction automatique</h2>
+      {cle ? <>
+        <p>Activée. À la fin d'une séance, tes phrases sont corrigées et tes erreurs deviennent des cartes.</p>
+        <button onClick={async () => { await db.reglages.delete('cleCorrection'); setMessage('Désactivée. La clé est effacée de cet appareil.') }}>Désactiver</button>
+      </> : <>
+        <p>Tes phrases d'espagnol sont corrigées par Groq, une IA gratuite. À faire une seule fois :</p>
+        <ol className="pas">
+          <li><a className="bouton" href="https://console.groq.com/keys" target="_blank" rel="noreferrer">Ouvrir Groq</a><small>Crée un compte, puis « Create API Key », et copie la clé. Si une carte bancaire est demandée, arrête-toi là.</small></li>
+          <li><form onSubmit={async (e) => {
+            e.preventDefault(); setOccupe(true); setMessage('')
+            const c = saisie.trim(), souci = await essayerCle(c)
+            if (souci) setMessage(souci); else { await ecrire('cleCorrection', c); setSaisie(''); setMessage(''); corrigerTout() }
+            setOccupe(false)
+          }}><label>Ta clé Groq<input type="password" autoComplete="off" value={saisie} onChange={(e) => setSaisie(e.target.value)} /></label>
+            <button className="principal" disabled={occupe || !saisie.trim()}>{occupe ? 'Un instant…' : 'Activer'}</button></form></li>
+        </ol>
+        <p className="doux">Seuls tes textes d'espagnol et leurs consignes partent chez Groq, aux États-Unis. N'y écris rien de privé. La clé reste sur ce téléphone.</p>
+      </>}
+      <p role="status" className="doux" style={{ margin: '10px 0 0' }}>{message}</p>
+    </div>
   )
 }
 

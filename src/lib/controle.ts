@@ -25,7 +25,7 @@ export const RESERVE: Record<Langue, MotReserve[]> = { en: lireReserve(reserveEn
 export function controler(reserve = RESERVE): string[] {
   const p: string[] = []
   const non = (ok: unknown, ou: string, quoi: string) => { if (!ok) p.push(`${ou} : ${quoi}`) }
-  const uniques = (l: string[], ou: string) => l.forEach((x, i) => non(l.indexOf(x) === i, ou, `« ${x} » en double`))
+  const uniques = (l: string[], ou: string) => { const vus = new Set<string>(); for (const x of l) { non(!vus.has(x), ou, `« ${x} » en double`); vus.add(x) } }
   const propre = (t: string, ou: string) => {
     non(t.trim() === t && t.length > 0, ou, 'texte vide ou espace en trop')
     non(!/ {2}|\bundefined\b|TODO|<|>/.test(t), ou, `texte suspect : ${t.slice(0, 40)}`)
